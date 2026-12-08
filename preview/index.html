@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative MUNG — Korean Seasonal Fantasy Wallpapers</title>
+<meta name="description" content="Calm seasonal landscapes of Korea — a lakeside dock, a hanok courtyard, a stone bridge, a star-lit pavilion — each place reimagined in four seasons. High-resolution wallpapers, from US$3.00.">
+<meta name="theme-color" content="#f0ebe1">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/img/emblem-192.png">
+<link rel="apple-touch-icon" href="../assets/img/emblem-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Creative MUNG">
+<meta property="og:title" content="Creative MUNG — Korean Seasonal Fantasy Wallpapers">
+<meta property="og:description" content="One landscape, four seasons. High-resolution seasonal wallpapers of Korea's quietest places, from US$3.00.">
+<meta property="og:url" content="https://mungcreative.github.io/">
+<meta property="og:image" content="https://mungcreative.github.io/../assets/img/hero-gyeonghoeru.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="../assets/img/hero-gyeonghoeru.jpg" imagesrcset="../assets/img/hero-gyeonghoeru-sm.jpg 1100w, ../assets/img/hero-gyeonghoeru.jpg 1920w" imagesizes="100vw">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  /* Pick the language before the first paint so a non-English visitor
+     never sees the English copy flash by. Falls back to English. */
+  (function(){
+    try {
+      var saved = null;
+      try { saved = localStorage.getItem('cm-lang'); } catch(e){}
+      var lang = saved;
+      if (!lang) {
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+        for (var i = 0; i < list.length; i++) {
+          var t = String(list[i]).toLowerCase();
+          if (t.indexOf('ko') === 0) { lang = 'ko'; break; }
+          if (t.indexOf('ja') === 0) { lang = 'ja'; break; }
+          if (t.indexOf('zh') === 0) { lang = 'zh'; break; }
+          if (t.indexOf('es') === 0) { lang = 'es'; break; }
+          if (t.indexOf('fr') === 0) { lang = 'fr'; break; }
+          if (t.indexOf('en') === 0) { lang = 'en'; break; }
+        }
+      }
+      if (['en','ko','ja','zh','es','fr'].indexOf(lang) === -1) lang = 'en';
+      document.documentElement.setAttribute('data-lang', lang);
+      if (lang !== 'en') {
+        document.documentElement.classList.add('i18n-boot');
+        setTimeout(function(){ document.documentElement.classList.remove('i18n-boot'); }, 2000);
+      }
+    } catch(e){}
+  })();
+</script>
+<style>
+  :root{
+    /* Tone-down ivory + white gallery palette */
+    --ivory:#f0ebe1;
+    --ivory-soft:#f8f5ee;
+    --ivory-deep:#e7e1d4;
+    --surface:#fdfcf9;
+    --ink:#1f1d1a;
+    --ink-2:#57534a;
+    --ink-3:#6f6859;
+    --bronze:#7e5d34;
+    --bronze-deep:#5f4526;
+    --bronze-soft:#c3ab82;
+    --line:rgba(28,27,24,.12);
+    --line-soft:rgba(28,27,24,.08);
+    --line-strong:rgba(28,27,24,.24);
+    --frame:rgba(28,27,24,.13);
+    --shadow-soft:0 1px 2px rgba(48,40,26,.05);
+    --shadow-card:0 18px 40px -28px rgba(48,40,26,.6);
+    --shadow-frame:0 30px 70px -40px rgba(48,40,26,.6);
+    --radius:2px;
+    --serif:"Cormorant Garamond", "Times New Roman", serif;
+    --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --max:1240px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  html.i18n-boot body{opacity:0}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:16px;
+    line-height:1.7;
+    letter-spacing:.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block; max-width:100%; height:auto}
+  a{color:inherit; text-decoration:none}
+  ::selection{background:rgba(138,106,62,.22); color:var(--ink)}
+
+  .wrap{width:100%; max-width:var(--max); margin:0 auto; padding:0 28px}
+  .eyebrow{
+    font-size:11px; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--bronze); font-weight:500; margin:0 0 18px;
+  }
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    transition:background .4s ease, border-color .4s ease, box-shadow .4s ease, backdrop-filter .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  .site-header.solid{
+    background:rgba(248,245,238,.9);
+    backdrop-filter:saturate(120%) blur(14px);
+    -webkit-backdrop-filter:saturate(120%) blur(14px);
+    border-bottom-color:var(--line);
+    box-shadow:0 10px 30px -26px rgba(48,40,26,.9);
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+    height:78px;
+  }
+  .brand{display:flex; align-items:center; gap:12px; min-width:0}
+  .brand img{width:38px; height:38px; flex:none}
+  .brand-name{
+    font-family:var(--serif); font-size:19px; letter-spacing:.3em;
+    text-transform:uppercase; white-space:nowrap; font-weight:500; color:var(--ink);
+  }
+  .nav{display:flex; align-items:center; gap:24px; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; white-space:nowrap}
+  .nav a{position:relative; padding:6px 0; transition:color .25s ease; white-space:nowrap}
+  .nav a:hover{color:var(--ink)}
+  .nav a::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+    background:var(--bronze); transform:scaleX(0); transform-origin:left; transition:transform .3s ease;
+  }
+  .nav a:hover::after{transform:scaleX(1)}
+  .nav .ext::before{content:"↗"; font-size:11px; margin-right:5px; color:var(--bronze-soft)}
+  .menu-toggle{
+    display:none; background:none; border:1px solid var(--line-strong); color:var(--ink);
+    padding:9px 12px; font-family:var(--sans); font-size:11px; letter-spacing:.2em;
+    text-transform:uppercase; cursor:pointer; border-radius:var(--radius);
+  }
+
+  /* ---------- language switcher ---------- */
+  .lang{position:relative; flex:none}
+  .lang-btn{
+    display:inline-flex; align-items:center; gap:7px; height:34px; padding:0 11px;
+    background:transparent; border:1px solid var(--line-strong); border-radius:var(--radius);
+    color:var(--ink-2); font-family:var(--sans); font-size:10.5px; letter-spacing:.18em;
+    text-transform:uppercase; cursor:pointer;
+    transition:color .25s ease, border-color .25s ease, background .25s ease;
+  }
+  .lang-btn:hover, .lang-btn[aria-expanded="true"]{color:var(--bronze-deep); border-color:var(--bronze); background:rgba(255,255,255,.55)}
+  .lang-btn .ico{width:14px; height:14px; flex:none; opacity:.9}
+  .lang-btn .caret{width:8px; height:8px; flex:none; transition:transform .25s ease}
+  .lang-btn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+  .lang-menu{
+    position:absolute; top:calc(100% + 9px); right:0; z-index:60; min-width:168px;
+    margin:0; padding:6px; list-style:none;
+    background:#fffdfa;
+    border:1px solid var(--line-strong); border-radius:var(--radius);
+    box-shadow:0 24px 48px -28px rgba(48,40,26,.55), 0 2px 6px rgba(48,40,26,.06);
+    opacity:0; visibility:hidden; transform:translateY(-5px);
+    transition:opacity .22s ease, transform .22s ease, visibility .22s;
+  }
+  .lang.open .lang-menu{opacity:1; visibility:visible; transform:none}
+  .lang-menu li{margin:0; padding:0}
+  .lang-menu button{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    width:100%; padding:8px 10px; background:none; border:0; border-radius:1px; cursor:pointer;
+    color:var(--ink-2); font-family:var(--sans); font-size:12px; letter-spacing:.04em;
+    text-align:left; transition:background .2s ease, color .2s ease;
+  }
+  .lang-menu button:hover, .lang-menu button:focus-visible{background:rgba(28,27,24,.055); color:var(--ink); outline:none}
+  .lang-menu button[aria-checked="true"]{color:var(--bronze-deep); font-weight:500}
+  .lang-menu button[aria-checked="true"]::after{content:"✓"; font-size:11px; color:var(--bronze)}
+
+  @media (max-width:1240px){
+    .nav{
+      position:fixed; inset:78px 0 auto 0; flex-direction:column; align-items:flex-start; gap:0;
+      background:rgba(248,245,238,.98); border-bottom:1px solid var(--line);
+      box-shadow:0 24px 40px -34px rgba(48,40,26,.8);
+      padding:8px 28px 22px; transform:translateY(-8px); opacity:0; pointer-events:none;
+      transition:opacity .25s ease, transform .25s ease;
+    }
+    .nav.open{opacity:1; transform:none; pointer-events:auto}
+    .nav a{padding:14px 0; width:100%; border-bottom:1px solid var(--line); font-size:13px; color:var(--ink-2)}
+    .nav a:last-child{border-bottom:0}
+    .menu-toggle{display:block}
+    .site-header{background:rgba(248,245,238,.88); backdrop-filter:blur(12px); border-bottom-color:var(--line-soft)}
+    .header-inner{gap:12px}
+    .lang{margin-left:auto}
+  }
+  @media (max-width:600px){
+    .brand-name{font-size:15px; letter-spacing:.18em}
+    .lang-btn{padding:0 9px; gap:6px}
+    .lang-btn .caret{display:none}
+  }
+  @media (max-width:430px){
+    .brand-name{display:none}
+    .brand img{width:32px; height:32px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; padding:104px 0 0; background:var(--ivory)}
+  .hero-frame{max-width:1360px; margin:0 auto; padding:0 24px}
+  .hero-plate{
+    position:relative; display:flex; align-items:flex-end;
+    min-height:min(72vh, 700px); overflow:hidden; isolation:isolate;
+    background:#14160f; border:1px solid var(--frame);
+    box-shadow:var(--shadow-frame);
+  }
+  .hero-media{position:absolute; inset:0; z-index:-2}
+  .hero-media img{width:100%; height:100%; object-fit:cover; object-position:center 42%; transform:scale(1.02)}
+  .hero-plate::before{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:
+      linear-gradient(to top, rgba(14,15,11,.93) 0%, rgba(14,15,11,.70) 26%, rgba(14,15,11,.26) 58%, rgba(14,15,11,.38) 100%),
+      linear-gradient(to right, rgba(14,15,11,.62), rgba(14,15,11,.16) 54%, rgba(14,15,11,0) 78%);
+  }
+  .hero-inner{padding:120px clamp(22px,4vw,56px) clamp(34px,4vw,56px); max-width:900px}
+  .hero h1{
+    font-family:var(--serif); font-weight:300; font-size:clamp(38px, 5.8vw, 76px);
+    line-height:1.04; letter-spacing:-.01em; margin:0 0 22px; color:#f7f2e6; text-shadow:0 2px 24px rgba(8,8,6,.45);
+  }
+  .hero h1 em{font-style:italic; color:#dcc094}
+  .hero .eyebrow{color:#d3b98c}
+  .hero p.lead{
+    font-size:clamp(15px,1.6vw,18px); color:rgba(247,243,233,.9); max-width:56ch; margin:0 0 34px; font-weight:300; text-shadow:0 1px 18px rgba(8,8,6,.6);
+  }
+  .actions{display:flex; flex-wrap:wrap; gap:14px; align-items:center}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 28px; border-radius:var(--radius);
+    font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:500;
+    border:1px solid var(--line-strong); color:var(--ink);
+    background:transparent;
+    transition:background .28s ease, border-color .28s ease, color .28s ease, transform .28s ease;
+  }
+  .btn:hover{border-color:var(--bronze); color:var(--bronze-deep); transform:translateY(-1px); background:rgba(255,255,255,.5)}
+  .btn-solid{background:var(--ink); color:#f8f4ea; border-color:var(--ink)}
+  .btn-solid:hover{background:#3b362d; border-color:#3b362d; color:#fff}
+  .hero .btn{color:#f4efe4; border-color:rgba(244,239,228,.42)}
+  .hero .btn:hover{border-color:#e0c79a; color:#f1e0c0; background:rgba(244,239,228,.08)}
+  .hero .btn-solid{background:#f4efe4; color:#1f1d1a; border-color:#f4efe4}
+  .hero .btn-solid:hover{background:#e2cda0; border-color:#e2cda0; color:#1f1d1a}
+  .hero-meta{
+    margin-top:42px; display:flex; flex-wrap:wrap; gap:10px 20px;
+    font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:rgba(246,242,232,.6);
+  }
+  .hero-meta span{display:inline-flex; align-items:center; gap:10px}
+  .hero-meta span::before{content:""; width:14px; height:1px; background:rgba(214,185,137,.7)}
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  .section{padding:110px 0}
+  .section-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:22px; margin-bottom:52px}
+  .section-head h2{
+    font-family:var(--serif); font-weight:300; font-size:clamp(32px,4.2vw,54px);
+    line-height:1.08; margin:0; letter-spacing:-.005em; color:var(--ink);
+  }
+  .section-head p{margin:0; max-width:46ch; color:var(--ink-2); font-size:15px}
+  .rule{height:1px; background:var(--line); border:0; margin:0}
+
+  /* ---------- collection grid ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(320px,1fr)); gap:30px}
+  .card{
+    display:flex; flex-direction:column; background:var(--surface);
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    box-shadow:var(--shadow-soft);
+    transition:border-color .35s ease, box-shadow .35s ease, transform .45s cubic-bezier(.2,.7,.3,1), background .35s ease;
+  }
+  .card:hover{border-color:var(--line-strong); transform:translateY(-4px); background:#ffffff; box-shadow:var(--shadow-card)}
+  .card-media{position:relative; aspect-ratio:16/10; overflow:hidden; background:var(--ivory-deep); border-bottom:1px solid var(--line)}
+  .card-media::after{content:""; position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 0 1px rgba(28,27,24,.06)}
+  .card-media img{width:100%; height:100%; object-fit:cover; transition:transform 1.1s cubic-bezier(.2,.7,.3,1), filter .6s ease; filter:saturate(1.03) contrast(1.01)}
+  .card:hover .card-media img{transform:scale(1.045); filter:saturate(1.06) contrast(1.01)}
+  .badge{
+    position:absolute; top:14px; left:14px; z-index:2;
+    background:rgba(26,25,22,.8); border:1px solid rgba(244,239,228,.28); color:#f6f1e6;
+    font-size:10px; letter-spacing:.22em; text-transform:uppercase; padding:6px 11px;
+    backdrop-filter:blur(6px); font-weight:500;
+  }
+  .card-body{padding:22px 22px 20px; display:flex; flex-direction:column; gap:14px; flex:1}
+  .card-top{display:flex; align-items:baseline; justify-content:space-between; gap:14px}
+  .card-title{font-family:var(--serif); font-size:24px; font-weight:500; margin:0; line-height:1.2; color:var(--ink)}
+  .price{font-size:13px; letter-spacing:.1em; color:var(--bronze); white-space:nowrap; font-weight:500}
+  .card-spec{
+    display:flex; flex-wrap:wrap; gap:6px 14px; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--ink-3);
+  }
+  .card-spec span{position:relative}
+  .card-spec span + span::before{content:""; position:absolute; left:-8px; top:50%; width:2px; height:2px; background:var(--ink-3); border-radius:50%}
+  .card-foot{margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; border-top:1px solid var(--line-soft)}
+  .card-link{
+    font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-3);
+    display:inline-flex; align-items:center; gap:8px; transition:color .25s ease, gap .25s ease;
+  }
+  .card:hover .card-link{color:var(--bronze-deep); gap:12px}
+  .seasons{display:flex; gap:5px}
+  .seasons i{width:6px; height:6px; border-radius:50%; display:block; opacity:.85}
+  .s1{background:#d99fb0}.s2{background:#6fae86}.s3{background:#c07b3f}.s4{background:#8fb2d4}
+
+  /* ---------- bundle ---------- */
+  .bundle{background:var(--ivory-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .bundle-head{max-width:780px; margin-bottom:44px}
+  .bundle h2{font-family:var(--serif); font-weight:300; font-size:clamp(30px,3.8vw,50px); line-height:1.08; margin:0 0 18px; color:var(--ink)}
+  .bundle p{color:var(--ink-2); margin:0}
+  .bundle-media{
+    position:relative; overflow:hidden; border-radius:var(--radius); margin-bottom:48px;
+    background:#ffffff; border:1px solid var(--frame); padding:14px; box-shadow:var(--shadow-card);
+  }
+  .bundle-media img{width:100%; transition:transform 1.2s cubic-bezier(.2,.7,.3,1); border:1px solid var(--line-soft)}
+  .bundle-media:hover img{transform:scale(1.02)}
+  .bundle-detail{display:grid; grid-template-columns:1fr 360px; gap:64px; align-items:start}
+  .bundle-list{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:11px 28px}
+  .bundle-list li{font-size:13.5px; color:var(--ink-2); display:flex; gap:10px; align-items:flex-start}
+  .bundle-list li::before{content:"—"; color:var(--bronze-soft); flex:none}
+  .bundle-spec{font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3); margin:22px 0 0}
+  .price-block{display:flex; align-items:baseline; gap:14px; margin:0 0 6px}
+  .price-now{font-family:var(--serif); font-size:48px; line-height:1; color:var(--ink)}
+  .price-was{font-size:14px; color:var(--ink-3); text-decoration:line-through}
+  .save{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--bronze); margin:0 0 24px}
+  .fineprint{font-size:12px; color:var(--ink-3); margin:16px 0 0}
+  @media (max-width:900px){
+    .bundle-detail{grid-template-columns:1fr; gap:36px}
+    .bundle-list{grid-template-columns:1fr}
+  }
+
+  /* ---------- free ---------- */
+  .free-grid{display:grid; grid-template-columns:minmax(0,460px) 1fr; gap:56px; align-items:center}
+  .free-media{
+    border-radius:var(--radius); overflow:hidden; position:relative;
+    background:#ffffff; border:1px solid var(--frame); padding:14px; box-shadow:var(--shadow-card);
+  }
+  .free-media img{width:100%; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--line-soft)}
+  .free-tag{
+    position:absolute; top:26px; left:26px; z-index:2; background:rgba(26,25,22,.8);
+    border:1px solid rgba(244,239,228,.28); color:#f6f1e6;
+    font-size:10px; letter-spacing:.22em; text-transform:uppercase; padding:6px 11px; backdrop-filter:blur(6px); font-weight:500;
+  }
+  .free h2{font-family:var(--serif); font-weight:300; font-size:clamp(30px,3.6vw,46px); line-height:1.1; margin:0 0 16px; color:var(--ink)}
+  .free p{color:var(--ink-2); margin:0 0 26px; max-width:52ch}
+  @media (max-width:760px){
+    .free-grid{grid-template-columns:1fr; gap:32px}
+    .free-media{max-width:100%}
+  }
+
+  /* ---------- about / details ---------- */
+  .about{background:var(--ivory-soft); border-top:1px solid var(--line-soft)}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px}
+  .about h2{font-family:var(--serif); font-weight:300; font-size:clamp(30px,3.6vw,46px); line-height:1.1; margin:0 0 22px; color:var(--ink)}
+  .about p{color:var(--ink-2); margin:0 0 18px; max-width:60ch}
+  .details{display:grid; grid-template-columns:1fr; gap:0; border-top:1px solid var(--line)}
+  .detail{display:grid; grid-template-columns:130px 1fr; gap:20px; padding:20px 0; border-bottom:1px solid var(--line)}
+  .detail dt{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--bronze); margin:0}
+  .detail dd{margin:0; font-size:14px; color:var(--ink-2)}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr; gap:40px} }
+
+  /* ---------- footer ---------- */
+  .site-footer{background:var(--ivory-deep); border-top:1px solid var(--line); padding:64px 0 46px}
+  .foot-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:36px; align-items:flex-start}
+  .foot-brand{display:flex; align-items:center; gap:14px}
+  .foot-brand img{width:46px; height:46px}
+  .foot-brand strong{font-family:var(--serif); font-weight:500; letter-spacing:.28em; text-transform:uppercase; font-size:16px; display:block; color:var(--ink)}
+  .foot-brand span{font-size:12px; color:var(--ink-2); letter-spacing:.06em}
+  .foot-links{display:flex; flex-wrap:wrap; gap:10px 28px; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2)}
+  .foot-links a{transition:color .25s ease}
+  .foot-links a:hover{color:var(--bronze-deep)}
+  .foot-bottom{
+    margin-top:46px; padding-top:22px; border-top:1px solid var(--line);
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;
+    font-size:11.5px; color:var(--ink-2); letter-spacing:.04em;
+  }
+
+  /* ---------- card preview trigger ---------- */
+  .card-media{
+    display:block; width:100%; margin:0; padding:0; border:0; border-bottom:1px solid var(--line);
+    background:var(--ivory-deep); cursor:zoom-in; text-align:left; font:inherit; color:inherit;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .card-media:focus-visible{outline:1px solid var(--bronze); outline-offset:-4px}
+  .zoom-hint{
+    position:absolute; right:14px; bottom:14px; z-index:2;
+    display:inline-flex; align-items:center; gap:7px;
+    background:rgba(253,252,249,.93); border:1px solid var(--line-strong); color:var(--ink-2);
+    font-size:10px; letter-spacing:.2em; text-transform:uppercase; font-weight:500;
+    padding:7px 11px; opacity:0; transform:translateY(5px);
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .zoom-hint::before{content:"⤢"; font-size:11px; line-height:1; color:var(--bronze)}
+  .card:hover .zoom-hint, .card-media:focus-visible .zoom-hint{opacity:1; transform:none}
+  @media (hover:none){ .zoom-hint{opacity:.92; transform:none} }
+
+  /* ---------- lightbox ---------- */
+  body.lb-open{overflow:hidden}
+  .lb{position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:clamp(10px,2.2vw,30px)}
+  .lb[hidden]{display:none}
+  .lb-backdrop{
+    position:absolute; inset:0; background:rgba(24,22,18,.74);
+    -webkit-backdrop-filter:blur(7px) saturate(112%); backdrop-filter:blur(7px) saturate(112%);
+    opacity:0; transition:opacity .3s ease;
+  }
+  .lb.open .lb-backdrop{opacity:1}
+  .lb-panel{
+    position:relative; z-index:1; width:min(1180px,100%); max-height:100%;
+    display:flex; flex-direction:column; overflow:hidden;
+    background:var(--surface); border:1px solid rgba(248,245,238,.4); border-radius:3px;
+    box-shadow:0 44px 100px -44px rgba(10,9,7,.85);
+    opacity:0; transform:translateY(12px) scale(.992);
+    transition:opacity .3s ease, transform .4s cubic-bezier(.2,.7,.3,1);
+  }
+  .lb.open .lb-panel{opacity:1; transform:none}
+  .lb-close{
+    position:absolute; top:14px; right:14px; z-index:6; width:40px; height:40px;
+    display:grid; place-items:center; padding:0; cursor:pointer;
+    background:rgba(253,252,249,.94); border:1px solid var(--line-strong); border-radius:50%;
+    color:var(--ink); font-family:var(--sans); font-size:19px; line-height:1;
+    transition:background .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .lb-close:hover{background:#fff; border-color:var(--bronze); color:var(--bronze-deep)}
+  .lb-stage{
+    position:relative; flex:0 1 auto; min-height:0; display:flex; align-items:center; justify-content:center;
+    padding:clamp(16px,2.4vw,32px); background:var(--ivory-deep);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .lb-frame{
+    margin:0; display:flex; align-items:center; justify-content:center; max-width:100%; max-height:min(58vh,700px);
+    background:#fff; padding:8px; border:1px solid var(--frame); box-shadow:0 26px 56px -38px rgba(40,33,22,.75);
+  }
+  .lb-frame img{max-width:100%; max-height:calc(min(58vh,700px) - 18px); width:auto; height:auto; object-fit:contain}
+  .lb-nav{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:5;
+    width:44px; height:44px; display:grid; place-items:center; padding:0; cursor:pointer;
+    background:rgba(253,252,249,.93); border:1px solid var(--line-strong); border-radius:50%;
+    color:var(--ink); font-size:20px; line-height:1;
+    transition:background .25s ease, border-color .25s ease, color .25s ease, opacity .25s ease;
+  }
+  .lb-nav:hover{background:#fff; border-color:var(--bronze); color:var(--bronze-deep)}
+  .lb-prev{left:clamp(16px,2.4vw,32px)}
+  .lb-next{right:clamp(16px,2.4vw,32px)}
+  .lb-counter{
+    position:absolute; bottom:clamp(16px,2.4vw,32px); left:50%; transform:translateX(-50%);
+    font-size:10px; letter-spacing:.22em; color:var(--ivory); background:rgba(24,22,18,.62);
+    padding:5px 10px; border-radius:20px; font-variant-numeric:tabular-nums;
+  }
+  .lb-tabs{
+    display:flex; flex-wrap:wrap; gap:8px; flex:none;
+    padding:18px clamp(20px,3vw,34px) 0;
+  }
+  .lb-tab{
+    font-family:var(--sans); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; font-weight:500;
+    padding:9px 15px; border:1px solid var(--line); border-radius:2px; background:transparent;
+    color:var(--ink-3); cursor:pointer; transition:background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .lb-tab:hover{border-color:var(--bronze); color:var(--bronze-deep)}
+  .lb-tab[aria-selected="true"]{background:var(--ink); border-color:var(--ink); color:#f8f4ea}
+  .lb-info{
+    display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 30px;
+    padding:18px clamp(20px,3vw,34px) 4px;
+  }
+  .lb-eyebrow{font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; color:var(--bronze); margin:0 0 9px; font-weight:500}
+  .lb-title{font-family:var(--serif); font-weight:400; font-size:clamp(23px,2.6vw,31px); line-height:1.16; margin:0; color:var(--ink)}
+  .lb-spec{display:flex; flex-wrap:wrap; gap:6px 14px; margin:11px 0 0; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3)}
+  .lb-spec span{position:relative}
+  .lb-spec span + span::before{content:""; position:absolute; left:-8px; top:50%; width:2px; height:2px; background:var(--ink-3); border-radius:50%}
+  .lb-buy{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+  .lb-price{font-family:var(--serif); font-size:26px; line-height:1; color:var(--ink)}
+  .lb-buy .btn{padding:13px 22px}
+  .lb-hint{padding:0 clamp(20px,3vw,34px); margin:14px 0 18px; font-size:10.5px; letter-spacing:.12em; color:var(--ink-3); opacity:.8}
+  @media (max-width:760px){
+    .lb{padding:0}
+    .lb-panel{width:100%; height:100%; max-height:100%; border:0; border-radius:0}
+    .lb-stage{flex:1 1 auto; padding:12px}
+    .lb-frame{max-height:100%; padding:6px}
+    .lb-frame img{max-height:calc(100vh - 340px)}
+    .lb-nav{width:38px; height:38px; top:auto; bottom:14px; transform:none}
+    .lb-prev{left:12px}
+    .lb-next{right:12px}
+    .lb-counter{top:14px; bottom:auto; left:14px; transform:none}
+    .lb-tabs{flex-wrap:nowrap; overflow-x:auto; padding:14px 16px 0; scrollbar-width:none}
+    .lb-tabs::-webkit-scrollbar{display:none}
+    .lb-tab{flex:none}
+    .lb-info{padding:14px 16px 2px; gap:14px}
+    .lb-buy{width:100%; justify-content:space-between}
+    .lb-buy .btn{flex:1 1 auto; justify-content:center}
+    .lb-hint{display:none}
+    .lb-close{top:10px; right:10px; width:36px; height:36px; font-size:17px}
+  }
+
+  /* ---------- faq ---------- */
+  .faq{border-top:1px solid var(--line-soft)}
+  .faq-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start}
+  .faq-item{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow-soft);
+    transition:border-color .3s ease, box-shadow .3s ease, background .3s ease;
+  }
+  .faq-item[open]{background:#ffffff; border-color:var(--line-strong); box-shadow:var(--shadow-card)}
+  .faq-item summary{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+    padding:21px 22px; cursor:pointer; list-style:none;
+    font-family:var(--serif); font-size:19px; font-weight:500; line-height:1.32; color:var(--ink);
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::marker{content:""}
+  .faq-item summary::after{
+    content:"+"; flex:none; font-family:var(--sans); font-weight:300; font-size:21px; line-height:1;
+    color:var(--bronze); margin-top:1px; transition:transform .25s ease;
+  }
+  .faq-item[open] summary::after{content:"−"}
+  .faq-item summary:hover{color:var(--bronze-deep)}
+  .faq-a{padding:0 22px 22px; margin:0; font-size:13.5px; line-height:1.75; color:var(--ink-2); max-width:64ch}
+  @media (max-width:860px){ .faq-grid{grid-template-columns:1fr} }
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1; transform:none; transition:none}
+    .card, .card-media img, .bundle-media img{transition:none}
+  }
+  :focus-visible{outline:1px solid var(--bronze); outline-offset:4px}
+  .skip{position:absolute; left:-9999px; top:0; background:var(--ink); color:var(--ivory); padding:10px 16px; z-index:100}
+  .skip:focus{left:12px; top:12px}
+
+  /* Korean wraps at word boundaries, and anchors clear the fixed header */
+  html[lang="ko"] body{word-break:keep-all; overflow-wrap:break-word}
+  html[lang="ko"] .hero h1{font-size:clamp(34px,4.6vw,60px); line-height:1.14}
+  section[id]{scroll-margin-top:90px}
+
+  /* ---------- narrow screens: hero & rhythm ---------- */
+  @media (max-width:760px){
+    .hero{padding-top:78px}
+    .hero-frame{padding:0 14px}
+    .hero-plate{min-height:min(76vh, 620px)}
+    .hero-inner{padding:96px 20px 32px}
+    .section{padding:84px 0}
+  }
+  @media (max-width:430px){
+    .hero-inner{padding:80px 18px 28px}
+    .hero-meta{gap:8px 18px; font-size:10.5px}
+  }
+</style>
+<noscript><style>.reveal{opacity:1;transform:none} html.i18n-boot body{opacity:1}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#collection" data-i18n="skip">Skip to the collection</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Creative MUNG, home" data-i18n-aria="brand.home">
+      <img src="../assets/img/emblem-192.png" alt="Creative MUNG emblem: a tree divided into four seasons above a lakeside dock" data-i18n-alt="brand.emblem" width="38" height="38">
+      <span class="brand-name">Creative MUNG</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main" data-i18n-aria="nav.label">
+      <a href="#collection" data-i18n="nav.collection">Collection</a>
+      <a href="#bundle" data-i18n="nav.bundle">Bundle</a>
+      <a href="#free" data-i18n="nav.free">Free sample</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a class="ext" href="https://payhip.com/MUNGStudio?utm_source=creativemung_site&amp;utm_medium=nav" target="_blank" rel="noopener" data-i18n="nav.payhip">Payhip Store</a>
+      <a class="ext" href="https://www.pinterest.com/ELOJO1220/four-seasons-fantasy-landscapes/" target="_blank" rel="noopener">Pinterest</a>
+    </nav>
+    <div class="lang" id="lang">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Change language" data-i18n-aria="lang.change" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/>
+        </svg>
+        <span id="langCode">EN</span>
+        <svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+      </button>
+      <ul class="lang-menu" id="langMenu" role="menu" aria-label="Language" data-i18n-aria="lang.label">
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-lang="en" lang="en">English</button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="ko" lang="ko">한국어</button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="ja" lang="ja">日本語</button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="zh" lang="zh-Hans">中文</button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" lang="es">Español</button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" lang="fr">Français</button></li>
+      </ul>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" data-i18n="menu">Menu</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-frame">
+      <div class="hero-plate">
+        <div class="hero-media">
+          <img src="../assets/img/hero-gyeonghoeru.jpg"
+               srcset="../assets/img/hero-gyeonghoeru-sm.jpg 1100w, ../assets/img/hero-gyeonghoeru.jpg 1920w"
+               sizes="100vw" alt="Gyeonghoeru Pavilion in autumn, its lantern-lit reflection under a golden river of stars" data-i18n-alt="hero.alt" width="1920" height="1080">
+        </div>
+        <div class="hero-inner">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Korean seasonal fantasy — digital wallpapers</p>
+          <h1 data-i18n-html="hero.title">One landscape.<br>Four seasons.<br><em>Yours to keep.</em></h1>
+          <p class="lead" data-i18n="hero.lead">Quiet corners of Korea — a lakeside dock, a hanok courtyard, a stone bridge, a star-lit pavilion — each place imagined four times over, from the first blossom to the deepest snow.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#collection" data-i18n="hero.cta1">Browse the collection</a>
+            <a class="btn" href="#bundle" data-i18n="hero.cta2">The master bundle · US$12.99</a>
+          </div>
+          <div class="hero-meta">
+            <span data-i18n="hero.meta1">8 sets · 32 wallpapers</span>
+            <span data-i18n="hero.meta2">From US$3.00</span>
+            <span data-i18n="hero.meta3">Up to 4442 × 2500 px</span>
+            <span data-i18n="hero.meta4">Personal-use license</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="section" id="collection">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow" data-i18n="col.eyebrow">The collection</p>
+          <h2 data-i18n="col.title">Each set, four ways</h2>
+        </div>
+        <p data-i18n="col.desc">Every pack holds the same place through spring, summer, autumn and winter. The weather, the light and the colour change; the composition stays, so the four images sit together as one series.</p>
+      </div>
+
+      <div class="grid">
+
+        <article class="card reveal">
+          <button class="card-media" type="button"
+                  data-pack="gyeonghoeru" data-dir="gyeonghoeru"
+                  data-buy="https://payhip.com/b/JUfwb?utm_source=creativemung_site&amp;utm_medium=collection" data-ratio="16:9" data-px="4442 × 2500"
+                  aria-label="Gyeonghoeru Pavilion — preview">
+            <span class="badge" data-i18n="badge.new">New</span>
+            <img src="../assets/covers/gyeonghoeru-sm.jpg" srcset="../assets/covers/gyeonghoeru-sm.jpg 700w, ../assets/covers/gyeonghoeru.jpg 1200w" sizes="(max-width:700px) 92vw, 380px" loading="lazy" alt="" data-i18n-alt="alt.gyeonghoeru" width="1200" height="800">
+            <span class="zoom-hint" data-i18n="card.preview">Preview</span>
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title" data-i18n="place.gyeonghoeru">Gyeonghoeru Pavilion</h3>
+              <span class="price">US$3.00</span>
+            </div>
+            <div class="card-spec"><span data-i18n="spec.seasons">4 seasons</span><span>16:9</span><span>4442 × 2500 px</span></div>
+            <div class="card-foot">
+              <a class="card-link" href="https://payhip.com/b/JUfwb?utm_source=creativemung_site&amp;utm_medium=collection" target="_blank" rel="noopener"><span data-i18n="card.link">View on Payhip</span> <span aria-hidden="true">↗</span></a>
+              <span class="seasons" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <button class="card-media" type="button"
+                  data-pack="halla" data-dir="hallasan"
+                  data-buy="https://payhip.com/b/1XcCW?utm_source=creativemung_site&amp;utm_medium=collection" data-ratio="3:2" data-px="3840 × 2560"
+                  aria-label="Halla Mountain — preview">
+            <img src="../assets/covers/hallasan-sm.jpg" srcset="../assets/covers/hallasan-sm.jpg 700w, ../assets/covers/hallasan.jpg 1200w" sizes="(max-width:700px) 92vw, 380px" loading="lazy" alt="" data-i18n-alt="alt.halla" width="1200" height="800">
+            <span class="zoom-hint" data-i18n="card.preview">Preview</span>
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title" data-i18n="place.halla">Halla Mountain</h3>
+              <span class="price">US$3.00</span>
+            </div>
+            <div class="card-spec"><span data-i18n="spec.seasons">4 seasons</span><span>3:2</span><span>3840 × 2560 px</span></div>
+            <div class="card-foot">
+              <a class="card-link" href="https://payhip.com/b/1XcCW?utm_source=creativemung_site&amp;utm_medium=collection" target="_blank" rel="noopener"><span data-i18n="card.link">View on Payhip</span> <span aria-hidden="true">↗</span></a>
+              <span class="seasons" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <button class="card-media" type="button"
+                  data-pack="seongsan" data-dir="seongsan"
+                  data-buy="https://payhip.com/b/BnwPX?utm_source=creativemung_site&amp;utm_medium=collection" data-ratio="1:1" data-px="2600 × 2600"
+                  aria-label="Seongsan Ilchulbong — preview">
+            <img src="../assets/covers/seongsan-sm.jpg" srcset="../assets/covers/seongsan-sm.jpg 700w, ../assets/covers/seongsan.jpg 1200w" sizes="(max-width:700px) 92vw, 380px" loading="lazy" alt="" data-i18n-alt="alt.seongsan" width="1200" height="800">
+            <span class="zoom-hint" data-i18n="card.preview">Preview</span>
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title" data-i18n="place.seongsan">Seongsan Ilchulbong</h3>
+              <span class="price">US$3.00</span>
+            </div>
+            <div class="card-spec"><span data-i18n="spec.seasons">4 seasons</span><span>1:1</span><span>2600 × 2600 px</span></div>
+            <div class="card-foot">
+              <a class="card-link" href="https://payhip.com/b/BnwPX?utm_source=creativemung_site&amp;utm_medium=collection" target="_blank" rel="noopener"><span data-i18n="card.link">View on Payhip</span> <span aria-hidden="true">↗</span></a>
+              <span class="seasons" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <button class="card-media" type="button"
+                  data-pack="dock" data-dir="lake"
+                  data-buy="https://payhip.com/b/qAw4V?utm_source=creativemung_site&amp;utm_medium=collection" data-ratio="16:9" data-px="4442 × 2500"
+                  aria-label="Lakeside Dock — preview">
+            <img src="../assets/covers/lake-sm.jpg" srcset="../assets/covers/lake-sm.jpg 700w, ../assets/covers/lake.jpg 1200w" sizes="(max-width:700px) 92vw, 380px" loading="lazy" alt="" data-i18n-alt="alt.dock" width="1200" height="800">
+            <span class="zoom-hint" data-i18n="card.preview">Preview</span>
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title" data-i18n="place.dock">Lakeside Dock</h3>
+              <span class="price">US$3.00</span>
+            </div>
+            <div class="card-spec"><span data-i18n="spec.seasons">4 seasons</span><span>16:9</span><span>4442 × 2500 px</span></div>
+            <div class="card-foot">
+              <a class="card-link" href="https://payhip.com/b/qAw4V?utm_source=creativemung_site&amp;utm_medium=collection" target="_blank" rel="noopener"><span data-i18n="card.link">View on Payhip</span> <span aria-hidden="true">↗</span></a>
+              <span class="seasons" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <button class="card-media" type="button"
+                  data-pack="hanok" data-dir="hanok"
+                  data-buy="https://payhip.com/b/hI7is?utm_source=creativemung_site&amp;utm_medium=collection" data-ratio="16:9" data-px="4442 × 2500"
+                  aria-label="Hanok Courtyard — preview">
+            <img src="../assets/covers/hanok-sm.jpg" srcset="../assets/covers/hanok-sm.jpg 700w, ../assets/covers/hanok.jpg 1200w" sizes="(max-width:700px) 92vw, 380px" loading="lazy" alt="" data-i18n-alt="alt.hanok" width="1200" height="800">
+            <span class="zoom-hint" data-i18n="card.preview">Preview</span>
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title" data-i18n="place.hanok">Hanok Courtyard</h3>
+              <span class="price">US$3.00</span>
+            </div>
+            <div class="card-spec"><span data-i18n="spec.seasons">4 seasons</span><span>16:9</span><span>4442 × 2500 px</span></div>
+            <div class="card-foot">
+              <a class="card-link" href="https://payhip.com/b/hI7is?utm_source=creativemung_site&amp;utm_medium=collection" target="_blank" rel="noopener"><span data-i18n="card.link">View on Payhip</span> <span aria-hidden="true">↗</span></a>
+              <span class="seasons" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <button class="card-media" type="button"
+                  data-pack="lighthouse" data-dir="lighthouse"
+                  data-buy="https://payhip.com/b/lXWtq?utm_source=creativemung_site&amp;utm_medium=collection" data-ratio="16:9" data-px="4442 × 2500"
+                  aria-label="Coastal Lighthouse — preview">
+            <img src="../assets/covers/lighthouse-sm.jpg" srcset="../assets/covers/lighthouse-sm.jpg 700w, ../assets/covers/lighthouse.jpg 1200w" sizes="(max-width:700px) 92vw, 380px" loading="lazy" alt="" data-i18n-alt="alt.lighthouse" width="1200" height="800">
+            <span class="zoom-hint" data-i18n="card.preview">Preview</span>
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title" data-i18n="place.lighthouse">Coastal Lighthouse</h3>
+              <span class="price">US$3.00</span>
+            </div>
+            <div class="card-spec"><span data-i18n="spec.seasons">4 seasons</span><span>16:9</span><span>4442 × 2500 px</span></div>
+            <div class="card-foot">
+              <a class="card-link" href="https://payhip.com/b/lXWtq?utm_source=creativemung_site&amp;utm_medium=collection" target="_blank" rel="noopener"><span data-i18n="card.link">View on Payhip</span> <span aria-hidden="true">↗</span></a>
+              <span class="seasons" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <button class="card-media" type="button"
+                  data-pack="bridge" data-dir="stone-bridge"
+                  data-buy="https://payhip.com/b/NfBA7?utm_source=creativemung_site&amp;utm_medium=collection" data-ratio="16:9" data-px="4442 × 2500"
+                  aria-label="Forest Stone Bridge — preview">
+            <img src="../assets/covers/stone-bridge-sm.jpg" srcset="../assets/covers/stone-bridge-sm.jpg 700w, ../assets/covers/stone-bridge.jpg 1200w" sizes="(max-width:700px) 92vw, 380px" loading="lazy" alt="" data-i18n-alt="alt.bridge" width="1200" height="800">
+            <span class="zoom-hint" data-i18n="card.preview">Preview</span>
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title" data-i18n="place.bridge">Forest Stone Bridge</h3>
+              <span class="price">US$3.00</span>
+            </div>
+            <div class="card-spec"><span data-i18n="spec.seasons">4 seasons</span><span>16:9</span><span>4442 × 2500 px</span></div>
+            <div class="card-foot">
+              <a class="card-link" href="https://payhip.com/b/NfBA7?utm_source=creativemung_site&amp;utm_medium=collection" target="_blank" rel="noopener"><span data-i18n="card.link">View on Payhip</span> <span aria-hidden="true">↗</span></a>
+              <span class="seasons" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <button class="card-media" type="button"
+                  data-pack="lonetree" data-dir="lone-tree"
+                  data-buy="https://payhip.com/b/7dZts?utm_source=creativemung_site&amp;utm_medium=collection" data-ratio="16:9" data-px="4442 × 2500"
+                  aria-label="Lone Tree Hill — preview">
+            <img src="../assets/covers/lone-tree-sm.jpg" srcset="../assets/covers/lone-tree-sm.jpg 700w, ../assets/covers/lone-tree.jpg 1200w" sizes="(max-width:700px) 92vw, 380px" loading="lazy" alt="" data-i18n-alt="alt.lonetree" width="1200" height="800">
+            <span class="zoom-hint" data-i18n="card.preview">Preview</span>
+          </button>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title" data-i18n="place.lonetree">Lone Tree Hill</h3>
+              <span class="price">US$3.00</span>
+            </div>
+            <div class="card-spec"><span data-i18n="spec.seasons">4 seasons</span><span>16:9</span><span>4442 × 2500 px</span></div>
+            <div class="card-foot">
+              <a class="card-link" href="https://payhip.com/b/7dZts?utm_source=creativemung_site&amp;utm_medium=collection" target="_blank" rel="noopener"><span data-i18n="card.link">View on Payhip</span> <span aria-hidden="true">↗</span></a>
+              <span class="seasons" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BUNDLE -->
+  <section class="section bundle" id="bundle">
+    <div class="wrap">
+      <div class="bundle-head reveal">
+        <p class="eyebrow" data-i18n="bundle.eyebrow">Best value</p>
+        <h2 data-i18n="bundle.title">Complete Korean Seasonal Fantasy Master Bundle</h2>
+        <p data-i18n="bundle.desc">Seven sets — twenty-eight images — in one download. A full year of the collection in a single file, at less than the price of five individual packs.</p>
+      </div>
+      <div class="bundle-media reveal">
+        <img src="../assets/covers/bundle-montage-sm.jpg" srcset="../assets/covers/bundle-montage-sm.jpg 700w, ../assets/covers/bundle-montage.jpg 1600w" sizes="(max-width:1240px) 92vw, 1180px" loading="lazy" alt="Seven autumn scenes from the bundle: a lakeside dock, a hanok courtyard, a lighthouse, a stone bridge, Halla Mountain, a lone tree and Seongsan Ilchulbong" data-i18n-alt="bundle.alt" width="1600" height="501">
+      </div>
+      <div class="bundle-detail">
+        <div class="reveal">
+          <ul class="bundle-list">
+            <li data-i18n="place.dock">Lakeside Dock</li>
+            <li data-i18n="place.hanok">Hanok Courtyard</li>
+            <li data-i18n="place.lighthouse">Coastal Lighthouse</li>
+            <li data-i18n="place.bridge">Forest Stone Bridge</li>
+            <li data-i18n="place.seongsan">Seongsan Ilchulbong</li>
+            <li data-i18n="place.lonetree">Lone Tree Hill</li>
+            <li data-i18n="place.halla">Halla Mountain</li>
+          </ul>
+          <p class="bundle-spec" data-i18n="bundle.spec">7 packs · 28 images · JPG 300 dpi</p>
+        </div>
+        <div class="reveal">
+          <div class="price-block">
+            <span class="price-now">US$12.99</span>
+            <span class="price-was">US$21.00</span>
+          </div>
+          <p class="save" data-i18n="bundle.save">Save US$8.01 — 38% off</p>
+          <a class="btn btn-solid" href="https://payhip.com/b/WdvU5?utm_source=creativemung_site&amp;utm_medium=bundle" target="_blank" rel="noopener"><span data-i18n="bundle.cta">Get the bundle on Payhip</span> <span aria-hidden="true">↗</span></a>
+          <p class="fineprint" data-i18n="bundle.note">The bundle collects the seven original sets. Gyeonghoeru Pavilion was released later and is sold on its own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE -->
+  <section class="section free" id="free">
+    <div class="wrap free-grid">
+      <div class="free-media reveal">
+        <span class="free-tag" data-i18n="free.tag">Free download</span>
+        <img src="../assets/covers/free-spring.jpg" srcset="../assets/covers/free-spring-sm.jpg 700w, ../assets/covers/free-spring.jpg 1200w" sizes="(max-width:760px) 92vw, 460px" loading="lazy" alt="Spring at a hanok courtyard: cherry blossoms over a tiled wall beside a quiet pond" data-i18n-alt="free.alt" width="1200" height="675">
+      </div>
+      <div class="reveal">
+        <p class="eyebrow" data-i18n="nav.free">Free sample</p>
+        <h2 data-i18n="free.title">Try spring, on us.</h2>
+        <p data-i18n="free.desc">One full-resolution image from the Hanok Courtyard set — spring cherry blossoms, 16:9 at 4442 × 2500 px — yours at no cost. Set it as your wallpaper, then come back for the season that matches the light in your room.</p>
+        <a class="btn" href="https://payhip.com/b/XBqxY?utm_source=creativemung_site&amp;utm_medium=free_sample" target="_blank" rel="noopener"><span data-i18n="free.cta">Download the free sample</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <p class="eyebrow" data-i18n="nav.about">About</p>
+        <h2 data-i18n="about.title">Small, still moments</h2>
+        <p data-i18n="about.p1">Creative MUNG makes calm seasonal landscapes — the same quiet scene, reimagined four ways. A lakeside dock at dawn, the first snow on a wooden bridge, lantern light on a winter night, a pavilion under the Milky Way.</p>
+        <p data-i18n="about.p2">Each set is rendered at high resolution, up to 4442 × 2500 px at 300 dpi, so it works as a desktop wallpaper, a presentation or video background, or a print at home. Exact dimensions are listed on every product.</p>
+        <p data-i18n="about.p3">Every image is AI-assisted digital artwork, finished and upscaled in the studio. New seasonal sets are added as they are made.</p>
+      </div>
+      <div class="reveal">
+        <dl class="details">
+          <div class="detail"><dt data-i18n="d.files">Files</dt><dd data-i18n="d.files.v">JPG · 300 dpi · up to 4442 × 2500 px, dimensions shown per pack</dd></div>
+          <div class="detail"><dt data-i18n="d.format">Format</dt><dd data-i18n="d.format.v">Four images per pack — spring, summer, autumn and winter — delivered as a ZIP</dd></div>
+          <div class="detail"><dt data-i18n="d.license">License</dt><dd data-i18n="d.license.v">Personal use only · no resale, redistribution or commercial use</dd></div>
+          <div class="detail"><dt data-i18n="d.delivery">Delivery</dt><dd data-i18n="d.delivery.v">Instant download from Payhip after checkout</dd></div>
+          <div class="detail"><dt data-i18n="d.payment">Payment</dt><dd data-i18n="d.payment.v">Card or PayPal, handled by Payhip</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow" data-i18n="faq.eyebrow">Good to know</p>
+          <h2 data-i18n="faq.title">FAQ &amp; license</h2>
+        </div>
+        <p data-i18n="faq.intro">Licensing, resolution, delivery and what the bundle includes — in short.</p>
+      </div>
+      <div class="faq-grid">
+        <details class="faq-item reveal">
+          <summary><span data-i18n="faq.q1">License and where you can use it</span></summary>
+          <p class="faq-a" data-i18n="faq.a1">Every pack is for personal use: set it as a wallpaper on your own computer, phone or tablet, or keep it in your own collection. Commercial use, resale, redistribution (including sharing the files publicly) and using the artwork to make products for sale are not allowed.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary><span data-i18n="faq.q2">File format and resolution</span></summary>
+          <p class="faq-a" data-i18n="faq.a2">Each pack holds four high-resolution JPG files — spring, summer, autumn and winter — delivered together in one ZIP. Pixel sizes differ by pack (16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px), and the exact size is listed on each product. Files also carry 300 DPI metadata, but for a wallpaper the pixel size is what matters; when printing, the paper size and the image ratio decide the result.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary><span data-i18n="faq.q3">Payment, download and refunds</span></summary>
+          <p class="faq-a" data-i18n="faq.a3">Checkout is handled by Payhip, with card or PayPal. As soon as payment is confirmed, your download link appears on the order page and is emailed to you. Because these are digital files, we can't offer a refund once the download has started — if a download fails or a file is damaged, write to us and we'll send a fresh copy.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary><span data-i18n="faq.q4">What is in the master bundle?</span></summary>
+          <p class="faq-a" data-i18n="faq.a4">The master bundle (US$12.99) collects the first seven packs — 28 images — at less than the price of five single packs. Newer sets such as Gyeonghoeru Pavilion are released on their own first, and may be gathered into a new bundle later.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="../assets/img/emblem-192.png" alt="" width="46" height="46" loading="lazy">
+        <div>
+          <strong>Creative MUNG</strong>
+          <span data-i18n="foot.tagline">Korean seasonal fantasy · digital art</span>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="Footer" data-i18n-aria="foot.label">
+        <a href="https://payhip.com/MUNGStudio?utm_source=creativemung_site&amp;utm_medium=footer" target="_blank" rel="noopener" data-i18n="nav.payhip">Payhip Store</a>
+        <a href="https://www.pinterest.com/ELOJO1220/four-seasons-fantasy-landscapes/" target="_blank" rel="noopener" data-i18n="foot.pinterest">Pinterest board</a>
+        <a href="https://payhip.com/MUNGStudio/contact" target="_blank" rel="noopener" data-i18n="foot.contact">Contact</a>
+        <a href="#collection" data-i18n="nav.collection">Collection</a>
+        <a href="#bundle" data-i18n="nav.bundle">Bundle</a>
+        <a href="#faq" data-i18n="foot.faq">FAQ &amp; license</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="foot.rights">© 2026 Creative MUNG. All artwork is AI-assisted digital art.</span>
+      <span data-i18n="foot.made">Made in Korea.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-panel">
+    <button class="lb-close" type="button" data-lb-close aria-label="Close" data-i18n-aria="lb.close">×</button>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="Previous image" data-i18n-aria="lb.prev">‹</button>
+      <figure class="lb-frame"><img id="lbImg" alt="" width="1300" height="732" decoding="async"></figure>
+      <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="Next image" data-i18n-aria="lb.next">›</button>
+      <span class="lb-counter" id="lbCounter">1 / 4</span>
+    </div>
+    <div class="lb-tabs" id="lbTabs" role="group" aria-label="Season" data-i18n-aria="lb.tabs">
+      <button class="lb-tab" type="button" data-season="spring" aria-pressed="true" data-i18n="season.spring">Spring</button>
+      <button class="lb-tab" type="button" data-season="summer" aria-pressed="false" data-i18n="season.summer">Summer</button>
+      <button class="lb-tab" type="button" data-season="autumn" aria-pressed="false" data-i18n="season.autumn">Autumn</button>
+      <button class="lb-tab" type="button" data-season="winter" aria-pressed="false" data-i18n="season.winter">Winter</button>
+    </div>
+    <div class="lb-info">
+      <div>
+        <p class="lb-eyebrow" id="lbSeason" data-i18n="season.spring">Spring</p>
+        <h2 class="lb-title" id="lbTitle">Gyeonghoeru Pavilion</h2>
+        <p class="lb-spec">
+          <span id="lbRatio">16:9</span>
+          <span id="lbPx">4442 × 2500 px</span>
+          <span data-i18n="lb.personal">Personal use only</span>
+        </p>
+      </div>
+      <div class="lb-buy">
+        <span class="lb-price">US$3.00</span>
+        <a class="btn btn-solid" id="lbBuy" href="#" target="_blank" rel="noopener"><span data-i18n="lb.buy">Buy on Payhip</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <p class="lb-hint" data-i18n="lb.hint">Use ← → or swipe · Esc to close</p>
+  </div>
+</div>
+
+<script>
+  /* ---------- translations ---------- */
+  var CM_I18N = {
+    en: {
+      "doc.title": "Creative MUNG — Korean Seasonal Fantasy Wallpapers",
+      "doc.desc": "Calm seasonal landscapes of Korea — a lakeside dock, a hanok courtyard, a stone bridge, a star-lit pavilion — each place reimagined in four seasons. High-resolution wallpapers, from US$3.00.",
+      "lang.label": "Language",
+      "lang.change": "Change language",
+      "brand.home": "Creative MUNG, home",
+      "brand.emblem": "Creative MUNG emblem: a tree divided into four seasons above a lakeside dock",
+      "skip": "Skip to the collection",
+      "nav.label": "Main",
+      "nav.collection": "Collection",
+      "nav.bundle": "Bundle",
+      "nav.free": "Free sample",
+      "nav.about": "About",
+      "nav.payhip": "Payhip Store",
+      "menu": "Menu",
+      "hero.eyebrow": "Korean seasonal fantasy — digital wallpapers",
+      "hero.title": "One landscape.<br>Four seasons.<br><em>Yours to keep.</em>",
+      "hero.lead": "Quiet corners of Korea — a lakeside dock, a hanok courtyard, a stone bridge, a star-lit pavilion — each place imagined four times over, from the first blossom to the deepest snow.",
+      "hero.cta1": "Browse the collection",
+      "hero.cta2": "The master bundle · US$12.99",
+      "hero.meta1": "8 sets · 32 wallpapers",
+      "hero.meta2": "From US$3.00",
+      "hero.meta3": "Up to 4442 × 2500 px",
+      "hero.meta4": "Personal-use license",
+      "hero.alt": "Gyeonghoeru Pavilion in autumn, its lantern-lit reflection under a golden river of stars",
+      "col.eyebrow": "The collection",
+      "col.title": "Each set, four ways",
+      "col.desc": "Every set begins with a real place in Korea — the pavilion at Gyeonghoeru, the ridge of Halla Mountain, a stone bridge deep in the forest. Then each season is drawn anew: blossom light in spring, storm skies in summer, lanterns and maple in autumn, the Milky Way over snow in winter. One place, four different stories.",
+      "badge.new": "New",
+      "spec.seasons": "4 seasons",
+      "card.link": "View on Payhip",
+      "place.gyeonghoeru": "Gyeonghoeru Pavilion",
+      "place.halla": "Halla Mountain",
+      "place.seongsan": "Seongsan Ilchulbong",
+      "place.dock": "Lakeside Dock",
+      "place.hanok": "Hanok Courtyard",
+      "place.lighthouse": "Coastal Lighthouse",
+      "place.bridge": "Forest Stone Bridge",
+      "place.lonetree": "Lone Tree Hill",
+      "alt.gyeonghoeru": "Gyeonghoeru Pavilion in four seasons: cherry blossom, summer willow, autumn maple and winter snow beneath the Milky Way",
+      "alt.halla": "Halla Mountain in four seasons",
+      "alt.seongsan": "Seongsan Ilchulbong in four seasons",
+      "alt.dock": "A lakeside wooden dock in four seasons",
+      "alt.hanok": "A hanok courtyard in four seasons",
+      "alt.lighthouse": "A coastal lighthouse in four seasons",
+      "alt.bridge": "A forest stone bridge in four seasons",
+      "alt.lonetree": "A lone tree on a quiet hill in four seasons",
+      "bundle.eyebrow": "Best value",
+      "bundle.title": "Complete Korean Seasonal Fantasy Master Bundle",
+      "bundle.desc": "Seven sets — twenty-eight images — in one download. A full year of the collection in a single file, at less than the price of five individual packs.",
+      "bundle.alt": "Seven autumn scenes from the bundle: a lakeside dock, a hanok courtyard, a lighthouse, a stone bridge, Halla Mountain, a lone tree and Seongsan Ilchulbong",
+      "bundle.spec": "7 packs · 28 images · high-resolution JPG",
+      "bundle.save": "Save US$8.01 — 38% off",
+      "bundle.cta": "Get the bundle on Payhip",
+      "bundle.note": "The bundle collects the seven original sets. Gyeonghoeru Pavilion was released later and is sold on its own.",
+      "free.tag": "Free download",
+      "free.title": "Try spring, on us.",
+      "free.desc": "One full-resolution image from the Hanok Courtyard set — spring cherry blossoms, 16:9 at 4442 × 2500 px — yours at no cost. Set it as your wallpaper, then come back for the season that matches the light in your room.",
+      "free.cta": "Download the free sample",
+      "free.alt": "Spring at a hanok courtyard: cherry blossoms over a tiled wall beside a quiet pond",
+      "about.title": "Small, still moments",
+      "about.p1": "Creative MUNG makes calm seasonal landscapes from real places in Korea — a lakeside dock, a hanok courtyard, a stone bridge, Gyeonghoeru at night. Each place is reimagined four times, with its own light, sky and story, from the first blossom to the deepest snow.",
+      "about.p2": "Each set is made at high resolution — up to 4442 × 2500 px, with the exact pixel size listed on every product — so it fits a desktop, laptop or phone screen without stretching. The JPG files also carry 300 DPI metadata; for a wallpaper the pixel size is what matters, and printed results depend on the paper size and the image's ratio.",
+      "about.p3": "Every image is AI-assisted digital artwork, finished and upscaled in the studio. New seasonal sets are added as they are made.",
+      "d.files": "Files",
+      "d.files.v": "High-resolution JPG · up to 4442 × 2500 px · exact size shown on each pack",
+      "d.format": "Format",
+      "d.format.v": "Four images per pack — spring, summer, autumn and winter — delivered as a ZIP",
+      "d.license": "License",
+      "d.license.v": "Personal use only · no resale, redistribution or commercial use",
+      "d.delivery": "Delivery",
+      "d.delivery.v": "Instant download from Payhip after checkout",
+      "d.payment": "Payment",
+      "d.payment.v": "Card or PayPal, handled by Payhip",
+      "foot.label": "Footer",
+      "foot.tagline": "Korean seasonal fantasy · digital art",
+      "foot.pinterest": "Pinterest board",
+      "foot.contact": "Contact",
+      "foot.rights": "© 2026 Creative MUNG. All artwork is AI-assisted digital art.",
+      "foot.made": "Made in Korea.",
+      "card.preview": "Preview",
+      "nav.faq": "FAQ",
+      "foot.faq": "FAQ & license",
+      "lb.close": "Close",
+      "lb.prev": "Previous image",
+      "lb.next": "Next image",
+      "lb.buy": "Buy on Payhip",
+      "lb.personal": "Personal use only",
+      "lb.tabs": "Season",
+      "lb.hint": "Use ← → or swipe to browse · Esc to close",
+      "season.spring": "Spring",
+      "season.summer": "Summer",
+      "season.autumn": "Autumn",
+      "season.winter": "Winter",
+      "faq.eyebrow": "Good to know",
+      "faq.title": "FAQ & license",
+      "faq.intro": "Licensing, resolution, delivery and what the bundle includes — in short.",
+      "faq.q1": "License and where you can use it",
+      "faq.a1": "Every pack is for personal use: set it as a wallpaper on your own computer, phone or tablet, or keep it in your own collection. Commercial use, resale, redistribution (including sharing the files publicly) and using the artwork to make products for sale are not allowed.",
+      "faq.q2": "File format and resolution",
+      "faq.a2": "Each pack holds four high-resolution JPG files — spring, summer, autumn and winter — delivered together in one ZIP. Pixel sizes differ by pack (16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px), and the exact size is listed on each product. Files also carry 300 DPI metadata, but for a wallpaper the pixel size is what matters; when printing, the paper size and the image ratio decide the result.",
+      "faq.q3": "Payment, download and refunds",
+      "faq.a3": "Checkout is handled by Payhip, with card or PayPal. As soon as payment is confirmed, your download link appears on the order page and is emailed to you. Because these are digital files, we can't offer a refund once the download has started — if a download fails or a file is damaged, write to us and we'll send a fresh copy.",
+      "faq.q4": "What is in the master bundle?",
+      "faq.a4": "The master bundle (US$12.99) collects the first seven packs — 28 images — at less than the price of five single packs. Newer sets such as Gyeonghoeru Pavilion are released on their own first, and may be gathered into a new bundle later."
+    },
+
+    ko: {
+      "doc.title": "Creative MUNG — 한국 사계절 판타지 배경화면",
+      "doc.desc": "한국의 고요한 사계절 풍경 — 호숫가 나루터, 한옥 마당, 돌다리, 별빛 아래 누각. 네 계절로 다시 그린 고해상도 배경화면, US$3.00부터.",
+      "lang.label": "언어",
+      "lang.change": "언어 변경",
+      "brand.home": "Creative MUNG, 홈으로",
+      "brand.emblem": "Creative MUNG 엠블럼: 호숫가 나루터 위로 사계절로 나뉜 나무",
+      "skip": "컬렉션으로 바로 가기",
+      "nav.label": "주요 메뉴",
+      "nav.collection": "컬렉션",
+      "nav.bundle": "번들",
+      "nav.free": "무료 샘플",
+      "nav.about": "소개",
+      "nav.payhip": "Payhip 스토어",
+      "menu": "메뉴",
+      "hero.eyebrow": "한국의 사계절 환상 — 디지털 배경화면",
+      "hero.title": "하나의 풍경.<br>네 계절.<br><em>당신의 것으로.</em>",
+      "hero.lead": "한국의 조용한 모퉁이들 — 호숫가 나루터, 한옥 마당, 돌다리, 별빛 아래 누각. 그곳을 첫 꽃이 피는 봄부터 가장 깊은 눈의 겨울까지, 네 번씩 다시 그렸습니다.",
+      "hero.cta1": "컬렉션 둘러보기",
+      "hero.cta2": "마스터 번들 · US$12.99",
+      "hero.meta1": "8개 세트 · 32장",
+      "hero.meta2": "US$3.00부터",
+      "hero.meta3": "최대 4442 × 2500 px",
+      "hero.meta4": "개인용 라이선스",
+      "hero.alt": "가을의 경회루, 금빛 별의 강 아래로 등불이 비친 모습",
+      "col.eyebrow": "컬렉션",
+      "col.title": "세트마다, 네 가지 계절",
+      "col.desc": "모든 세트는 한국의 실제 명소에서 시작합니다. 경회루의 누각, 한라산의 능선, 숲속 깊은 곳의 돌다리처럼요. 그 위에 계절마다 다른 빛과 하늘, 등불과 은하수를 새로 담아, 한 장소를 네 편의 다른 이야기로 그립니다.",
+      "badge.new": "신작",
+      "spec.seasons": "사계절",
+      "card.link": "Payhip에서 보기",
+      "place.gyeonghoeru": "경회루",
+      "place.halla": "한라산",
+      "place.seongsan": "성산일출봉",
+      "place.dock": "호숫가 나루터",
+      "place.hanok": "한옥 마당",
+      "place.lighthouse": "해안 등대",
+      "place.bridge": "숲속 돌다리",
+      "place.lonetree": "외로운 나무 언덕",
+      "alt.gyeonghoeru": "사계절의 경회루: 벚꽃, 여름 버들, 가을 단풍, 은하수 아래 겨울 눈",
+      "alt.halla": "사계절의 한라산",
+      "alt.seongsan": "사계절의 성산일출봉",
+      "alt.dock": "사계절의 호숫가 나무 나루터",
+      "alt.hanok": "사계절의 한옥 마당",
+      "alt.lighthouse": "사계절의 해안 등대",
+      "alt.bridge": "사계절의 숲속 돌다리",
+      "alt.lonetree": "사계절의 조용한 언덕 위 외로운 나무",
+      "bundle.eyebrow": "가장 알뜰한 선택",
+      "bundle.title": "한국 사계절 환상 마스터 번들",
+      "bundle.desc": "일곱 세트, 스물여덟 장을 한 번에. 컬렉션의 한 해를 파일 하나에 담아, 개별 팩 다섯 개보다 낮은 가격으로.",
+      "bundle.alt": "번들에 담긴 일곱 개의 가을 장면: 호숫가 나루터, 한옥 마당, 등대, 돌다리, 한라산, 외로운 나무, 성산일출봉",
+      "bundle.spec": "7개 팩 · 28장 · 고해상도 JPG",
+      "bundle.save": "US$8.01 절약 — 38% 할인",
+      "bundle.cta": "Payhip에서 번들 받기",
+      "bundle.note": "번들에는 처음 공개한 일곱 세트가 담겨 있습니다. 경회루는 나중에 공개되어 따로 판매합니다.",
+      "free.tag": "무료 다운로드",
+      "free.title": "봄 한 장은 무료로.",
+      "free.desc": "한옥 마당 세트에서 봄 벚꽃 이미지 한 장을 원본 해상도(16:9, 4442 × 2500 px)로 무료로 드립니다. 배경화면으로 써 보시고, 방의 빛과 어울리는 계절을 골라 다시 찾아 주세요.",
+      "free.cta": "무료 샘플 내려받기",
+      "free.alt": "봄의 한옥 마당: 기와 담장 너머로 핀 벚꽃과 고요한 연못",
+      "about.title": "작고 고요한 순간들",
+      "about.p1": "Creative MUNG은 한국의 실제 장소에서 고요한 사계절 풍경을 만듭니다. 호숫가 나루터, 한옥 마당, 숲속 돌다리, 밤의 경회루처럼요. 각 장소는 첫 꽃이 피는 봄부터 가장 깊은 겨울 눈까지, 저마다의 빛과 하늘, 이야기를 담아 네 번씩 다시 그려집니다.",
+      "about.p2": "각 세트는 최대 4442 × 2500 px의 고해상도로 제작되며, 정확한 픽셀 크기는 상품마다 적혀 있습니다. 데스크톱·노트북·스마트폰 화면에 늘어남 없이 맞춰 쓰기 좋습니다. JPG 파일에는 300 DPI 메타데이터도 들어 있지만, 배경화면에서는 픽셀 크기가 기준이고 인쇄 결과는 용지 크기와 이미지 비율에 따라 달라집니다.",
+      "about.p3": "모든 이미지는 AI 보조로 제작한 디지털 아트워크이며, 스튜디오에서 마무리와 업스케일을 거쳤습니다. 새 시즌 세트는 완성되는 대로 추가됩니다.",
+      "d.files": "파일",
+      "d.files.v": "고해상도 JPG · 최대 4442 × 2500 px · 팩마다 정확한 크기 표기",
+      "d.format": "구성",
+      "d.format.v": "팩마다 네 장 — 봄, 여름, 가을, 겨울 — ZIP 파일로 전달",
+      "d.license": "라이선스",
+      "d.license.v": "개인 사용만 · 재판매, 재배포, 상업적 사용 불가",
+      "d.delivery": "전달",
+      "d.delivery.v": "결제 후 Payhip에서 바로 다운로드",
+      "d.payment": "결제",
+      "d.payment.v": "카드 또는 PayPal, Payhip에서 처리",
+      "foot.label": "푸터",
+      "foot.tagline": "한국 사계절 환상 · 디지털 아트",
+      "foot.pinterest": "Pinterest 보드",
+      "foot.contact": "문의",
+      "foot.rights": "© 2026 Creative MUNG. 모든 작품은 AI 보조로 제작한 디지털 아트입니다.",
+      "foot.made": "대한민국에서 만들었습니다.",
+      "card.preview": "확대 보기",
+      "nav.faq": "FAQ",
+      "foot.faq": "FAQ·라이선스",
+      "lb.close": "닫기",
+      "lb.prev": "이전 이미지",
+      "lb.next": "다음 이미지",
+      "lb.buy": "Payhip에서 구매하기",
+      "lb.personal": "개인용",
+      "lb.tabs": "계절",
+      "lb.hint": "← → 또는 스와이프로 넘기기 · Esc로 닫기",
+      "season.spring": "봄",
+      "season.summer": "여름",
+      "season.autumn": "가을",
+      "season.winter": "겨울",
+      "faq.eyebrow": "알아 두실 점",
+      "faq.title": "FAQ & 라이선스",
+      "faq.intro": "라이선스, 해상도, 전달 방식과 번들 구성까지 한눈에 정리했습니다.",
+      "faq.q1": "라이선스와 사용 범위",
+      "faq.a1": "모든 팩은 개인용입니다. 본인의 PC·스마트폰·태블릿 배경화면으로 쓰거나 개인 소장용으로 간직할 수 있습니다. 상업적 이용, 재판매, 재배포(파일을 공개적으로 공유하는 것 포함), 작품을 이용한 2차 판매 상품 제작은 허용되지 않습니다.",
+      "faq.q2": "파일 형식과 해상도",
+      "faq.a2": "팩마다 봄·여름·가을·겨울 고해상도 JPG 네 장이 한 개의 ZIP 파일로 담겨 있습니다. 픽셀 크기는 팩마다 다르며(16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px), 정확한 크기는 상품마다 표기되어 있습니다. 파일에는 300 DPI 메타데이터가 들어 있지만 배경화면에서는 픽셀 크기가 기준이고, 인쇄할 때는 용지 크기와 이미지 비율에 따라 결과가 달라집니다.",
+      "faq.q3": "결제·다운로드·환불",
+      "faq.a3": "결제는 Payhip에서 카드 또는 PayPal로 안전하게 처리됩니다. 결제가 확인되면 주문 페이지에 다운로드 링크가 바로 나타나고, 같은 링크가 메일로도 발송됩니다. 디지털 파일의 특성상 다운로드가 시작된 뒤에는 환불이 어렵습니다. 다운로드가 되지 않거나 파일이 손상되었다면 알려 주시면 새 파일을 보내 드립니다.",
+      "faq.q4": "마스터 번들은 무엇이 들어 있나요?",
+      "faq.a4": "마스터 번들(US$12.99)에는 처음 공개한 일곱 팩, 28장이 담겨 있어 단품 다섯 개보다 낮은 가격입니다. 경회루처럼 나중에 만든 신작은 단품으로 먼저 공개되고, 추후 새 번들로 묶일 수 있습니다."
+    },
+
+    ja: {
+      "doc.title": "Creative MUNG — 韓国四季ファンタジー壁紙",
+      "doc.desc": "韓国の静かな四季の風景 — 湖畔の桟橋、韓屋の中庭、石橋、星明かりの楼閣。四つの季節に描き直した高解像度の壁紙、US$3.00から。",
+      "lang.label": "言語",
+      "lang.change": "言語を変更",
+      "brand.home": "Creative MUNG、ホームへ",
+      "brand.emblem": "Creative MUNGのエンブレム：湖畔の桟橋の上で四季に分かれた木",
+      "skip": "コレクションへスキップ",
+      "nav.label": "メインメニュー",
+      "nav.collection": "コレクション",
+      "nav.bundle": "バンドル",
+      "nav.free": "無料サンプル",
+      "nav.about": "について",
+      "nav.payhip": "Payhip ストア",
+      "menu": "メニュー",
+      "hero.eyebrow": "韓国の四季の幻想 — デジタル壁紙",
+      "hero.title": "ひとつの風景。<br>四季。<br><em>あなたの手元に。</em>",
+      "hero.lead": "韓国の静かな一角——湖畔の桟橋、韓屋の中庭、石橋、星明かりの楼閣。その場所を、最初の花からいちばん深い雪まで、四度ずつ描き直しました。",
+      "hero.cta1": "コレクションを見る",
+      "hero.cta2": "マスターバンドル · US$12.99",
+      "hero.meta1": "8セット · 32枚",
+      "hero.meta2": "US$3.00から",
+      "hero.meta3": "最大 4442 × 2500 px",
+      "hero.meta4": "個人利用ライセンス",
+      "hero.alt": "秋の慶会楼、金色の星の川の下に灯りが映る姿",
+      "col.eyebrow": "コレクション",
+      "col.title": "各セット、四つの姿",
+      "col.desc": "どのセットも、韓国の実際の名所から始まります。慶会楼の楼閣、漢拏山の稜線、森の奥の石橋。そこに季節ごとの光と空、灯りと天の川を描き直し、ひとつの場所を四つの物語にしています。",
+      "badge.new": "新作",
+      "spec.seasons": "四季",
+      "card.link": "Payhipで見る",
+      "place.gyeonghoeru": "慶会楼",
+      "place.halla": "漢拏山",
+      "place.seongsan": "城山日出峰",
+      "place.dock": "湖畔の桟橋",
+      "place.hanok": "韓屋の中庭",
+      "place.lighthouse": "海辺の灯台",
+      "place.bridge": "森の石橋",
+      "place.lonetree": "一本木の丘",
+      "alt.gyeonghoeru": "四季の慶会楼：桜、夏の柳、秋の紅葉、天の川の下の雪",
+      "alt.halla": "四季の漢拏山",
+      "alt.seongsan": "四季の城山日出峰",
+      "alt.dock": "四季の湖畔の木の桟橋",
+      "alt.hanok": "四季の韓屋の中庭",
+      "alt.lighthouse": "四季の海辺の灯台",
+      "alt.bridge": "四季の森の石橋",
+      "alt.lonetree": "四季の静かな丘の一本木",
+      "bundle.eyebrow": "いちばんお得",
+      "bundle.title": "韓国四季ファンタジー マスターバンドル",
+      "bundle.desc": "7セット、28枚をひとつのダウンロードで。コレクションの一年分を一つのファイルに、単品5パックより安く。",
+      "bundle.alt": "バンドルに収めた七つの秋の風景：湖畔の桟橋、韓屋の中庭、灯台、石橋、漢拏山、一本木、城山日出峰",
+      "bundle.spec": "7パック · 28枚 · 高解像度 JPG",
+      "bundle.save": "US$8.01お得 — 38%オフ",
+      "bundle.cta": "Payhipでバンドルを入手",
+      "bundle.note": "バンドルには最初の7セットが入っています。慶会楼は後から公開されたため、単体での販売です。",
+      "free.tag": "無料ダウンロード",
+      "free.title": "春を一枚、無料で。",
+      "free.desc": "韓屋の中庭セットから、春の桜の画像を1枚、フル解像度（16:9・4442 × 2500 px）で無料でどうぞ。壁紙にしてみて、部屋の光に合う季節を選びに戻ってきてください。",
+      "free.cta": "無料サンプルをダウンロード",
+      "free.alt": "春の韓屋の中庭：瓦の塀ごしに咲く桜と静かな池",
+      "about.title": "小さく静かな瞬間",
+      "about.p1": "Creative MUNG は、韓国の実際の場所から静かな四季の風景をつくります。湖畔の桟橋、韓屋の中庭、森の石橋、夜の慶会楼。それぞれの場所を、最初の花から最も深い雪まで、独自の光と空、物語とともに四度描き直します。",
+      "about.p2": "各セットは最大 4442 × 2500 px の高解像度で制作し、正確なピクセルサイズは各商品に記載しています。デスクトップ・ノートPC・スマートフォンの画面に、引き伸ばさずに合わせられます。JPG には 300 DPI のメタデータも入っていますが、壁紙ではピクセルサイズが基準で、印刷の仕上がりは用紙サイズと画像の比率によって変わります。",
+      "about.p3": "すべての画像はAIを活用したデジタルアートで、スタジオで仕上げとアップスケールを行っています。新しい季節のセットは完成しだい追加されます。",
+      "d.files": "ファイル",
+      "d.files.v": "高解像度 JPG · 最大 4442 × 2500 px · パックごとに正確なサイズを記載",
+      "d.format": "内容",
+      "d.format.v": "1パックにつき4枚 — 春・夏・秋・冬 — ZIPでお届け",
+      "d.license": "ライセンス",
+      "d.license.v": "個人利用のみ · 再販売・再配布・商用利用は不可",
+      "d.delivery": "お届け",
+      "d.delivery.v": "購入手続き後、Payhipからすぐにダウンロード",
+      "d.payment": "お支払い",
+      "d.payment.v": "カードまたは PayPal（Payhipが処理）",
+      "foot.label": "フッター",
+      "foot.tagline": "韓国四季ファンタジー · デジタルアート",
+      "foot.pinterest": "Pinterest ボード",
+      "foot.contact": "お問い合わせ",
+      "foot.rights": "© 2026 Creative MUNG. すべての作品はAIを活用したデジタルアートです。",
+      "foot.made": "韓国で制作。",
+      "card.preview": "拡大表示",
+      "nav.faq": "FAQ",
+      "foot.faq": "FAQ・ライセンス",
+      "lb.close": "閉じる",
+      "lb.prev": "前の画像",
+      "lb.next": "次の画像",
+      "lb.buy": "Payhipで購入",
+      "lb.personal": "個人利用のみ",
+      "lb.tabs": "季節",
+      "lb.hint": "← → またはスワイプで移動 · Esc で閉じる",
+      "season.spring": "春",
+      "season.summer": "夏",
+      "season.autumn": "秋",
+      "season.winter": "冬",
+      "faq.eyebrow": "ご案内",
+      "faq.title": "FAQ・ライセンス",
+      "faq.intro": "ライセンス、解像度、お届け方法、バンドルの内容をまとめました。",
+      "faq.q1": "ライセンスと利用範囲",
+      "faq.a1": "すべてのパックは個人利用です。ご自身の PC・スマートフォン・タブレットの壁紙として使ったり、個人のコレクションとして保管したりできます。商用利用、再販売、再配布(ファイルの公開共有を含む)、作品を使った販売用商品の制作は認められていません。",
+      "faq.q2": "ファイル形式と解像度",
+      "faq.a2": "各パックには春・夏・秋・冬の高解像度 JPG 4枚が1つの ZIP にまとまっています。ピクセルサイズはパックごとに異なり(16:9 4442 × 2500 px、3:2 3840 × 2560 px、1:1 2600 × 2600 px)、正確なサイズは各商品に記載しています。ファイルには 300 DPI のメタデータも入っていますが、壁紙ではピクセルサイズが基準で、印刷では用紙サイズと画像の比率で仕上がりが変わります。",
+      "faq.q3": "お支払い・ダウンロード・返金",
+      "faq.a3": "お支払いは Payhip がカードまたは PayPal で安全に処理します。決済が確認されると注文ページにダウンロードリンクが表示され、同じリンクがメールでも届きます。デジタルファイルのため、ダウンロード開始後の返金はできません。ダウンロードできない、ファイルが壊れている場合はご連絡いただければ新しいファイルをお送りします。",
+      "faq.q4": "マスターバンドルには何が入っていますか",
+      "faq.a4": "マスターバンドル(US$12.99)には最初の7パック・28枚が入っており、単品5パックより安い価格です。慶会楼のような新しい作品はまず単品で公開し、のちに新しいバンドルにまとめることがあります。"
+    },
+
+    zh: {
+      "doc.title": "Creative MUNG — 韩国四季幻想壁纸",
+      "doc.desc": "韩国安静的四季风景 — 湖畔栈桥、韩屋庭院、石桥、星空下的楼阁。以四季重绘的高分辨率壁纸，US$3.00起。",
+      "lang.label": "语言",
+      "lang.change": "切换语言",
+      "brand.home": "Creative MUNG，返回首页",
+      "brand.emblem": "Creative MUNG 标志：湖畔栈桥上方分为四季的一棵树",
+      "skip": "跳到作品集",
+      "nav.label": "主菜单",
+      "nav.collection": "作品集",
+      "nav.bundle": "套装",
+      "nav.free": "免费样张",
+      "nav.about": "关于",
+      "nav.payhip": "Payhip 商店",
+      "menu": "菜单",
+      "hero.eyebrow": "韩国四季幻想 — 数字壁纸",
+      "hero.title": "同一片风景。<br>四季流转。<br><em>为你所有。</em>",
+      "hero.lead": "韩国安静的角落——湖畔栈桥、韩屋庭院、石桥、星空下的楼阁。每一处都从初绽的花到最深的雪，重绘四次。",
+      "hero.cta1": "浏览作品集",
+      "hero.cta2": "典藏套装 · US$12.99",
+      "hero.meta1": "8套 · 32张",
+      "hero.meta2": "US$3.00起",
+      "hero.meta3": "最高 4442 × 2500 px",
+      "hero.meta4": "个人使用许可",
+      "hero.alt": "秋日的庆会楼，金色星河之下灯影映在水面",
+      "col.eyebrow": "作品集",
+      "col.title": "每一套，四种季节",
+      "col.desc": "每一套都从韩国的真实名胜出发——庆会楼的楼阁、汉拿山的山脊、森林深处的石桥。再为每个季节重新描绘光线、天空、灯火与银河，让同一处风景成为四段不同的故事。",
+      "badge.new": "新品",
+      "spec.seasons": "四季",
+      "card.link": "在 Payhip 查看",
+      "place.gyeonghoeru": "庆会楼",
+      "place.halla": "汉拿山",
+      "place.seongsan": "城山日出峰",
+      "place.dock": "湖畔栈桥",
+      "place.hanok": "韩屋庭院",
+      "place.lighthouse": "海岸灯塔",
+      "place.bridge": "森林石桥",
+      "place.lonetree": "孤树之丘",
+      "alt.gyeonghoeru": "四季庆会楼：樱花、夏日柳色、秋日红枫、银河下的冬雪",
+      "alt.halla": "四季汉拿山",
+      "alt.seongsan": "四季城山日出峰",
+      "alt.dock": "四季湖畔木栈桥",
+      "alt.hanok": "四季韩屋庭院",
+      "alt.lighthouse": "四季海岸灯塔",
+      "alt.bridge": "四季森林石桥",
+      "alt.lonetree": "四季中安静山丘上的孤树",
+      "bundle.eyebrow": "最超值",
+      "bundle.title": "韩国四季幻想典藏套装",
+      "bundle.desc": "七套、二十八张，一次下载。一整年的系列收进一个文件，价格低于五个单套。",
+      "bundle.alt": "套装中的七幅秋景：湖畔栈桥、韩屋庭院、灯塔、石桥、汉拿山、孤树与城山日出峰",
+      "bundle.spec": "7套 · 28张 · 高分辨率 JPG",
+      "bundle.save": "省 US$8.01 — 优惠 38%",
+      "bundle.cta": "在 Payhip 获取套装",
+      "bundle.note": "套装收录最初的七套作品。庆会楼为后续发布，单独出售。",
+      "free.tag": "免费下载",
+      "free.title": "先免费试试春天。",
+      "free.desc": "免费送你韩屋庭院系列的一张原分辨率春日樱花图（16:9，4442 × 2500 px）。先设为壁纸，再回来挑选与房里光线相配的季节。",
+      "free.cta": "下载免费样张",
+      "free.alt": "春日韩屋庭院：瓦墙之上樱花盛开，旁边是一池静水",
+      "about.title": "微小而静止的瞬间",
+      "about.p1": "Creative MUNG 从韩国的真实地点出发，创作安静的四季风景：湖畔栈桥、韩屋庭院、森林石桥、夜色中的庆会楼。每一处都从初绽的花到最深的雪，带着各自的光线、天空与故事，重绘四次。",
+      "about.p2": "每套都以最高 4442 × 2500 px 的高分辨率制作，具体像素尺寸标注在每件商品上，可贴合桌面、笔记本或手机屏幕而不会被拉伸。JPG 文件也带有 300 DPI 元数据；用作壁纸时以像素尺寸为准，打印效果则取决于纸张尺寸与图片比例。",
+      "about.p3": "所有图像都是 AI 辅助的数字艺术作品，在工作室完成修饰与放大。新的季节系列将陆续上架。",
+      "d.files": "文件",
+      "d.files.v": "高分辨率 JPG · 最高 4442 × 2500 px · 每套标注准确尺寸",
+      "d.format": "内容",
+      "d.format.v": "每套四张 — 春、夏、秋、冬 — 以 ZIP 交付",
+      "d.license": "许可",
+      "d.license.v": "仅限个人使用 · 不得转售、再分发或商业使用",
+      "d.delivery": "交付",
+      "d.delivery.v": "结账后即可在 Payhip 下载",
+      "d.payment": "付款",
+      "d.payment.v": "银行卡或 PayPal，由 Payhip 处理",
+      "foot.label": "页脚",
+      "foot.tagline": "韩国四季幻想 · 数字艺术",
+      "foot.pinterest": "Pinterest 画板",
+      "foot.contact": "联系",
+      "foot.rights": "© 2026 Creative MUNG. 所有作品均为 AI 辅助的数字艺术。",
+      "foot.made": "韩国制作。",
+      "card.preview": "查看大图",
+      "nav.faq": "FAQ",
+      "foot.faq": "FAQ 与许可",
+      "lb.close": "关闭",
+      "lb.prev": "上一张",
+      "lb.next": "下一张",
+      "lb.buy": "在 Payhip 购买",
+      "lb.personal": "仅限个人使用",
+      "lb.tabs": "季节",
+      "lb.hint": "← → 或滑动切换 · Esc 关闭",
+      "season.spring": "春",
+      "season.summer": "夏",
+      "season.autumn": "秋",
+      "season.winter": "冬",
+      "faq.eyebrow": "购买须知",
+      "faq.title": "常见问题与许可",
+      "faq.intro": "许可、分辨率、交付方式与套装内容，一次看清。",
+      "faq.q1": "许可与使用范围",
+      "faq.a1": "所有套装均为个人使用：可设为本人电脑、手机或平板电脑的壁纸，也可作为个人收藏保存。禁止商业使用、转售、再分发(包括公开分享文件)，以及用作品制作二次销售商品。",
+      "faq.q2": "文件格式与分辨率",
+      "faq.a2": "每套包含春、夏、秋、冬四张高分辨率 JPG，放在一个 ZIP 文件中。像素尺寸因套而异(16:9 4442 × 2500 px、3:2 3840 × 2560 px、1:1 2600 × 2600 px)，具体尺寸标注在每件商品上。文件也带有 300 DPI 元数据，但作壁纸时以像素尺寸为准；打印效果取决于纸张尺寸与图片比例。",
+      "faq.q3": "付款、下载与退款",
+      "faq.a3": "结账由 Payhip 安全处理，支持银行卡或 PayPal。付款确认后，订单页面会立即显示下载链接，并同时发送到您的邮箱。由于是数字文件，下载开始后无法退款。若下载失败或文件损坏，请联系我们，我们会重新发送文件。",
+      "faq.q4": "典藏套装包含什么？",
+      "faq.a4": "典藏套装(US$12.99)收录最初七套、共 28 张，价格低于五个单套。庆会楼等较新的作品会先单独发布，之后可能归入新的套装。"
+    },
+
+    es: {
+      "doc.title": "Creative MUNG — Fondos de fantasía estacional de Corea",
+      "doc.desc": "Paisajes estacionales serenos de Corea: un embarcadero junto al lago, un patio hanok, un puente de piedra, un pabellón bajo las estrellas. Fondos de alta resolución desde US$3.00.",
+      "lang.label": "Idioma",
+      "lang.change": "Cambiar idioma",
+      "brand.home": "Creative MUNG, inicio",
+      "brand.emblem": "Emblema de Creative MUNG: un árbol dividido en cuatro estaciones sobre un embarcadero",
+      "skip": "Ir a la colección",
+      "nav.label": "Menú principal",
+      "nav.collection": "Colección",
+      "nav.bundle": "Pack",
+      "nav.free": "Muestra gratis",
+      "nav.about": "Acerca de",
+      "nav.payhip": "Tienda Payhip",
+      "menu": "Menú",
+      "hero.eyebrow": "Fantasía estacional de Corea — fondos digitales",
+      "hero.title": "Un paisaje.<br>Cuatro estaciones.<br><em>Para ti.</em>",
+      "hero.lead": "Rincones tranquilos de Corea: un embarcadero junto al lago, un patio hanok, un puente de piedra, un pabellón bajo las estrellas. Cada lugar, imaginado cuatro veces, desde la primera flor hasta la nieve más profunda.",
+      "hero.cta1": "Ver la colección",
+      "hero.cta2": "Pack completo · US$12.99",
+      "hero.meta1": "8 sets · 32 fondos",
+      "hero.meta2": "Desde US$3.00",
+      "hero.meta3": "Hasta 4442 × 2500 px",
+      "hero.meta4": "Licencia de uso personal",
+      "hero.alt": "El pabellón Gyeonghoeru en otoño, su reflejo iluminado por faroles bajo un río dorado de estrellas",
+      "col.eyebrow": "La colección",
+      "col.title": "Cada set, cuatro versiones",
+      "col.desc": "Cada serie parte de un lugar real de Corea: el pabellón de Gyeonghoeru, la cresta del monte Halla, un puente de piedra en lo profundo del bosque. Sobre él, cada estación se dibuja de nuevo —la luz de las flores, los cielos de tormenta, los faroles y el arce, la Vía Láctea sobre la nieve— para que un mismo lugar cuente cuatro historias distintas.",
+      "badge.new": "Nuevo",
+      "spec.seasons": "4 estaciones",
+      "card.link": "Ver en Payhip",
+      "place.gyeonghoeru": "Pabellón Gyeonghoeru",
+      "place.halla": "Monte Halla",
+      "place.seongsan": "Seongsan Ilchulbong",
+      "place.dock": "Embarcadero del lago",
+      "place.hanok": "Patio hanok",
+      "place.lighthouse": "Faro costero",
+      "place.bridge": "Puente de piedra del bosque",
+      "place.lonetree": "Colina del árbol solitario",
+      "alt.gyeonghoeru": "El pabellón Gyeonghoeru en cuatro estaciones: cerezo, sauce de verano, arce otoñal y nieve invernal bajo la Vía Láctea",
+      "alt.halla": "El monte Halla en cuatro estaciones",
+      "alt.seongsan": "Seongsan Ilchulbong en cuatro estaciones",
+      "alt.dock": "Un embarcadero de madera junto al lago en cuatro estaciones",
+      "alt.hanok": "Un patio hanok en cuatro estaciones",
+      "alt.lighthouse": "Un faro costero en cuatro estaciones",
+      "alt.bridge": "Un puente de piedra en el bosque en cuatro estaciones",
+      "alt.lonetree": "Un árbol solitario en una colina tranquila en cuatro estaciones",
+      "bundle.eyebrow": "Mejor valor",
+      "bundle.title": "Pack completo: Fantasía estacional de Corea",
+      "bundle.desc": "Siete sets —veintiocho imágenes— en una sola descarga. Un año entero de la colección en un archivo, por menos que cinco packs individuales.",
+      "bundle.alt": "Siete escenas otoñales del pack: un embarcadero, un patio hanok, un faro, un puente de piedra, el monte Halla, un árbol solitario y Seongsan Ilchulbong",
+      "bundle.spec": "7 packs · 28 imágenes · JPG de alta resolución",
+      "bundle.save": "Ahorra US$8.01 — 38% menos",
+      "bundle.cta": "Comprar el pack en Payhip",
+      "bundle.note": "El pack reúne los siete sets originales. Gyeonghoeru se publicó después y se vende por separado.",
+      "free.tag": "Descarga gratuita",
+      "free.title": "Prueba la primavera, por nuestra cuenta.",
+      "free.desc": "Una imagen a resolución completa del set Patio hanok —cerezos en flor, 16:9 a 4442 × 2500 px— gratis. Ponla como fondo y vuelve por la estación que combine con la luz de tu habitación.",
+      "free.cta": "Descargar la muestra gratis",
+      "free.alt": "Primavera en un patio hanok: cerezos en flor sobre un muro de tejas junto a un estanque tranquilo",
+      "about.title": "Momentos pequeños y quietos",
+      "about.p1": "Creative MUNG crea paisajes estacionales serenos a partir de lugares reales de Corea: un embarcadero junto al lago, un patio hanok, un puente de piedra, Gyeonghoeru de noche. Cada lugar se reinventa cuatro veces, con su propia luz, su cielo y su historia, desde la primera flor hasta la nieve más profunda.",
+      "about.p2": "Cada set se crea en alta resolución —hasta 4442 × 2500 px, con el tamaño exacto indicado en cada producto— para que encaje en la pantalla de un ordenador, un portátil o un móvil sin deformarse. Los JPG incluyen además metadatos de 300 DPI; como fondo de pantalla manda el tamaño en píxeles, y al imprimir el resultado depende del papel y de la proporción de la imagen.",
+      "about.p3": "Todas las imágenes son obra digital asistida por IA, terminada y ampliada en el estudio. Se añaden nuevos sets estacionales a medida que se crean.",
+      "d.files": "Archivos",
+      "d.files.v": "JPG de alta resolución · hasta 4442 × 2500 px · tamaño exacto en cada pack",
+      "d.format": "Formato",
+      "d.format.v": "Cuatro imágenes por pack —primavera, verano, otoño e invierno— en un ZIP",
+      "d.license": "Licencia",
+      "d.license.v": "Solo uso personal · prohibida la reventa, redistribución o uso comercial",
+      "d.delivery": "Entrega",
+      "d.delivery.v": "Descarga inmediata desde Payhip tras el pago",
+      "d.payment": "Pago",
+      "d.payment.v": "Tarjeta o PayPal, gestionado por Payhip",
+      "foot.label": "Pie de página",
+      "foot.tagline": "Fantasía estacional de Corea · arte digital",
+      "foot.pinterest": "Tablero de Pinterest",
+      "foot.contact": "Contacto",
+      "foot.rights": "© 2026 Creative MUNG. Toda la obra es arte digital asistido por IA.",
+      "foot.made": "Hecho en Corea.",
+      "card.preview": "Vista ampliada",
+      "nav.faq": "FAQ",
+      "foot.faq": "FAQ y licencia",
+      "lb.close": "Cerrar",
+      "lb.prev": "Imagen anterior",
+      "lb.next": "Imagen siguiente",
+      "lb.buy": "Comprar en Payhip",
+      "lb.personal": "Solo uso personal",
+      "lb.tabs": "Estación",
+      "lb.hint": "Usa ← → o desliza · Esc para cerrar",
+      "season.spring": "Primavera",
+      "season.summer": "Verano",
+      "season.autumn": "Otoño",
+      "season.winter": "Invierno",
+      "faq.eyebrow": "Antes de comprar",
+      "faq.title": "Preguntas y licencia",
+      "faq.intro": "Licencia, resolución, entrega y contenido del pack, en resumen.",
+      "faq.q1": "Licencia y usos permitidos",
+      "faq.a1": "Todos los packs son para uso personal: puedes usarlos como fondo en tu propio ordenador, móvil o tablet, o guardarlos en tu colección. No se permite el uso comercial, la reventa, la redistribución (incluido compartir los archivos públicamente) ni crear productos para vender con las obras.",
+      "faq.q2": "Formato y resolución",
+      "faq.a2": "Cada pack incluye cuatro JPG de alta resolución —primavera, verano, otoño e invierno— en un único ZIP. El tamaño en píxeles varía según el pack (16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px) y figura en cada producto. Los archivos también llevan metadatos de 300 DPI, pero como fondo manda el tamaño en píxeles; al imprimir, el papel y la proporción de la imagen deciden el resultado.",
+      "faq.q3": "Pago, descarga y reembolsos",
+      "faq.a3": "El pago lo gestiona Payhip con tarjeta o PayPal. En cuanto se confirma, el enlace de descarga aparece en la página del pedido y también llega por correo. Al ser archivos digitales, no podemos reembolsar una vez iniciada la descarga; si falla o el archivo está dañado, escríbenos y te enviamos una copia nueva.",
+      "faq.q4": "¿Qué incluye el pack completo?",
+      "faq.a4": "El pack completo (US$12.99) reúne los siete packs originales —28 imágenes— por menos que cinco packs sueltos. Las series más nuevas, como el Pabellón Gyeonghoeru, se publican primero por separado y pueden agruparse en un nuevo pack más adelante."
+    },
+
+    fr: {
+      "doc.title": "Creative MUNG — Fonds d'écran fantaisie saisonnière coréenne",
+      "doc.desc": "Paysages saisonniers apaisés de Corée : un ponton au bord du lac, une cour hanok, un pont de pierre, un pavillon éclairé d'étoiles. Fonds d'écran haute résolution, à partir de US$3.00.",
+      "lang.label": "Langue",
+      "lang.change": "Changer de langue",
+      "brand.home": "Creative MUNG, accueil",
+      "brand.emblem": "Emblème de Creative MUNG : un arbre divisé en quatre saisons au-dessus d'un ponton",
+      "skip": "Aller à la collection",
+      "nav.label": "Menu principal",
+      "nav.collection": "Collection",
+      "nav.bundle": "Pack",
+      "nav.free": "Échantillon gratuit",
+      "nav.about": "À propos",
+      "nav.payhip": "Payhip",
+      "menu": "Menu",
+      "hero.eyebrow": "Fantaisie saisonnière coréenne — fonds d'écran numériques",
+      "hero.title": "Un paysage.<br>Quatre saisons.<br><em>À vous.</em>",
+      "hero.lead": "Des coins tranquilles de Corée — un ponton au bord du lac, une cour hanok, un pont de pierre, un pavillon éclairé d'étoiles. Chaque lieu réimaginé quatre fois, de la première floraison à la neige la plus profonde.",
+      "hero.cta1": "Voir la collection",
+      "hero.cta2": "Pack intégral · US$12.99",
+      "hero.meta1": "8 séries · 32 fonds",
+      "hero.meta2": "À partir de US$3.00",
+      "hero.meta3": "Jusqu'à 4442 × 2500 px",
+      "hero.meta4": "Licence d'usage personnel",
+      "hero.alt": "Le pavillon Gyeonghoeru en automne, son reflet éclairé de lanternes sous une rivière d'étoiles dorées",
+      "col.eyebrow": "La collection",
+      "col.title": "Chaque série, quatre versions",
+      "col.desc": "Chaque série part d'un lieu réel de Corée : le pavillon de Gyeonghoeru, la crête du mont Halla, un pont de pierre au fond de la forêt. Puis chaque saison est redessinée — lumière des floraisons, ciels d'orage, lanternes et érables, Voie lactée sur la neige — pour qu'un même lieu raconte quatre histoires différentes.",
+      "badge.new": "Nouveau",
+      "spec.seasons": "4 saisons",
+      "card.link": "Voir sur Payhip",
+      "place.gyeonghoeru": "Pavillon Gyeonghoeru",
+      "place.halla": "Mont Halla",
+      "place.seongsan": "Seongsan Ilchulbong",
+      "place.dock": "Ponton du lac",
+      "place.hanok": "Cour hanok",
+      "place.lighthouse": "Phare côtier",
+      "place.bridge": "Pont de pierre en forêt",
+      "place.lonetree": "Colline de l'arbre seul",
+      "alt.gyeonghoeru": "Le pavillon Gyeonghoeru en quatre saisons : cerisiers, saule d'été, érable d'automne et neige d'hiver sous la Voie lactée",
+      "alt.halla": "Le mont Halla en quatre saisons",
+      "alt.seongsan": "Seongsan Ilchulbong en quatre saisons",
+      "alt.dock": "Un ponton de bois au bord du lac en quatre saisons",
+      "alt.hanok": "Une cour hanok en quatre saisons",
+      "alt.lighthouse": "Un phare côtier en quatre saisons",
+      "alt.bridge": "Un pont de pierre en forêt en quatre saisons",
+      "alt.lonetree": "Un arbre seul sur une colline tranquille en quatre saisons",
+      "bundle.eyebrow": "Meilleur rapport qualité-prix",
+      "bundle.title": "Pack intégral : fantaisie saisonnière coréenne",
+      "bundle.desc": "Sept séries — vingt-huit images — en un seul téléchargement. Une année entière de la collection dans un fichier, pour moins que cinq packs séparés.",
+      "bundle.alt": "Sept scènes d'automne du pack : un ponton, une cour hanok, un phare, un pont de pierre, le mont Halla, un arbre seul et Seongsan Ilchulbong",
+      "bundle.spec": "7 packs · 28 images · JPG haute résolution",
+      "bundle.save": "Économisez US$8.01 — 38 % de réduction",
+      "bundle.cta": "Obtenir le pack sur Payhip",
+      "bundle.note": "Le pack réunit les sept séries originales. Gyeonghoeru, paru plus tard, se vend séparément.",
+      "free.tag": "Téléchargement gratuit",
+      "free.title": "Essayez le printemps, offert.",
+      "free.desc": "Une image en pleine résolution de la série Cour hanok — cerisiers en fleurs, 16:9 en 4442 × 2500 px — offerte. Mettez-la en fond d'écran, puis revenez pour la saison qui s'accorde à la lumière de votre pièce.",
+      "free.cta": "Télécharger l'échantillon",
+      "free.alt": "Printemps dans une cour hanok : cerisiers en fleurs au-dessus d'un mur de tuiles, près d'un bassin tranquille",
+      "about.title": "De petits instants immobiles",
+      "about.p1": "Creative MUNG crée des paysages saisonniers apaisés à partir de lieux réels de Corée : un ponton au bord du lac, une cour hanok, un pont de pierre, Gyeonghoeru la nuit. Chaque lieu est réimaginé quatre fois, avec sa lumière, son ciel et son histoire, de la première floraison à la neige la plus profonde.",
+      "about.p2": "Chaque série est réalisée en haute résolution — jusqu'à 4442 × 2500 px, la taille exacte étant indiquée sur chaque produit — pour s'adapter sans étirement à un écran d'ordinateur, de portable ou de téléphone. Les JPG contiennent aussi des métadonnées 300 DPI ; pour un fond d'écran, c'est la taille en pixels qui compte, et à l'impression le résultat dépend du format du papier et du ratio de l'image.",
+      "about.p3": "Chaque image est une œuvre numérique assistée par IA, finalisée et agrandie au studio. De nouvelles séries saisonnières sont ajoutées au fil de leur création.",
+      "d.files": "Fichiers",
+      "d.files.v": "JPG haute résolution · jusqu'à 4442 × 2500 px · taille exacte indiquée par pack",
+      "d.format": "Contenu",
+      "d.format.v": "Quatre images par pack — printemps, été, automne, hiver — livrées en ZIP",
+      "d.license": "Licence",
+      "d.license.v": "Usage personnel uniquement · revente, redistribution ou usage commercial interdits",
+      "d.delivery": "Livraison",
+      "d.delivery.v": "Téléchargement immédiat depuis Payhip après paiement",
+      "d.payment": "Paiement",
+      "d.payment.v": "Carte ou PayPal, géré par Payhip",
+      "foot.label": "Pied de page",
+      "foot.tagline": "Fantaisie saisonnière coréenne · art numérique",
+      "foot.pinterest": "Tableau Pinterest",
+      "foot.contact": "Contact",
+      "foot.rights": "© 2026 Creative MUNG. Toutes les œuvres sont de l'art numérique assisté par IA.",
+      "foot.made": "Fabriqué en Corée.",
+      "card.preview": "Aperçu",
+      "nav.faq": "FAQ",
+      "foot.faq": "FAQ et licence",
+      "lb.close": "Fermer",
+      "lb.prev": "Image précédente",
+      "lb.next": "Image suivante",
+      "lb.buy": "Acheter sur Payhip",
+      "lb.personal": "Usage personnel",
+      "lb.tabs": "Saison",
+      "lb.hint": "← → ou glissez · Échap pour fermer",
+      "season.spring": "Printemps",
+      "season.summer": "Été",
+      "season.autumn": "Automne",
+      "season.winter": "Hiver",
+      "faq.eyebrow": "Bon à savoir",
+      "faq.title": "FAQ et licence",
+      "faq.intro": "Licence, résolution, livraison et contenu du pack, en bref.",
+      "faq.q1": "Licence et usages autorisés",
+      "faq.a1": "Tous les packs sont destinés à un usage personnel : fond d'écran sur votre propre ordinateur, téléphone ou tablette, ou conservation dans votre collection. L'usage commercial, la revente, la redistribution (y compris le partage public des fichiers) et la création de produits destinés à la vente à partir des œuvres sont interdits.",
+      "faq.q2": "Format et résolution",
+      "faq.a2": "Chaque pack contient quatre JPG haute résolution — printemps, été, automne, hiver — réunis dans un seul ZIP. La taille en pixels varie selon le pack (16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px) et figure sur chaque produit. Les fichiers portent aussi des métadonnées 300 DPI, mais pour un fond d'écran c'est la taille en pixels qui compte ; à l'impression, le format du papier et le ratio de l'image décident du résultat.",
+      "faq.q3": "Paiement, téléchargement et remboursement",
+      "faq.a3": "Le paiement est géré par Payhip, par carte ou PayPal. Dès la confirmation, le lien de téléchargement s'affiche sur la page de commande et vous est envoyé par e-mail. S'agissant de fichiers numériques, aucun remboursement n'est possible une fois le téléchargement commencé ; si un fichier ne se télécharge pas ou est endommagé, écrivez-nous et nous vous enverrons une nouvelle copie.",
+      "faq.q4": "Que contient le pack intégral ?",
+      "faq.a4": "Le pack intégral (US$12.99) réunit les sept premiers packs — 28 images — pour moins que cinq packs séparés. Les séries plus récentes, comme le pavillon Gyeonghoeru, paraissent d'abord à l'unité et pourront être regroupées dans un nouveau pack."
+    }
+  };
+
+  (function(){
+    var KEY = 'cm-lang';
+    var FALLBACK = 'en';
+    var DICT = window.CM_I18N;
+
+    function detect(){
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch(e){}
+      if (saved && DICT[saved]) return saved;
+      var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || FALLBACK];
+      for (var i = 0; i < list.length; i++){
+        var t = String(list[i]).toLowerCase();
+        if (t.indexOf('ko') === 0) return 'ko';
+        if (t.indexOf('ja') === 0) return 'ja';
+        if (t.indexOf('zh') === 0) return 'zh';
+        if (t.indexOf('es') === 0) return 'es';
+        if (t.indexOf('fr') === 0) return 'fr';
+        if (t.indexOf('en') === 0) return 'en';
+      }
+      return FALLBACK;
+    }
+
+    var nodesText = document.querySelectorAll('[data-i18n]');
+    var nodesHtml = document.querySelectorAll('[data-i18n-html]');
+    var nodesAlt  = document.querySelectorAll('[data-i18n-alt]');
+    var nodesAria = document.querySelectorAll('[data-i18n-aria]');
+
+    var wrap = document.getElementById('lang');
+    var btn  = document.getElementById('langBtn');
+    var menu = document.getElementById('langMenu');
+    var code = document.getElementById('langCode');
+    var items = menu ? menu.querySelectorAll('button[data-lang]') : [];
+
+    function value(table, key){
+      return (table && table[key] != null) ? table[key] : DICT[FALLBACK][key];
+    }
+
+    function paint(lang){
+      var t = DICT[lang] || DICT[FALLBACK];
+      var i;
+      for (i = 0; i < nodesText.length; i++){
+        var k = nodesText[i].getAttribute('data-i18n');
+        nodesText[i].textContent = value(t, k);
+      }
+      for (i = 0; i < nodesHtml.length; i++){
+        var kh = nodesHtml[i].getAttribute('data-i18n-html');
+        nodesHtml[i].innerHTML = value(t, kh);
+      }
+      for (i = 0; i < nodesAlt.length; i++){
+        var ka = nodesAlt[i].getAttribute('data-i18n-alt');
+        nodesAlt[i].setAttribute('alt', value(t, ka));
+      }
+      for (i = 0; i < nodesAria.length; i++){
+        var kr = nodesAria[i].getAttribute('data-i18n-aria');
+        nodesAria[i].setAttribute('aria-label', value(t, kr));
+      }
+      document.title = value(t, 'doc.title');
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', value(t, 'doc.desc'));
+      for (i = 0; i < items.length; i++){
+        var on = items[i].getAttribute('data-lang') === lang;
+        items[i].setAttribute('aria-checked', on ? 'true' : 'false');
+      }
+      if (code) code.textContent = lang.toUpperCase();
+      /* Let the lightbox redraw its own (dynamically composed) labels. */
+      if (window.CM_refreshLB) { try { window.CM_refreshLB(); } catch(e){} }
+    }
+
+    function apply(lang, remember){
+      if (!DICT[lang]) lang = FALLBACK;
+      document.documentElement.lang = (lang === 'zh') ? 'zh-Hans' : lang;
+      document.documentElement.setAttribute('data-lang', lang);
+      paint(lang);
+      if (remember){
+        try { localStorage.setItem(KEY, lang); } catch(e){}
+      }
+    }
+
+    /* ---- dropdown ---- */
+    function isOpen(){ return btn && btn.getAttribute('aria-expanded') === 'true'; }
+    function open(){
+      if (!wrap) return;
+      wrap.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      var current = menu.querySelector('button[aria-checked="true"]') || items[0];
+      if (current) current.focus();
+    }
+    function close(focusBack){
+      if (!wrap) return;
+      wrap.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (focusBack) btn.focus();
+    }
+
+    if (wrap && btn && menu){
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        if (isOpen()) close(false); else open();
+      });
+      menu.addEventListener('click', function(e){
+        var target = e.target;
+        while (target && target !== menu && !(target.getAttribute && target.getAttribute('data-lang'))){
+          target = target.parentNode;
+        }
+        if (!target || target === menu) return;
+        apply(target.getAttribute('data-lang'), true);
+        close(true);
+      });
+      document.addEventListener('click', function(e){
+        if (isOpen() && !wrap.contains(e.target)) close(false);
+      });
+      document.addEventListener('keydown', function(e){
+        if (!isOpen()) return;
+        if (e.key === 'Escape'){ close(true); return; }
+        var idx = Array.prototype.indexOf.call(items, document.activeElement);
+        if (e.key === 'ArrowDown'){
+          e.preventDefault();
+          items[(idx + 1) % items.length].focus();
+        } else if (e.key === 'ArrowUp'){
+          e.preventDefault();
+          items[(idx - 1 + items.length) % items.length].focus();
+        } else if (e.key === 'Home'){
+          e.preventDefault(); items[0].focus();
+        } else if (e.key === 'End'){
+          e.preventDefault(); items[items.length - 1].focus();
+        }
+      });
+      wrap.addEventListener('focusout', function(e){
+        if (!wrap.contains(e.relatedTarget)) close(false);
+      });
+    }
+
+    /* ---- boot ---- */
+    try {
+      apply(detect(), false);
+    } catch(e){
+      try { apply(FALLBACK, false); } catch(e2){}
+    } finally {
+      document.documentElement.classList.remove('i18n-boot');
+    }
+  })();
+</script>
+
+<script>
+  (function(){
+    var header = document.querySelector('.site-header');
+    var toggle = document.getElementById('menuToggle');
+    var nav = document.getElementById('nav');
+
+    function onScroll(){
+      if (window.scrollY > 40) header.classList.add('solid');
+      else header.classList.remove('solid');
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive:true});
+
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+
+    var items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+      items.forEach(function(el, i){
+        el.style.transitionDelay = (Math.min(i % 4, 3) * 70) + 'ms';
+        io.observe(el);
+      });
+    } else {
+      items.forEach(function(el){ el.classList.add('in'); });
+    }
+  })();
+</script>
+
+<script>
+  /* ---------- lightbox (large preview) ---------- */
+  (function(){
+    var SEASONS = ['spring','summer','autumn','winter'];
+    var lb = document.getElementById('lightbox');
+    if (!lb) return;
+
+    var panel   = lb.querySelector('.lb-panel');
+    var img     = document.getElementById('lbImg');
+    var titleEl = document.getElementById('lbTitle');
+    var seasonEl= document.getElementById('lbSeason');
+    var ratioEl = document.getElementById('lbRatio');
+    var pxEl    = document.getElementById('lbPx');
+    var buyEl   = document.getElementById('lbBuy');
+    var counter = document.getElementById('lbCounter');
+    var tabs    = Array.prototype.slice.call(lb.querySelectorAll('.lb-tab'));
+    var closeBtn= lb.querySelector('.lb-close');
+    var triggers= Array.prototype.slice.call(document.querySelectorAll('.card-media[data-pack]'));
+
+    var state = null;          /* {pack, dir, ratio, px, buy, season} */
+    var lastFocus = null;
+    var seasonMemory = {};     /* pack -> last viewed season */
+    var closeTimer = null;
+
+    function dict(){
+      var l = document.documentElement.getAttribute('data-lang') || 'en';
+      var all = window.CM_I18N || {};
+      return all[l] || all.en || {};
+    }
+    function t(key){
+      var d = dict();
+      if (d[key] != null) return d[key];
+      var en = (window.CM_I18N || {}).en || {};
+      return en[key] != null ? en[key] : '';
+    }
+    function src(dir, season){ return '../assets/seasons/' + dir + '/' + season + '.webp'; }
+    function preload(dir, season){
+      if (!dir || !season) return;
+      var i = new Image(); i.src = src(dir, season);
+    }
+
+    /* Titles on the cards double as the accessible name of the preview button. */
+    function labelCards(){
+      triggers.forEach(function(btn){
+        var name = t('place.' + btn.getAttribute('data-pack'));
+        var hint = t('card.preview');
+        btn.setAttribute('aria-label', name + ' — ' + hint);
+      });
+    }
+
+    function render(swapImage){
+      if (!state) return;
+      var title = t('place.' + state.pack);
+      var seasonName = t('season.' + state.season);
+      titleEl.textContent = title;
+      seasonEl.textContent = seasonName;
+      ratioEl.textContent = state.ratio;
+      pxEl.textContent = state.px + ' px';
+      buyEl.setAttribute('href', state.buy);
+      counter.textContent = (SEASONS.indexOf(state.season) + 1) + ' / ' + SEASONS.length;
+      tabs.forEach(function(tab){
+        tab.setAttribute('aria-pressed', tab.getAttribute('data-season') === state.season ? 'true' : 'false');
+      });
+      if (swapImage){
+        img.setAttribute('src', src(state.dir, state.season));
+        img.setAttribute('alt', title + ' — ' + seasonName);
+        preload(state.dir, SEASONS[(SEASONS.indexOf(state.season) + 1) % 4]);
+        preload(state.dir, SEASONS[(SEASONS.indexOf(state.season) + 3) % 4]);
+      }
+    }
+
+    function go(season, swap){
+      if (!state) return;
+      if (SEASONS.indexOf(season) === -1) return;
+      state.season = season;
+      seasonMemory[state.pack] = season;
+      render(swap !== false);
+    }
+    function step(delta){
+      if (!state) return;
+      var i = (SEASONS.indexOf(state.season) + delta + 4) % 4;
+      go(SEASONS[i], true);
+    }
+
+    function open(btn){
+      if (closeTimer){ clearTimeout(closeTimer); closeTimer = null; }
+      var pack = btn.getAttribute('data-pack');
+      state = {
+        pack: pack,
+        dir: btn.getAttribute('data-dir'),
+        ratio: btn.getAttribute('data-ratio'),
+        px: btn.getAttribute('data-px'),
+        buy: btn.getAttribute('data-buy'),
+        season: seasonMemory[pack] || 'spring'
+      };
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.classList.add('lb-open');
+      render(true);
+      /* wait a frame so the transition actually runs */
+      requestAnimationFrame(function(){ lb.classList.add('open'); });
+      closeBtn.focus({preventScroll:true});
+    }
+
+    function close(){
+      if (lb.hidden) return;
+      lb.classList.remove('open');
+      document.body.classList.remove('lb-open');
+      closeTimer = setTimeout(function(){
+        lb.hidden = true;
+        img.removeAttribute('src');
+        state = null;
+        closeTimer = null;
+      }, 300);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+    }
+
+    /* --- triggers --- */
+    triggers.forEach(function(btn){
+      btn.addEventListener('click', function(){ open(btn); });
+    });
+    labelCards();
+
+    /* --- controls --- */
+    Array.prototype.forEach.call(lb.querySelectorAll('[data-lb-close]'), function(el){
+      el.addEventListener('click', close);
+    });
+    document.getElementById('lbPrev').addEventListener('click', function(){ step(-1); });
+    document.getElementById('lbNext').addEventListener('click', function(){ step(1); });
+    tabs.forEach(function(tab){
+      tab.addEventListener('click', function(){ go(tab.getAttribute('data-season'), true); });
+    });
+
+    /* --- keyboard --- */
+    document.addEventListener('keydown', function(e){
+      if (lb.hidden) return;
+      if (e.key === 'Escape'){ e.preventDefault(); close(); return; }
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); return; }
+      if (e.key === 'ArrowRight'){ e.preventDefault(); step(1); return; }
+      if (e.key === 'Tab'){
+        var f = Array.prototype.filter.call(panel.querySelectorAll('button, a[href]'), function(el){
+          return el.offsetParent !== null;
+        });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+
+    /* --- swipe on touch screens --- */
+    var sx = 0, sy = 0, tracking = false;
+    lb.addEventListener('touchstart', function(e){
+      if (e.touches.length !== 1) return;
+      tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, {passive:true});
+    lb.addEventListener('touchend', function(e){
+      if (!tracking) return;
+      tracking = false;
+      var t0 = e.changedTouches[0];
+      var dx = t0.clientX - sx, dy = t0.clientY - sy;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4){ step(dx < 0 ? 1 : -1); }
+    }, {passive:true});
+
+    /* Repaint dynamic labels whenever the language changes. */
+    window.CM_refreshLB = function(){ labelCards(); render(false); };
+  })();
+</script>
+</body>
+</html>
