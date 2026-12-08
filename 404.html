@@ -4,34 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found — Creative MUNG</title>
-<meta name="theme-color" content="#0a0c0d">
+<meta name="theme-color" content="#f0ebe1">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/emblem-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#0a0c0d;--paper:#f2ece1;--gold:#d9c08c;--paper-dim:#b9b2a6}
+  :root{
+    --ivory:#f0ebe1; --surface:#fdfcf9; --ink:#1f1d1a; --ink-2:#57534a; --ink-3:#7b7466;
+    --bronze:#8a6a3e; --line:rgba(28,27,24,.12); --line-strong:rgba(28,27,24,.24);
+  }
   *{box-sizing:border-box}
   body{
     margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-    background:var(--ink);color:var(--paper);text-align:center;padding:40px 24px;
-    font-family:"Inter",-apple-system,"Segoe UI",Arial,sans-serif;font-weight:300;
+    background:var(--ivory);color:var(--ink-2);text-align:center;padding:40px 24px;
+    font-family:"Inter",-apple-system,"Segoe UI",Arial,sans-serif;font-weight:400;
+    -webkit-font-smoothing:antialiased;
   }
-  img{width:72px;height:72px;margin-bottom:28px;opacity:.95}
-  p.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
-  h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(38px,7vw,64px);line-height:1.05;margin:0 0 18px}
-  p.lead{color:var(--paper-dim);max-width:44ch;margin:0 0 32px}
+  .plate{
+    width:100%;max-width:520px;background:var(--surface);border:1px solid var(--line);
+    box-shadow:0 30px 70px -46px rgba(48,40,26,.6), 0 1px 2px rgba(48,40,26,.05);
+    padding:52px 34px 46px;
+  }
+  img{width:72px;height:72px;margin:0 auto 26px;opacity:.95}
+  p.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze);margin:0 0 16px;font-weight:500}
+  h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(36px,7vw,58px);line-height:1.05;margin:0 0 18px;color:var(--ink)}
+  p.lead{color:var(--ink-2);max-width:44ch;margin:0 auto 32px}
   a.btn{
-    display:inline-block;padding:14px 28px;border:1px solid rgba(238,232,220,.28);border-radius:2px;
-    color:var(--paper);text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
-    transition:border-color .25s ease,color .25s ease;
+    display:inline-block;padding:14px 28px;border:1px solid var(--ink);border-radius:2px;
+    background:var(--ink);color:#f8f4ea;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    transition:background .25s ease,border-color .25s ease,color .25s ease;
   }
-  a.btn:hover{border-color:var(--gold);color:var(--gold)}
+  a.btn:hover{background:#3b362d;border-color:#3b362d;color:#fff}
+  :focus-visible{outline:1px solid var(--bronze);outline-offset:4px}
 </style>
 </head>
 <body>
-  <img src="assets/img/emblem-192.png" alt="Creative MUNG emblem">
-  <p class="kicker">404</p>
-  <h1>This path leads nowhere</h1>
-  <p class="lead">The page you were looking for is not here. The collection, though, is just one step away.</p>
-  <a class="btn" href="/">Back to Creative MUNG</a>
+  <div class="plate">
+    <img src="assets/img/emblem-192.png" alt="Creative MUNG emblem">
+    <p class="kicker">404</p>
+    <h1>This path leads nowhere</h1>
+    <p class="lead">The page you were looking for is not here. The collection, though, is just one step away.</p>
+    <a class="btn" href="/">Back to Creative MUNG</a>
+  </div>
 </body>
 </html>
