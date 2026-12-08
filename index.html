@@ -344,22 +344,27 @@
     text-transform:uppercase; color:rgba(233,227,214,.74); transition:color .25s ease;
   }
   .phone-alt:hover{color:#ffd166}
-  .phone-strip{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(8px,1.2vw,16px)}
-  .phone-tile{
-    position:relative; display:block; padding:0; aspect-ratio:9/16; overflow:hidden;
-    border:1px solid rgba(244,239,228,.22); border-radius:3px; background:#0e151d;
+  .phone-visual{display:flex; flex-direction:column; gap:14px}
+  .phone-cover{
+    position:relative; display:block; width:100%; padding:0; overflow:hidden;
+    border:1px solid rgba(244,239,228,.24); border-radius:3px; background:#0e151d;
     cursor:zoom-in; -webkit-tap-highlight-color:transparent;
-    transition:border-color .3s ease, transform .5s cubic-bezier(.2,.7,.3,1), box-shadow .4s ease;
+    box-shadow:0 34px 66px -46px rgba(0,0,0,.95);
+    transition:border-color .3s ease, transform .5s cubic-bezier(.2,.7,.3,1), box-shadow .45s ease;
   }
-  .phone-tile img{width:100%; height:100%; object-fit:cover; transition:transform 1.1s cubic-bezier(.2,.7,.3,1)}
-  .phone-tile:hover{border-color:rgba(255,209,102,.72); transform:translateY(-3px); box-shadow:0 20px 36px -26px rgba(0,0,0,.95)}
-  .phone-tile:hover img{transform:scale(1.045)}
-  .phone-tile:focus-visible{outline:1px solid #ffd166; outline-offset:2px}
-  .phone-tile-season{
-    position:absolute; left:0; right:0; bottom:0; padding:24px 8px 9px; text-align:center;
-    font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:500; color:#f6f1e6;
-    background:linear-gradient(to top, rgba(9,13,18,.85), rgba(9,13,18,0));
+  .phone-cover img{display:block; width:100%; height:auto; transition:transform 1.1s cubic-bezier(.2,.7,.3,1)}
+  .phone-cover:hover{border-color:rgba(255,209,102,.7); transform:translateY(-3px); box-shadow:0 40px 70px -44px rgba(0,0,0,.95)}
+  .phone-cover:hover img{transform:scale(1.02)}
+  .phone-cover:focus-visible{outline:1px solid #ffd166; outline-offset:3px}
+  .phone-cover:hover .zoom-hint, .phone-cover:focus-visible .zoom-hint{opacity:1; transform:none}
+  .phone-chips{display:flex; gap:8px}
+  .phone-chip{
+    flex:1 1 0; padding:9px 0; border:1px solid rgba(244,239,228,.26); border-radius:2px;
+    background:transparent; color:rgba(233,227,214,.82); font-family:var(--sans);
+    font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; cursor:zoom-in;
+    transition:border-color .25s ease, color .25s ease, background .25s ease;
   }
+  .phone-chip:hover, .phone-chip:focus-visible{border-color:#ffd166; color:#ffd166; background:rgba(255,209,102,.07); outline:none}
   @media (max-width:860px){
     .phone-row{grid-template-columns:1fr; gap:26px}
     .phone-rows{gap:46px}
@@ -369,6 +374,7 @@
     .phone-spec{font-size:9.5px; gap:6px 13px}
     .phone-actions{gap:14px}
     .phone-actions .btn-phone{width:100%; justify-content:center}
+    .phone-chip{letter-spacing:.14em; font-size:9px; padding:8px 0}
   }
 
   /* ---------- bundle ---------- */
@@ -909,11 +915,12 @@
               <a class="btn btn-phone" href="https://payhip.com/b/YcBea?utm_source=creativemung_site&amp;utm_medium=phone" target="_blank" rel="noopener">Buy on Payhip <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="phone-strip">
-            <span class="phone-tile"><img src="assets/seasons/lake-mobile/spring.webp" alt="Lakeside Dock in spring" width="1080" height="1920" loading="lazy"><span class="phone-tile-season">Spring</span></span>
-            <span class="phone-tile"><img src="assets/seasons/lake-mobile/summer.webp" alt="Lakeside Dock in summer" width="1080" height="1920" loading="lazy"><span class="phone-tile-season">Summer</span></span>
-            <span class="phone-tile"><img src="assets/seasons/lake-mobile/autumn.webp" alt="Lakeside Dock in autumn" width="1080" height="1920" loading="lazy"><span class="phone-tile-season">Autumn</span></span>
-            <span class="phone-tile"><img src="assets/seasons/lake-mobile/winter.webp" alt="Lakeside Dock in winter" width="1080" height="1920" loading="lazy"><span class="phone-tile-season">Winter</span></span>
+          <div class="phone-visual">
+            <span class="phone-cover">
+              <span class="badge">Phone 9:16</span>
+              <img src="assets/covers/lake-mobile-sm.jpg" srcset="assets/covers/lake-mobile-sm.jpg 700w, assets/covers/lake-mobile.jpg 1200w" sizes="(max-width:860px) 92vw, 560px" loading="lazy" alt="Lakeside Dock — four portrait phone wallpapers" width="1200" height="800">
+            </span>
+            <div class="phone-chips"><span class="phone-chip">Spring</span><span class="phone-chip">Summer</span><span class="phone-chip">Autumn</span><span class="phone-chip">Winter</span></div>
           </div>
         </div>
       </noscript>
@@ -2067,24 +2074,36 @@
       return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    function tile(p, season, title){
+    function cover(p, title){
+      var label = title + ' — ' + t('card.preview', 'Preview');
+      return '<button class="phone-cover" type="button"'
+        + ' data-pack="' + esc(p.pack) + '" data-dir="' + esc(p.dir) + '"'
+        + ' data-buy="' + esc(p.buy) + '" data-ratio="' + esc(p.ratio) + '"'
+        + ' data-px="' + esc(p.px) + '" data-season="spring"'
+        + ' aria-label="' + esc(label) + '">'
+        + '<span class="badge">' + esc(t('badge.phone')) + '</span>'
+        + '<img src="assets/covers/' + esc(p.cover) + '-sm.jpg"'
+        + ' srcset="assets/covers/' + esc(p.cover) + '-sm.jpg 700w, assets/covers/' + esc(p.cover) + '.jpg 1200w"'
+        + ' sizes="(max-width:860px) 92vw, 560px" loading="lazy" decoding="async"'
+        + ' alt="' + esc(t('alt.' + p.pack, '')) + '" width="1200" height="800">'
+        + '<span class="zoom-hint">' + esc(t('card.preview', 'Preview')) + '</span>'
+        + '</button>';
+    }
+
+    function chip(p, season, title){
       var seasonName = t('season.' + season, season);
-      var label = title + ' — ' + seasonName + ' — ' + t('card.preview', 'Preview');
-      return '<button class="phone-tile" type="button"'
+      return '<button class="phone-chip" type="button"'
         + ' data-pack="' + esc(p.pack) + '" data-dir="' + esc(p.dir) + '"'
         + ' data-buy="' + esc(p.buy) + '" data-ratio="' + esc(p.ratio) + '"'
         + ' data-px="' + esc(p.px) + '" data-season="' + season + '"'
-        + ' aria-label="' + esc(label) + '">'
-        + '<img src="assets/seasons/' + esc(p.dir) + '/' + season + '.webp"'
-        + ' alt="' + esc(title + ' — ' + seasonName) + '"'
-        + ' width="1080" height="1920" loading="lazy" decoding="async">'
-        + '<span class="phone-tile-season">' + esc(seasonName) + '</span>'
+        + ' aria-label="' + esc(title + ' — ' + seasonName + ' — ' + t('card.preview', 'Preview')) + '">'
+        + esc(seasonName)
         + '</button>';
     }
 
     function row(p){
       var title = t('place.' + p.pack, p.name);
-      var tiles = SEASONS.map(function(s){ return tile(p, s, title); }).join('');
+      var chips = SEASONS.map(function(s){ return chip(p, s, title); }).join('');
       var alt = p.desktop
         ? '<a class="phone-alt" href="' + esc(p.desktop) + '" target="_blank" rel="noopener">'
           + '<span data-i18n="phone.desktop">' + esc(t('phone.desktop')) + '</span> <span aria-hidden="true">↗</span></a>'
@@ -2106,7 +2125,7 @@
             + alt
           + '</div>'
         + '</div>'
-        + '<div class="phone-strip">' + tiles + '</div>'
+        + '<div class="phone-visual">' + cover(p, title) + '<div class="phone-chips">' + chips + '</div></div>'
       + '</article>';
     }
 
@@ -2141,10 +2160,10 @@
     var closeBtn= lb.querySelector('.lb-close');
     var triggers= [];
 
-    /* Card covers and phone tiles both open the same lightbox. */
+    /* Card covers and phone covers/chips all open the same lightbox. */
     function bindTriggers(){
       triggers = Array.prototype.slice.call(
-        document.querySelectorAll('.card-media[data-pack], .phone-tile[data-pack]'));
+        document.querySelectorAll('.card-media[data-pack], .phone-cover[data-pack], .phone-chip[data-pack]'));
       triggers.forEach(function(btn){
         if (btn.getAttribute('data-cm-bound')) return;
         btn.setAttribute('data-cm-bound', '1');
@@ -2187,11 +2206,10 @@
     /* Titles on the cards double as the accessible name of the preview button. */
     function labelCards(){
       triggers.forEach(function(btn){
-        /* Phone tiles already name their season in their own label. */
-        if (btn.classList.contains('phone-tile')) return;
         var name = t('place.' + btn.getAttribute('data-pack'));
+        var season = btn.getAttribute('data-season');
         var hint = t('card.preview');
-        btn.setAttribute('aria-label', name + ' — ' + hint);
+        btn.setAttribute('aria-label', name + (season ? ' — ' + t('season.' + season) : '') + ' — ' + hint);
       });
     }
 
