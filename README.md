@@ -1,6 +1,6 @@
 # mungcreative.github.io
 
-The showcase site for **MUNG Studio** — Korean seasonal fantasy wallpapers.
+The showcase site for **Creative MUNG** — Korean seasonal fantasy wallpapers.
 
 Live: https://mungcreative.github.io
 
