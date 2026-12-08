@@ -117,8 +117,8 @@
     font-family:var(--serif); font-size:19px; letter-spacing:.3em;
     text-transform:uppercase; white-space:nowrap; font-weight:500;
   }
-  .nav{display:flex; align-items:center; gap:30px; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--paper-dim); margin-left:auto}
-  .nav a{position:relative; padding:6px 0; transition:color .25s ease}
+  .nav{display:flex; align-items:center; gap:24px; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--paper-dim); margin-left:auto; white-space:nowrap}
+  .nav a{position:relative; padding:6px 0; transition:color .25s ease; white-space:nowrap}
   .nav a:hover{color:var(--paper)}
   .nav a::after{
     content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
@@ -166,10 +166,7 @@
   .lang-menu button[aria-checked="true"]{color:var(--gold)}
   .lang-menu button[aria-checked="true"]::after{content:"✓"; font-size:11px; color:var(--gold)}
 
-  @media (max-width:1080px){
-    .nav{gap:22px}
-  }
-  @media (max-width:860px){
+  @media (max-width:1240px){
     .nav{
       position:fixed; inset:78px 0 auto 0; flex-direction:column; align-items:flex-start; gap:0;
       background:rgba(10,12,13,.97); border-bottom:1px solid var(--line);
@@ -1067,7 +1064,7 @@
       "bundle.note": "El pack reúne los siete sets originales. Gyeonghoeru se publicó después y se vende por separado.",
       "free.tag": "Descarga gratuita",
       "free.title": "Prueba la primavera, por nuestra cuenta.",
-      "free.desc": "Una imagen a resolución completa del set Hanok Courtyard —cerezos en flor, 16:9 a 4442 × 2500 px— gratis. Ponla como fondo y vuelve por la estación que combine con la luz de tu habitación.",
+      "free.desc": "Una imagen a resolución completa del set Patio hanok —cerezos en flor, 16:9 a 4442 × 2500 px— gratis. Ponla como fondo y vuelve por la estación que combine con la luz de tu habitación.",
       "free.cta": "Descargar la muestra gratis",
       "free.alt": "Primavera en un patio hanok: cerezos en flor sobre un muro de tejas junto a un estanque tranquilo",
       "about.title": "Momentos pequeños y quietos",
@@ -1105,7 +1102,7 @@
       "nav.bundle": "Pack",
       "nav.free": "Échantillon gratuit",
       "nav.about": "À propos",
-      "nav.payhip": "Boutique Payhip",
+      "nav.payhip": "Payhip",
       "menu": "Menu",
       "hero.eyebrow": "Fantaisie saisonnière coréenne — fonds d'écran numériques",
       "hero.title": "Un paysage.<br>Quatre saisons.<br><em>À vous.</em>",
