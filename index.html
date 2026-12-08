@@ -416,23 +416,46 @@
     .bundle-list{grid-template-columns:1fr}
   }
 
-  /* ---------- free ---------- */
-  .free-grid{display:grid; grid-template-columns:minmax(0,460px) 1fr; gap:56px; align-items:center}
-  .free-media{
-    border-radius:var(--radius); overflow:hidden; position:relative;
-    background:#ffffff; border:1px solid var(--frame); padding:14px; box-shadow:var(--shadow-card);
+  .bundle .bundle-exclude{
+    display:grid; gap:4px; margin:24px 0 0; padding:15px 18px; max-width:540px;
+    background:#ffffff; border:1px solid var(--line); border-left:3px solid var(--bronze); border-radius:var(--radius);
   }
-  .free-media img{width:100%; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--line-soft)}
-  .free-tag{
-    position:absolute; top:26px; left:26px; z-index:2; background:rgba(26,25,22,.8);
-    border:1px solid rgba(244,239,228,.28); color:#f6f1e6;
-    font-size:10px; letter-spacing:.22em; text-transform:uppercase; padding:6px 11px; backdrop-filter:blur(6px); font-weight:500;
+  .bundle-exclude strong{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink); font-weight:600}
+  .bundle-exclude span{font-size:13.5px; line-height:1.6; color:var(--ink-2)}
+
+  /* ---------- discover ---------- */
+  .discover{background:var(--ivory)}
+  .discover-head{max-width:740px; margin-bottom:44px}
+  .discover h2{font-family:var(--serif); font-weight:300; font-size:clamp(30px,3.6vw,46px); line-height:1.1; margin:0 0 16px; color:var(--ink)}
+  .discover-head p{color:var(--ink-2); margin:0; max-width:60ch}
+  .discover-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+  .discover-card{
+    display:flex; flex-direction:column; gap:10px; padding:32px 28px 26px;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow-soft);
+    transition:border-color .25s ease, box-shadow .3s ease, transform .35s ease;
   }
-  .free h2{font-family:var(--serif); font-weight:300; font-size:clamp(30px,3.6vw,46px); line-height:1.1; margin:0 0 16px; color:var(--ink)}
-  .free p{color:var(--ink-2); margin:0 0 26px; max-width:52ch}
-  @media (max-width:760px){
-    .free-grid{grid-template-columns:1fr; gap:32px}
-    .free-media{max-width:100%}
+  .discover-card:hover, .discover-card:focus-visible{
+    border-color:var(--bronze-soft); box-shadow:var(--shadow-card); transform:translateY(-3px); outline:none;
+  }
+  .discover-tag{font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--bronze); font-weight:500}
+  .discover-name{font-family:var(--serif); font-weight:400; font-size:clamp(22px,2.4vw,28px); line-height:1.15; color:var(--ink)}
+  .discover-copy{font-size:14px; line-height:1.65; color:var(--ink-2)}
+  .discover-go{
+    margin-top:auto; padding-top:20px; font-size:10.5px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--bronze-deep);
+  }
+  .discover-go::after{content:" →"}
+  .discover-card-bundle{background:var(--ink); border-color:var(--ink); color:#f4efe4}
+  .discover-card-bundle:hover, .discover-card-bundle:focus-visible{border-color:var(--ink)}
+  .discover-card-bundle .discover-tag{color:#d3b98c}
+  .discover-card-bundle .discover-name{color:#f7f2e6}
+  .discover-card-bundle .discover-copy{color:rgba(233,227,214,.78)}
+  .discover-card-bundle .discover-go{color:#e0c79a}
+  @media (max-width:900px){
+    .discover-grid{grid-template-columns:1fr; gap:14px}
+    .discover-card{padding:26px 24px 22px}
+    .discover-go{padding-top:14px}
   }
 
   /* ---------- about / details ---------- */
@@ -658,7 +681,7 @@
       <a href="#collection" data-i18n="nav.collection">Collection</a>
       <a href="#phone" data-i18n="nav.phone">Phone</a>
       <a href="#bundle" data-i18n="nav.bundle">Bundle</a>
-      <a href="#free" data-i18n="nav.free">Free sample</a>
+      <a href="#discover" data-i18n="nav.discover">Explore</a>
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
       <a class="ext" href="https://payhip.com/MUNGStudio?utm_source=creativemung_site&amp;utm_medium=nav" target="_blank" rel="noopener" data-i18n="nav.payhip">Payhip Store</a>
@@ -978,6 +1001,7 @@
             <li data-i18n="place.halla">Halla Mountain</li>
           </ul>
           <p class="bundle-spec" data-i18n="bundle.spec">7 packs · 28 images · high-resolution JPG</p>
+          <p class="bundle-exclude"><strong data-i18n="bundle.exclude.title">What's inside: 7 themes · 28 images</strong><span data-i18n="bundle.exclude.note">Gyeonghoeru Milky Way is not part of the bundle — it is sold separately as its own pack. The phone 9:16 packs are separate too.</span></p>
         </div>
         <div class="reveal">
           <div class="price-block">
@@ -986,24 +1010,39 @@
           </div>
           <p class="save" data-i18n="bundle.save">Save US$8.01 — 38% off</p>
           <a class="btn btn-solid" href="https://payhip.com/b/WdvU5?utm_source=creativemung_site&amp;utm_medium=bundle" target="_blank" rel="noopener"><span data-i18n="bundle.cta">Get the bundle on Payhip</span> <span aria-hidden="true">↗</span></a>
-          <p class="fineprint" data-i18n="bundle.note">The bundle collects the seven original sets. Gyeonghoeru Pavilion and the phone 9:16 packs are sold on their own.</p>
+          <p class="fineprint" data-i18n="bundle.note">Instant download from Payhip after checkout. The phone 9:16 packs are sold separately.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FREE -->
-  <section class="section free" id="free">
-    <div class="wrap free-grid">
-      <div class="free-media reveal">
-        <span class="free-tag" data-i18n="free.tag">Free download</span>
-        <img src="assets/covers/free-spring.jpg" srcset="assets/covers/free-spring-sm.jpg 700w, assets/covers/free-spring.jpg 1200w" sizes="(max-width:760px) 92vw, 460px" loading="lazy" alt="Spring at a hanok courtyard: cherry blossoms over a tiled wall beside a quiet pond" data-i18n-alt="free.alt" width="1200" height="675">
+  <!-- DISCOVER -->
+  <section class="section discover" id="discover">
+    <div class="wrap">
+      <div class="discover-head reveal">
+        <p class="eyebrow" data-i18n="discover.eyebrow">Discover the collection</p>
+        <h2 data-i18n="discover.title">Discover the collection.</h2>
+        <p data-i18n="discover.desc">Every place is drawn four times — spring blossom, summer storm, autumn lanterns, winter snow — as high-resolution packs. Browse the 16:9 desktop sets, the 9:16 phone packs, or take seven themes in one master bundle.</p>
       </div>
-      <div class="reveal">
-        <p class="eyebrow" data-i18n="nav.free">Free sample</p>
-        <h2 data-i18n="free.title">Try spring, on us.</h2>
-        <p data-i18n="free.desc">One full-resolution image from the Hanok Courtyard set — spring cherry blossoms, 16:9 at 4442 × 2500 px — yours at no cost. Set it as your wallpaper, then come back for the season that matches the light in your room.</p>
-        <a class="btn" href="https://payhip.com/b/XBqxY?utm_source=creativemung_site&amp;utm_medium=free_sample" target="_blank" rel="noopener"><span data-i18n="free.cta">Download the free sample</span> <span aria-hidden="true">↗</span></a>
+      <div class="discover-grid">
+        <a class="discover-card reveal" href="#collection">
+          <span class="discover-tag" data-i18n="discover.desktop.tag">Desktop 16:9</span>
+          <span class="discover-name" data-i18n="discover.desktop.name">The desktop collection</span>
+          <span class="discover-copy" data-i18n="discover.desktop.desc">Eight sets, four seasons each, up to 4442 × 2500 px. From US$3.00 per pack.</span>
+          <span class="discover-go" data-i18n="discover.desktop.cta">Browse desktop packs</span>
+        </a>
+        <a class="discover-card reveal" href="#phone">
+          <span class="discover-tag" data-i18n="discover.phone.tag">Mobile 9:16</span>
+          <span class="discover-name" data-i18n="discover.phone.name">The phone collection</span>
+          <span class="discover-copy" data-i18n="discover.phone.desc">Eight portrait packs at 2160 × 3840 px, four seasons each. US$3.00 per pack.</span>
+          <span class="discover-go" data-i18n="discover.phone.cta">Browse phone packs</span>
+        </a>
+        <a class="discover-card discover-card-bundle reveal" href="#bundle">
+          <span class="discover-tag" data-i18n="bundle.eyebrow">Best value</span>
+          <span class="discover-name" data-i18n="discover.bundle.name">The master bundle</span>
+          <span class="discover-copy" data-i18n="discover.bundle.desc">Seven themes, 28 images in one download. US$12.99 — Gyeonghoeru Milky Way sold separately.</span>
+          <span class="discover-go" data-i18n="discover.bundle.cta">See the bundle</span>
+        </a>
       </div>
     </div>
   </section>
@@ -1055,7 +1094,7 @@
         </details>
         <details class="faq-item reveal">
           <summary><span data-i18n="faq.q4">What is in the master bundle?</span></summary>
-          <p class="faq-a" data-i18n="faq.a4">The master bundle (US$12.99) collects the first seven packs — 28 images — at less than the price of five single packs. Newer sets such as Gyeonghoeru Pavilion, and the phone 9:16 packs, are released on their own first and may be gathered into a new bundle later.</p>
+          <p class="faq-a" data-i18n="faq.a4">The master bundle (US$12.99) includes seven themes — 28 images: Lakeside Dock, Hanok Courtyard, Coastal Lighthouse, Forest Stone Bridge, Seongsan Ilchulbong, Lone Tree Hill and Halla Mountain. Gyeonghoeru Milky Way is not part of the bundle and is sold on its own, as are the phone 9:16 packs.</p>
         </details>
         <details class="faq-item reveal">
           <summary><span data-i18n="faq.q5">Is there a phone wallpaper version?</span></summary>
@@ -1144,7 +1183,7 @@
       "nav.collection": "Collection",
       "nav.phone": "Phone",
       "nav.bundle": "Bundle",
-      "nav.free": "Free sample",
+      "nav.discover": "Explore",
       "nav.about": "About",
       "nav.payhip": "Payhip Store",
       "menu": "Menu",
@@ -1187,12 +1226,23 @@
       "bundle.spec": "7 packs · 28 images · high-resolution JPG",
       "bundle.save": "Save US$8.01 — 38% off",
       "bundle.cta": "Get the bundle on Payhip",
-      "bundle.note": "The bundle collects the seven original sets. Gyeonghoeru Pavilion and the phone 9:16 packs are sold on their own.",
-      "free.tag": "Free download",
-      "free.title": "Try spring, on us.",
-      "free.desc": "One full-resolution image from the Hanok Courtyard set — spring cherry blossoms, 16:9 at 4442 × 2500 px — yours at no cost. Set it as your wallpaper, then come back for the season that matches the light in your room.",
-      "free.cta": "Download the free sample",
-      "free.alt": "Spring at a hanok courtyard: cherry blossoms over a tiled wall beside a quiet pond",
+      "bundle.note": "Instant download from Payhip after checkout. The phone 9:16 packs are sold separately.",
+      "bundle.exclude.title": "What's inside: 7 themes · 28 images",
+      "bundle.exclude.note": "Gyeonghoeru Milky Way is not part of the bundle — it is sold separately as its own pack. The phone 9:16 packs are separate too.",
+      "discover.eyebrow": "Discover the collection",
+      "discover.title": "Discover the collection.",
+      "discover.desc": "Every place is drawn four times — spring blossom, summer storm, autumn lanterns, winter snow — as high-resolution packs. Browse the 16:9 desktop sets, the 9:16 phone packs, or take seven themes in one master bundle.",
+      "discover.desktop.tag": "Desktop 16:9",
+      "discover.desktop.name": "The desktop collection",
+      "discover.desktop.desc": "Eight sets, four seasons each, up to 4442 × 2500 px. From US$3.00 per pack.",
+      "discover.desktop.cta": "Browse desktop packs",
+      "discover.phone.tag": "Mobile 9:16",
+      "discover.phone.name": "The phone collection",
+      "discover.phone.desc": "Eight portrait packs at 2160 × 3840 px, four seasons each. US$3.00 per pack.",
+      "discover.phone.cta": "Browse phone packs",
+      "discover.bundle.name": "The master bundle",
+      "discover.bundle.desc": "Seven themes, 28 images in one download. US$12.99 — Gyeonghoeru Milky Way sold separately.",
+      "discover.bundle.cta": "See the bundle",
       "about.title": "Small, still moments",
       "about.p1": "Creative MUNG makes calm seasonal landscapes from real places in Korea — a lakeside dock, a hanok courtyard, a stone bridge, Gyeonghoeru at night. Each place is reimagined four times, with its own light, sky and story, from the first blossom to the deepest snow.",
       "about.p2": "Desktop sets are drawn at 16:9, up to 4442 × 2500 px, and the phone packs are 9:16 at 2160 × 3840 px, made to sit on a phone screen without cropping. The exact pixel size is listed on every pack. The JPG files also carry 300 DPI metadata; for a wallpaper the pixel size is what matters, and printed results depend on the paper size and the image's ratio.",
@@ -1237,7 +1287,7 @@
       "faq.q3": "Payment, download and refunds",
       "faq.a3": "Checkout is handled by Payhip, with card or PayPal. As soon as payment is confirmed, your download link appears on the order page and is emailed to you. Because these are digital files, we can't offer a refund once the download has started — if a download fails or a file is damaged, write to us and we'll send a fresh copy.",
       "faq.q4": "What is in the master bundle?",
-      "faq.a4": "The master bundle (US$12.99) collects the first seven packs — 28 images — at less than the price of five single packs. Newer sets such as Gyeonghoeru Pavilion, and the phone 9:16 packs, are released on their own first and may be gathered into a new bundle later.",
+      "faq.a4": "The master bundle (US$12.99) includes seven themes — 28 images: Lakeside Dock, Hanok Courtyard, Coastal Lighthouse, Forest Stone Bridge, Seongsan Ilchulbong, Lone Tree Hill and Halla Mountain. Gyeonghoeru Milky Way is not part of the bundle and is sold on its own, as are the phone 9:16 packs.",
       "card.phonealt": "Also as a phone 9:16 pack",
       "badge.phone": "Phone 9:16",
       "spec.phone": "4 seasons · phone",
@@ -1283,7 +1333,7 @@
       "nav.collection": "컬렉션",
       "nav.phone": "모바일",
       "nav.bundle": "번들",
-      "nav.free": "무료 샘플",
+      "nav.discover": "둘러보기",
       "nav.about": "소개",
       "nav.payhip": "Payhip 스토어",
       "menu": "메뉴",
@@ -1326,12 +1376,23 @@
       "bundle.spec": "7개 팩 · 28장 · 고해상도 JPG",
       "bundle.save": "US$8.01 절약 — 38% 할인",
       "bundle.cta": "Payhip에서 번들 받기",
-      "bundle.note": "번들에는 처음 공개한 일곱 세트가 담겨 있습니다. 경회루와 휴대폰 9:16 팩들은 따로 판매합니다.",
-      "free.tag": "무료 다운로드",
-      "free.title": "봄 한 장은 무료로.",
-      "free.desc": "한옥 마당 세트에서 봄 벚꽃 이미지 한 장을 원본 해상도(16:9, 4442 × 2500 px)로 무료로 드립니다. 배경화면으로 써 보시고, 방의 빛과 어울리는 계절을 골라 다시 찾아 주세요.",
-      "free.cta": "무료 샘플 내려받기",
-      "free.alt": "봄의 한옥 마당: 기와 담장 너머로 핀 벚꽃과 고요한 연못",
+      "bundle.note": "결제 후 Payhip에서 바로 내려받습니다. 휴대폰 9:16 팩은 따로 판매합니다.",
+      "bundle.exclude.title": "포함 구성: 7개 테마 · 28장",
+      "bundle.exclude.note": "경회루 은하수(Gyeonghoeru Milky Way)는 번들에 포함되지 않고 단품으로 따로 판매합니다. 휴대폰 9:16 팩도 별도입니다.",
+      "discover.eyebrow": "컬렉션 둘러보기",
+      "discover.title": "컬렉션을 둘러보세요.",
+      "discover.desc": "모든 장소를 봄꽃, 여름 소나기, 가을 등불, 겨울 눈의 네 계절로 그렸습니다. 16:9 데스크톱 세트, 9:16 휴대폰 팩, 또는 일곱 테마를 한 번에 담은 마스터 번들 중에서 골라 보세요.",
+      "discover.desktop.tag": "데스크톱 16:9",
+      "discover.desktop.name": "데스크톱 컬렉션",
+      "discover.desktop.desc": "8개 세트, 세트마다 사계절 4장, 최대 4442 × 2500 px. 팩당 US$3.00부터.",
+      "discover.desktop.cta": "데스크톱 팩 보기",
+      "discover.phone.tag": "휴대폰 9:16",
+      "discover.phone.name": "휴대폰 컬렉션",
+      "discover.phone.desc": "세로 8개 팩, 2160 × 3840 px, 세트마다 사계절 4장. 팩당 US$3.00.",
+      "discover.phone.cta": "휴대폰 팩 보기",
+      "discover.bundle.name": "마스터 번들",
+      "discover.bundle.desc": "일곱 테마 28장을 한 번에. US$12.99 — 경회루 은하수는 별도 판매입니다.",
+      "discover.bundle.cta": "번들 보기",
       "about.title": "작고 고요한 순간들",
       "about.p1": "Creative MUNG은 한국의 실제 장소에서 고요한 사계절 풍경을 만듭니다. 호숫가 나루터, 한옥 마당, 숲속 돌다리, 밤의 경회루처럼요. 각 장소는 첫 꽃이 피는 봄부터 가장 깊은 겨울 눈까지, 저마다의 빛과 하늘, 이야기를 담아 네 번씩 다시 그려집니다.",
       "about.p2": "데스크톱 세트는 16:9로 최대 4442 × 2500 px, 모바일 팩은 모두 9:16으로 2160 × 3840 px입니다. 휴대폰 화면에 잘리지 않고 맞도록 만든 세로형이고, 정확한 픽셀 크기는 팩마다 적혀 있습니다. JPG 파일에는 300 DPI 메타데이터도 들어 있지만, 배경화면에서는 픽셀 크기가 기준이고 인쇄 결과는 용지 크기와 이미지 비율에 따라 달라집니다.",
@@ -1376,7 +1437,7 @@
       "faq.q3": "결제·다운로드·환불",
       "faq.a3": "결제는 Payhip에서 카드 또는 PayPal로 안전하게 처리됩니다. 결제가 확인되면 주문 페이지에 다운로드 링크가 바로 나타나고, 같은 링크가 메일로도 발송됩니다. 디지털 파일의 특성상 다운로드가 시작된 뒤에는 환불이 어렵습니다. 다운로드가 되지 않거나 파일이 손상되었다면 알려 주시면 새 파일을 보내 드립니다.",
       "faq.q4": "마스터 번들은 무엇이 들어 있나요?",
-      "faq.a4": "마스터 번들(US$12.99)에는 처음 공개한 일곱 팩, 28장이 담겨 있어 단품 다섯 개보다 낮은 가격입니다. 경회루처럼 나중에 만든 신작과 휴대폰 9:16 팩들은 단품으로 먼저 공개되고, 추후 새 번들로 묶일 수 있습니다.",
+      "faq.a4": "마스터 번들(US$12.99)에는 일곱 테마 28장이 들어 있습니다. 호숫가 나루터, 한옥 마당, 해안 등대, 숲속 돌다리, 성산일출봉, 외로운 나무 언덕, 한라산입니다. 경회루 은하수는 번들에 포함되지 않고 단품으로, 휴대폰 9:16 팩도 따로 판매합니다.",
       "card.phonealt": "휴대폰 9:16 팩으로도",
       "badge.phone": "휴대폰 9:16",
       "spec.phone": "사계절 · 휴대폰",
@@ -1422,7 +1483,7 @@
       "nav.collection": "コレクション",
       "nav.phone": "スマホ",
       "nav.bundle": "バンドル",
-      "nav.free": "無料サンプル",
+      "nav.discover": "ギャラリー",
       "nav.about": "について",
       "nav.payhip": "Payhip ストア",
       "menu": "メニュー",
@@ -1465,12 +1526,23 @@
       "bundle.spec": "7パック · 28枚 · 高解像度 JPG",
       "bundle.save": "US$8.01お得 — 38%オフ",
       "bundle.cta": "Payhipでバンドルを入手",
-      "bundle.note": "バンドルには最初の7セットが入っています。慶会楼とスマホ9:16パックは別売りです。",
-      "free.tag": "無料ダウンロード",
-      "free.title": "春を一枚、無料で。",
-      "free.desc": "韓屋の中庭セットから、春の桜の画像を1枚、フル解像度（16:9・4442 × 2500 px）で無料でどうぞ。壁紙にしてみて、部屋の光に合う季節を選びに戻ってきてください。",
-      "free.cta": "無料サンプルをダウンロード",
-      "free.alt": "春の韓屋の中庭：瓦の塀ごしに咲く桜と静かな池",
+      "bundle.note": "お支払い後、Payhip からすぐにダウンロードできます。スマホ 9:16 パックは別売りです。",
+      "bundle.exclude.title": "内容：7テーマ · 28枚",
+      "bundle.exclude.note": "慶会楼の天の川（Gyeonghoeru Milky Way）はバンドルに含まれず、単品での販売です。スマホ 9:16 パックも別売りです。",
+      "discover.eyebrow": "コレクションを見る",
+      "discover.title": "コレクションをどうぞ。",
+      "discover.desc": "どの場所も、春の花、夏の雨、秋の灯り、冬の雪——四つの季節で描いています。16:9 のデスクトップセット、9:16 のスマホパック、七つのテーマをまとめたマスターバンドルからお選びください。",
+      "discover.desktop.tag": "デスクトップ 16:9",
+      "discover.desktop.name": "デスクトップコレクション",
+      "discover.desktop.desc": "8セット、各4季節、最大 4442 × 2500 px。1パック US$3.00 から。",
+      "discover.desktop.cta": "デスクトップパックを見る",
+      "discover.phone.tag": "スマホ 9:16",
+      "discover.phone.name": "スマホコレクション",
+      "discover.phone.desc": "縦位置8パック、2160 × 3840 px、各4季節。1パック US$3.00。",
+      "discover.phone.cta": "スマホパックを見る",
+      "discover.bundle.name": "マスターバンドル",
+      "discover.bundle.desc": "七つのテーマ、28枚をまとめて。US$12.99 — 慶会楼の天の川は別売りです。",
+      "discover.bundle.cta": "バンドルを見る",
       "about.title": "小さく静かな瞬間",
       "about.p1": "Creative MUNG は、韓国の実際の場所から静かな四季の風景をつくります。湖畔の桟橋、韓屋の中庭、森の石橋、夜の慶会楼。それぞれの場所を、最初の花から最も深い雪まで、独自の光と空、物語とともに四度描き直します。",
       "about.p2": "デスクトップ版は16:9で最大 4442 × 2500 px、スマホパックはすべて 9:16 で 2160 × 3840 px。スマホ画面にトリミングせず収まる縦型です。正確なピクセルサイズは各パックに記載しています。JPG には 300 DPI のメタデータも入っていますが、壁紙ではピクセルサイズが基準で、印刷の仕上がりは用紙サイズと画像の比率によって変わります。",
@@ -1515,7 +1587,7 @@
       "faq.q3": "お支払い・ダウンロード・返金",
       "faq.a3": "お支払いは Payhip がカードまたは PayPal で安全に処理します。決済が確認されると注文ページにダウンロードリンクが表示され、同じリンクがメールでも届きます。デジタルファイルのため、ダウンロード開始後の返金はできません。ダウンロードできない、ファイルが壊れている場合はご連絡いただければ新しいファイルをお送りします。",
       "faq.q4": "マスターバンドルには何が入っていますか",
-      "faq.a4": "マスターバンドル(US$12.99)には最初の7パック・28枚が入っており、単品5パックより安い価格です。慶会楼のような新しい作品やスマホ9:16パックはまず単品で公開し、のちに新しいバンドルにまとめることがあります。",
+      "faq.a4": "マスターバンドル(US$12.99)には七つのテーマ、28枚が入っています。湖畔の桟橋、韓屋の中庭、海辺の灯台、森の石橋、城山日出峰、一本木の丘、漢拏山です。慶会楼の天の川は含まれず単品で、スマホ9:16パックも別売りです。",
       "card.phonealt": "スマホ9:16パックも",
       "badge.phone": "スマホ 9:16",
       "spec.phone": "四季 · スマホ",
@@ -1561,7 +1633,7 @@
       "nav.collection": "作品集",
       "nav.phone": "手机",
       "nav.bundle": "套装",
-      "nav.free": "免费样张",
+      "nav.discover": "探索",
       "nav.about": "关于",
       "nav.payhip": "Payhip 商店",
       "menu": "菜单",
@@ -1604,12 +1676,23 @@
       "bundle.spec": "7套 · 28张 · 高分辨率 JPG",
       "bundle.save": "省 US$8.01 — 优惠 38%",
       "bundle.cta": "在 Payhip 获取套装",
-      "bundle.note": "套装收录最初的七套作品。庆会楼和手机 9:16 套装单独出售。",
-      "free.tag": "免费下载",
-      "free.title": "先免费试试春天。",
-      "free.desc": "免费送你韩屋庭院系列的一张原分辨率春日樱花图（16:9，4442 × 2500 px）。先设为壁纸，再回来挑选与房里光线相配的季节。",
-      "free.cta": "下载免费样张",
-      "free.alt": "春日韩屋庭院：瓦墙之上樱花盛开，旁边是一池静水",
+      "bundle.note": "结账后可在 Payhip 立即下载。手机 9:16 套装另行出售。",
+      "bundle.exclude.title": "包含内容：7 个主题 · 28 张",
+      "bundle.exclude.note": "庆会楼银河（Gyeonghoeru Milky Way）不在套装内，需单独购买。手机 9:16 套装也另行出售。",
+      "discover.eyebrow": "看看作品集",
+      "discover.title": "看看整个作品集。",
+      "discover.desc": "每一处风景都画了四次——春花、夏雨、秋灯、冬雪，做成高分辨率套装。可以选 16:9 桌面套装、9:16 手机套装，或一次收齐七个主题的典藏套装。",
+      "discover.desktop.tag": "桌面 16:9",
+      "discover.desktop.name": "桌面作品集",
+      "discover.desktop.desc": "8 套，每套四季 4 张，最高 4442 × 2500 px。每套 US$3.00 起。",
+      "discover.desktop.cta": "看桌面套装",
+      "discover.phone.tag": "手机 9:16",
+      "discover.phone.name": "手机作品集",
+      "discover.phone.desc": "8 个竖版套装，2160 × 3840 px，每套四季 4 张。每套 US$3.00。",
+      "discover.phone.cta": "看手机套装",
+      "discover.bundle.name": "典藏套装",
+      "discover.bundle.desc": "七个主题、28 张一次下载。US$12.99 — 庆会楼银河另行出售。",
+      "discover.bundle.cta": "看套装",
       "about.title": "微小而静止的瞬间",
       "about.p1": "Creative MUNG 从韩国的真实地点出发，创作安静的四季风景：湖畔栈桥、韩屋庭院、森林石桥、夜色中的庆会楼。每一处都从初绽的花到最深的雪，带着各自的光线、天空与故事，重绘四次。",
       "about.p2": "桌面套装为 16:9，最高 4442 × 2500 px；手机套装均为 9:16，2160 × 3840 px，为贴合手机屏幕而不裁切制作。具体像素尺寸标注在每套商品上。JPG 文件也带有 300 DPI 元数据；用作壁纸时以像素尺寸为准，打印效果则取决于纸张尺寸与图片比例。",
@@ -1654,7 +1737,7 @@
       "faq.q3": "付款、下载与退款",
       "faq.a3": "结账由 Payhip 安全处理，支持银行卡或 PayPal。付款确认后，订单页面会立即显示下载链接，并同时发送到您的邮箱。由于是数字文件，下载开始后无法退款。若下载失败或文件损坏，请联系我们，我们会重新发送文件。",
       "faq.q4": "典藏套装包含什么？",
-      "faq.a4": "典藏套装(US$12.99)收录最初七套、共 28 张，价格低于五个单套。庆会楼等较新的作品以及手机 9:16 套装会先单独发布，之后可能归入新的套装。",
+      "faq.a4": "典藏套装(US$12.99)包含七个主题、共 28 张：湖畔栈桥、韩屋庭院、海边灯塔、林中石桥、城山日出峰、孤树山丘和汉拿山。庆会楼银河不在其中，需单独购买；手机 9:16 套装也另行出售。",
       "card.phonealt": "另有手机 9:16 套装",
       "badge.phone": "手机 9:16",
       "spec.phone": "四季 · 手机",
@@ -1700,7 +1783,7 @@
       "nav.collection": "Colección",
       "nav.phone": "Móvil",
       "nav.bundle": "Pack",
-      "nav.free": "Muestra gratis",
+      "nav.discover": "Explorar",
       "nav.about": "Acerca de",
       "nav.payhip": "Tienda Payhip",
       "menu": "Menú",
@@ -1743,12 +1826,23 @@
       "bundle.spec": "7 packs · 28 imágenes · JPG de alta resolución",
       "bundle.save": "Ahorra US$8.01 — 38% menos",
       "bundle.cta": "Comprar el pack en Payhip",
-      "bundle.note": "El pack reúne los siete sets originales. Gyeonghoeru y los packs 9:16 para móvil se venden por separado.",
-      "free.tag": "Descarga gratuita",
-      "free.title": "Prueba la primavera, por nuestra cuenta.",
-      "free.desc": "Una imagen a resolución completa del set Patio hanok —cerezos en flor, 16:9 a 4442 × 2500 px— gratis. Ponla como fondo y vuelve por la estación que combine con la luz de tu habitación.",
-      "free.cta": "Descargar la muestra gratis",
-      "free.alt": "Primavera en un patio hanok: cerezos en flor sobre un muro de tejas junto a un estanque tranquilo",
+      "bundle.note": "Descarga inmediata en Payhip tras el pago. Los packs 9:16 para móvil se venden aparte.",
+      "bundle.exclude.title": "Incluye: 7 temas · 28 imágenes",
+      "bundle.exclude.note": "Gyeonghoeru Milky Way no está incluido: se vende por separado como pack propio. Los packs 9:16 para móvil también van aparte.",
+      "discover.eyebrow": "Descubre la colección",
+      "discover.title": "Descubre la colección.",
+      "discover.desc": "Cada lugar está dibujado cuatro veces —flor de primavera, tormenta de verano, faroles de otoño, nieve de invierno— en packs de alta resolución. Elige los sets de escritorio 16:9, los packs de móvil 9:16 o los siete temas en un solo pack completo.",
+      "discover.desktop.tag": "Escritorio 16:9",
+      "discover.desktop.name": "La colección de escritorio",
+      "discover.desktop.desc": "Ocho sets, cuatro estaciones cada uno, hasta 4442 × 2500 px. Desde US$3.00 por pack.",
+      "discover.desktop.cta": "Ver packs de escritorio",
+      "discover.phone.tag": "Móvil 9:16",
+      "discover.phone.name": "La colección para móvil",
+      "discover.phone.desc": "Ocho packs verticales de 2160 × 3840 px, cuatro estaciones cada uno. US$3.00 por pack.",
+      "discover.phone.cta": "Ver packs de móvil",
+      "discover.bundle.name": "El pack completo",
+      "discover.bundle.desc": "Siete temas, 28 imágenes en una descarga. US$12.99 — Gyeonghoeru Milky Way se vende aparte.",
+      "discover.bundle.cta": "Ver el pack",
       "about.title": "Momentos pequeños y quietos",
       "about.p1": "Creative MUNG crea paisajes estacionales serenos a partir de lugares reales de Corea: un embarcadero junto al lago, un patio hanok, un puente de piedra, Gyeonghoeru de noche. Cada lugar se reinventa cuatro veces, con su propia luz, su cielo y su historia, desde la primera flor hasta la nieve más profunda.",
       "about.p2": "Los sets de escritorio son 16:9, hasta 4442 × 2500 px, y los packs de móvil son 9:16 a 2160 × 3840 px, hechos para encajar en la pantalla del teléfono sin recortes. El tamaño exacto figura en cada pack. Los JPG incluyen además metadatos de 300 DPI; como fondo de pantalla manda el tamaño en píxeles, y al imprimir el resultado depende del papel y de la proporción de la imagen.",
@@ -1793,7 +1887,7 @@
       "faq.q3": "Pago, descarga y reembolsos",
       "faq.a3": "El pago lo gestiona Payhip con tarjeta o PayPal. En cuanto se confirma, el enlace de descarga aparece en la página del pedido y también llega por correo. Al ser archivos digitales, no podemos reembolsar una vez iniciada la descarga; si falla o el archivo está dañado, escríbenos y te enviamos una copia nueva.",
       "faq.q4": "¿Qué incluye el pack completo?",
-      "faq.a4": "El pack completo (US$12.99) reúne los siete packs originales —28 imágenes— por menos que cinco packs sueltos. Las series más nuevas, como el Pabellón Gyeonghoeru, y los packs 9:16 para móvil se publican primero por separado y pueden agruparse en un nuevo pack más adelante.",
+      "faq.a4": "El pack completo (US$12.99) reúne siete temas —28 imágenes—: embarcadero junto al lago, patio hanok, faro costero, puente de piedra del bosque, Seongsan Ilchulbong, colina del árbol solitario y monte Halla. Gyeonghoeru Milky Way no está incluido y se vende por separado, igual que los packs 9:16 para móvil.",
       "card.phonealt": "También en pack 9:16 para móvil",
       "badge.phone": "Móvil 9:16",
       "spec.phone": "4 estaciones · móvil",
@@ -1839,7 +1933,7 @@
       "nav.collection": "Collection",
       "nav.phone": "Mobile",
       "nav.bundle": "Pack",
-      "nav.free": "Échantillon gratuit",
+      "nav.discover": "Explorer",
       "nav.about": "À propos",
       "nav.payhip": "Payhip",
       "menu": "Menu",
@@ -1882,12 +1976,23 @@
       "bundle.spec": "7 packs · 28 images · JPG haute résolution",
       "bundle.save": "Économisez US$8.01 — 38 % de réduction",
       "bundle.cta": "Obtenir le pack sur Payhip",
-      "bundle.note": "Le pack réunit les sept séries originales. Gyeonghoeru et les packs 9:16 pour mobile se vendent séparément.",
-      "free.tag": "Téléchargement gratuit",
-      "free.title": "Essayez le printemps, offert.",
-      "free.desc": "Une image en pleine résolution de la série Cour hanok — cerisiers en fleurs, 16:9 en 4442 × 2500 px — offerte. Mettez-la en fond d'écran, puis revenez pour la saison qui s'accorde à la lumière de votre pièce.",
-      "free.cta": "Télécharger l'échantillon",
-      "free.alt": "Printemps dans une cour hanok : cerisiers en fleurs au-dessus d'un mur de tuiles, près d'un bassin tranquille",
+      "bundle.note": "Téléchargement immédiat sur Payhip après paiement. Les packs 9:16 pour mobile sont vendus à part.",
+      "bundle.exclude.title": "Contenu : 7 thèmes · 28 images",
+      "bundle.exclude.note": "Gyeonghoeru Milky Way n'est pas inclus dans le pack — il est vendu séparément. Les packs 9:16 pour mobile sont également à part.",
+      "discover.eyebrow": "Découvrir la collection",
+      "discover.title": "Découvrez la collection.",
+      "discover.desc": "Chaque lieu est dessiné quatre fois — fleurs de printemps, orage d'été, lanternes d'automne, neige d'hiver — en packs haute résolution. Choisissez les séries bureau 16:9, les packs mobile 9:16, ou les sept thèmes réunis dans le pack intégral.",
+      "discover.desktop.tag": "Bureau 16:9",
+      "discover.desktop.name": "La collection bureau",
+      "discover.desktop.desc": "Huit séries, quatre saisons chacune, jusqu'à 4442 × 2500 px. À partir de US$3.00 le pack.",
+      "discover.desktop.cta": "Voir les packs bureau",
+      "discover.phone.tag": "Mobile 9:16",
+      "discover.phone.name": "La collection mobile",
+      "discover.phone.desc": "Huit packs verticaux de 2160 × 3840 px, quatre saisons chacun. US$3.00 le pack.",
+      "discover.phone.cta": "Voir les packs mobile",
+      "discover.bundle.name": "Le pack intégral",
+      "discover.bundle.desc": "Sept thèmes, 28 images en un téléchargement. US$12.99 — Gyeonghoeru Milky Way vendu à part.",
+      "discover.bundle.cta": "Voir le pack",
       "about.title": "De petits instants immobiles",
       "about.p1": "Creative MUNG crée des paysages saisonniers apaisés à partir de lieux réels de Corée : un ponton au bord du lac, une cour hanok, un pont de pierre, Gyeonghoeru la nuit. Chaque lieu est réimaginé quatre fois, avec sa lumière, son ciel et son histoire, de la première floraison à la neige la plus profonde.",
       "about.p2": "Les séries bureau sont en 16:9, jusqu'à 4442 × 2500 px, et les packs mobile sont en 9:16 à 2160 × 3840 px, conçus pour tenir sur un écran de téléphone sans recadrage. La taille exacte est indiquée sur chaque pack. Les JPG portent aussi des métadonnées 300 DPI ; pour un fond d'écran, c'est la taille en pixels qui compte, et à l'impression le résultat dépend du format du papier et du ratio de l'image.",
@@ -1932,7 +2037,7 @@
       "faq.q3": "Paiement, téléchargement et remboursement",
       "faq.a3": "Le paiement est géré par Payhip, par carte ou PayPal. Dès la confirmation, le lien de téléchargement s'affiche sur la page de commande et vous est envoyé par e-mail. S'agissant de fichiers numériques, aucun remboursement n'est possible une fois le téléchargement commencé ; si un fichier ne se télécharge pas ou est endommagé, écrivez-nous et nous vous enverrons une nouvelle copie.",
       "faq.q4": "Que contient le pack intégral ?",
-      "faq.a4": "Le pack intégral (US$12.99) réunit les sept premiers packs — 28 images — pour moins que cinq packs séparés. Les séries plus récentes, comme le pavillon Gyeonghoeru, ainsi que les packs 9:16 pour mobile paraissent d'abord à l'unité et pourront être regroupés dans un nouveau pack.",
+      "faq.a4": "Le pack intégral (US$12.99) réunit sept thèmes — 28 images : ponton du lac, cour hanok, phare côtier, pont de pierre en forêt, Seongsan Ilchulbong, colline de l'arbre seul et mont Halla. Gyeonghoeru Milky Way n'est pas inclus et se vend séparément, comme les packs 9:16 pour mobile.",
       "card.phonealt": "Aussi en pack 9:16 pour mobile",
       "badge.phone": "Mobile 9:16",
       "spec.phone": "4 saisons · mobile",

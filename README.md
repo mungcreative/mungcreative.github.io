@@ -8,7 +8,7 @@ Live: https://mungcreative.github.io
 
 | Path | Contents |
 | --- | --- |
-| `index.html` | The one-page showcase: hero, collection grid, bundle, free sample, about |
+| `index.html` | The one-page showcase: hero, collection grid, bundle, discover-the-collection links, about |
 | `404.html` | Not-found page |
 | `assets/covers/` | Product cover images, resized for the web (`-sm` = 700 px, full = 1200 px wide) |
 | `assets/img/` | Hero image, emblem used as the favicon and logo |
