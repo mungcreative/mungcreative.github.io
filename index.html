@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creative MUNG — Korean Seasonal Fantasy Wallpapers</title>
-<meta name="description" content="Calm seasonal landscapes of Korea — a lakeside dock, a hanok courtyard, a stone bridge, a star-lit pavilion — each place reimagined in four seasons. High-resolution wallpapers, from US$3.00.">
+<meta name="description" content="Calm seasonal landscapes of Korea — a lakeside dock, a hanok courtyard, a stone bridge, a star-lit pavilion — each place reimagined in four seasons. High-resolution wallpapers for desktop and a 9:16 phone pack, from US$3.00.">
 <meta name="theme-color" content="#f0ebe1">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/emblem-192.png">
 <link rel="apple-touch-icon" href="assets/img/emblem-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Creative MUNG">
 <meta property="og:title" content="Creative MUNG — Korean Seasonal Fantasy Wallpapers">
-<meta property="og:description" content="One landscape, four seasons. High-resolution seasonal wallpapers of Korea's quietest places, from US$3.00.">
+<meta property="og:description" content="One landscape, four seasons. High-resolution seasonal wallpapers of Korea's quietest places — desktop 16:9 and a 9:16 phone pack, from US$3.00.">
+<meta name="twitter:description" content="Korean seasonal fantasy wallpapers for desktop and phone — a 9:16 pack at 2160 × 3840 px, from US$3.00.">
 <meta property="og:url" content="https://mungcreative.github.io/">
 <meta property="og:image" content="https://mungcreative.github.io/assets/img/hero-gyeonghoeru.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -294,6 +295,81 @@
   .seasons{display:flex; gap:5px}
   .seasons i{width:6px; height:6px; border-radius:50%; display:block; opacity:.85}
   .s1{background:#d99fb0}.s2{background:#6fae86}.s3{background:#c07b3f}.s4{background:#8fb2d4}
+  .card-alt{
+    display:inline-flex; align-items:center; gap:7px; align-self:flex-start; margin-top:-2px;
+    font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; font-weight:500;
+    color:var(--bronze); transition:color .25s ease, gap .25s ease;
+  }
+  .card-alt::after{content:"→"; font-size:11px}
+  .card-alt:hover{color:var(--bronze-deep); gap:11px}
+
+  /* ---------- phone 9:16 packs ---------- */
+  .phone{
+    background:#131c26; color:#e9e3d6;
+    border-top:1px solid rgba(244,239,228,.1); border-bottom:1px solid rgba(244,239,228,.1);
+  }
+  .phone .eyebrow{color:#d3b98c}
+  .phone .section-head h2{color:#f4efe4}
+  .phone .section-head p{color:rgba(233,227,214,.72)}
+  .phone-rows{display:flex; flex-direction:column; gap:58px}
+  .phone-row{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);
+    gap:clamp(28px,4vw,60px); align-items:center;
+    padding-top:58px; border-top:1px solid rgba(244,239,228,.12);
+  }
+  .phone-row:first-child{padding-top:0; border-top:0}
+  .phone-badge{
+    display:inline-flex; align-items:center; gap:9px; margin:0 0 18px; padding:7px 15px;
+    border:1px solid rgba(255,209,102,.6); border-radius:40px;
+    color:#ffd166; font-size:10px; letter-spacing:.24em; text-transform:uppercase; font-weight:600;
+  }
+  .phone-badge::before{content:""; width:6px; height:6px; border-radius:50%; background:#ffd166; flex:none}
+  .phone-title{
+    font-family:var(--serif); font-weight:400; font-size:clamp(26px,3.1vw,38px);
+    line-height:1.14; margin:0 0 15px; color:#f7f2e6;
+  }
+  .phone-desc{margin:0 0 22px; max-width:52ch; font-size:15px; color:rgba(233,227,214,.76)}
+  .phone-spec{
+    display:flex; flex-wrap:wrap; gap:8px 16px; margin:0 0 26px;
+    font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:rgba(233,227,214,.62);
+  }
+  .phone-spec span{position:relative}
+  .phone-spec span + span::before{content:""; position:absolute; left:-9px; top:50%; width:2px; height:2px; background:rgba(233,227,214,.4); border-radius:50%}
+  .phone-price{color:#ffd166; font-weight:600}
+  .phone-actions{display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px}
+  .phone .btn-phone{background:#f4efe4; color:#1f1d1a; border-color:#f4efe4}
+  .phone .btn-phone:hover{background:#ffd166; border-color:#ffd166; color:#1f1d1a}
+  .phone-alt{
+    display:inline-flex; align-items:center; gap:7px; font-size:10.5px; letter-spacing:.18em;
+    text-transform:uppercase; color:rgba(233,227,214,.74); transition:color .25s ease;
+  }
+  .phone-alt:hover{color:#ffd166}
+  .phone-strip{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(8px,1.2vw,16px)}
+  .phone-tile{
+    position:relative; display:block; padding:0; aspect-ratio:9/16; overflow:hidden;
+    border:1px solid rgba(244,239,228,.22); border-radius:3px; background:#0e151d;
+    cursor:zoom-in; -webkit-tap-highlight-color:transparent;
+    transition:border-color .3s ease, transform .5s cubic-bezier(.2,.7,.3,1), box-shadow .4s ease;
+  }
+  .phone-tile img{width:100%; height:100%; object-fit:cover; transition:transform 1.1s cubic-bezier(.2,.7,.3,1)}
+  .phone-tile:hover{border-color:rgba(255,209,102,.72); transform:translateY(-3px); box-shadow:0 20px 36px -26px rgba(0,0,0,.95)}
+  .phone-tile:hover img{transform:scale(1.045)}
+  .phone-tile:focus-visible{outline:1px solid #ffd166; outline-offset:2px}
+  .phone-tile-season{
+    position:absolute; left:0; right:0; bottom:0; padding:24px 8px 9px; text-align:center;
+    font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:500; color:#f6f1e6;
+    background:linear-gradient(to top, rgba(9,13,18,.85), rgba(9,13,18,0));
+  }
+  @media (max-width:860px){
+    .phone-row{grid-template-columns:1fr; gap:26px}
+    .phone-rows{gap:46px}
+  }
+  @media (max-width:430px){
+    .phone-desc{font-size:14px}
+    .phone-spec{font-size:9.5px; gap:6px 13px}
+    .phone-actions{gap:14px}
+    .phone-actions .btn-phone{width:100%; justify-content:center}
+  }
 
   /* ---------- bundle ---------- */
   .bundle{background:var(--ivory-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
@@ -486,6 +562,12 @@
     .lb-hint{display:none}
     .lb-close{top:10px; right:10px; width:36px; height:36px; font-size:17px}
   }
+  /* Portrait (phone 9:16) previews get a taller frame so the image can breathe */
+  .lb-panel.is-portrait .lb-frame{max-height:min(64vh,780px)}
+  .lb-panel.is-portrait .lb-frame img{max-height:calc(min(64vh,780px) - 18px)}
+  @media (max-width:760px){
+    .lb-panel.is-portrait .lb-frame img{max-height:calc(100vh - 300px)}
+  }
 
   /* ---------- faq ---------- */
   .faq{border-top:1px solid var(--line-soft)}
@@ -555,6 +637,7 @@
     </a>
     <nav class="nav" id="nav" aria-label="Main" data-i18n-aria="nav.label">
       <a href="#collection" data-i18n="nav.collection">Collection</a>
+      <a href="#phone" data-i18n="nav.phone">Phone</a>
       <a href="#bundle" data-i18n="nav.bundle">Bundle</a>
       <a href="#free" data-i18n="nav.free">Free sample</a>
       <a href="#about" data-i18n="nav.about">About</a>
@@ -603,9 +686,9 @@
             <a class="btn" href="#bundle" data-i18n="hero.cta2">The master bundle · US$12.99</a>
           </div>
           <div class="hero-meta">
-            <span data-i18n="hero.meta1">8 sets · 32 wallpapers</span>
+            <span data-i18n="hero.meta1">9 sets · 36 wallpapers</span>
             <span data-i18n="hero.meta2">From US$3.00</span>
-            <span data-i18n="hero.meta3">Up to 4442 × 2500 px</span>
+            <span data-i18n="hero.meta3">Desktop 4442 × 2500 px · phone 2160 × 3840 px</span>
             <span data-i18n="hero.meta4">Personal-use license</span>
           </div>
         </div>
@@ -621,7 +704,7 @@
           <p class="eyebrow" data-i18n="col.eyebrow">The collection</p>
           <h2 data-i18n="col.title">Each set, four ways</h2>
         </div>
-        <p data-i18n="col.desc">Every set begins with a real place in Korea — the pavilion at Gyeonghoeru, the ridge of Halla Mountain, a stone bridge deep in the forest. Then each season is drawn anew: blossom light in spring, storm skies in summer, lanterns and maple in autumn, the Milky Way over snow in winter. One place, four different stories.</p>
+        <p data-i18n="col.desc">Every set begins with a real place in Korea — the pavilion at Gyeonghoeru, the ridge of Halla Mountain, a stone bridge deep in the forest. Then each season is drawn anew: blossom light in spring, storm skies in summer, lanterns and maple in autumn, the Milky Way over snow in winter. One place, four different stories. The lakeside dock also comes as a phone-only 9:16 pack.</p>
       </div>
 
       <div class="grid">
@@ -704,6 +787,7 @@
               <span class="price">US$3.00</span>
             </div>
             <div class="card-spec"><span data-i18n="spec.seasons">4 seasons</span><span>16:9</span><span>4442 × 2500 px</span></div>
+            <a class="card-alt" href="#phone" data-i18n="card.phonealt">Also as a phone 9:16 pack</a>
             <div class="card-foot">
               <a class="card-link" href="https://payhip.com/b/qAw4V?utm_source=creativemung_site&amp;utm_medium=collection" target="_blank" rel="noopener"><span data-i18n="card.link">View on Payhip</span> <span aria-hidden="true">↗</span></a>
               <span class="seasons" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>
@@ -799,6 +883,43 @@
     </div>
   </section>
 
+  <!-- PHONE 9:16 -->
+  <section class="section phone" id="phone">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow" data-i18n="phone.eyebrow">Mobile 9:16</p>
+          <h2 data-i18n="phone.title">Made for your phone</h2>
+        </div>
+        <p data-i18n="phone.desc">Portrait wallpapers at 2160 × 3840 px — the same four seasons drawn tall for a lock screen or home screen, with the dock rising from the bottom edge. Sold separately from the 16:9 desktop sets.</p>
+      </div>
+      <div class="phone-rows" id="phoneRows">
+        <!-- Phone packs are rendered from CM_PHONE_PACKS below. To add another
+             phone pack, append one entry there plus its assets; nothing else
+             in the markup needs to change. -->
+      </div>
+      <noscript>
+        <div class="phone-row">
+          <div class="phone-copy">
+            <p class="phone-badge"><span>Mobile 9:16</span></p>
+            <h3 class="phone-title">Lakeside Dock — Phone</h3>
+            <p class="phone-desc">Four portrait phone wallpapers of one lakeside dock, one per season — 2160 × 3840 px, 4 JPG. Sold separately from the 16:9 desktop sets.</p>
+            <div class="phone-spec"><span>9:16 portrait</span><span>2160 × 3840 px</span><span>4 JPG</span><span class="phone-price">US$3.00</span></div>
+            <div class="phone-actions">
+              <a class="btn btn-phone" href="https://payhip.com/b/YcBea?utm_source=creativemung_site&amp;utm_medium=phone" target="_blank" rel="noopener">Buy on Payhip <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="phone-strip">
+            <span class="phone-tile"><img src="assets/seasons/lake-mobile/spring.webp" alt="Lakeside Dock in spring" width="1080" height="1920" loading="lazy"><span class="phone-tile-season">Spring</span></span>
+            <span class="phone-tile"><img src="assets/seasons/lake-mobile/summer.webp" alt="Lakeside Dock in summer" width="1080" height="1920" loading="lazy"><span class="phone-tile-season">Summer</span></span>
+            <span class="phone-tile"><img src="assets/seasons/lake-mobile/autumn.webp" alt="Lakeside Dock in autumn" width="1080" height="1920" loading="lazy"><span class="phone-tile-season">Autumn</span></span>
+            <span class="phone-tile"><img src="assets/seasons/lake-mobile/winter.webp" alt="Lakeside Dock in winter" width="1080" height="1920" loading="lazy"><span class="phone-tile-season">Winter</span></span>
+          </div>
+        </div>
+      </noscript>
+    </div>
+  </section>
+
   <!-- BUNDLE -->
   <section class="section bundle" id="bundle">
     <div class="wrap">
@@ -830,7 +951,7 @@
           </div>
           <p class="save" data-i18n="bundle.save">Save US$8.01 — 38% off</p>
           <a class="btn btn-solid" href="https://payhip.com/b/WdvU5?utm_source=creativemung_site&amp;utm_medium=bundle" target="_blank" rel="noopener"><span data-i18n="bundle.cta">Get the bundle on Payhip</span> <span aria-hidden="true">↗</span></a>
-          <p class="fineprint" data-i18n="bundle.note">The bundle collects the seven original sets. Gyeonghoeru Pavilion was released later and is sold on its own.</p>
+          <p class="fineprint" data-i18n="bundle.note">The bundle collects the seven original sets. Gyeonghoeru Pavilion and the phone 9:16 pack are sold on their own.</p>
         </div>
       </div>
     </div>
@@ -859,12 +980,12 @@
         <p class="eyebrow" data-i18n="nav.about">About</p>
         <h2 data-i18n="about.title">Small, still moments</h2>
         <p data-i18n="about.p1">Creative MUNG makes calm seasonal landscapes from real places in Korea — a lakeside dock, a hanok courtyard, a stone bridge, Gyeonghoeru at night. Each place is reimagined four times, with its own light, sky and story, from the first blossom to the deepest snow.</p>
-        <p data-i18n="about.p2">Each set is made at high resolution — up to 4442 × 2500 px, with the exact pixel size listed on every product — so it fits a desktop, laptop or phone screen without stretching. The JPG files also carry 300 DPI metadata; for a wallpaper the pixel size is what matters, and printed results depend on the paper size and the image's ratio.</p>
+        <p data-i18n="about.p2">Desktop sets are drawn at 16:9, up to 4442 × 2500 px, and the phone pack is 9:16 at 2160 × 3840 px, made to sit on a phone screen without cropping. The exact pixel size is listed on every pack. The JPG files also carry 300 DPI metadata; for a wallpaper the pixel size is what matters, and printed results depend on the paper size and the image's ratio.</p>
         <p data-i18n="about.p3">Every image is AI-assisted digital artwork, finished and upscaled in the studio. New seasonal sets are added as they are made.</p>
       </div>
       <div class="reveal">
         <dl class="details">
-          <div class="detail"><dt data-i18n="d.files">Files</dt><dd data-i18n="d.files.v">High-resolution JPG · up to 4442 × 2500 px · exact size shown on each pack</dd></div>
+          <div class="detail"><dt data-i18n="d.files">Files</dt><dd data-i18n="d.files.v">High-resolution JPG · desktop up to 4442 × 2500 px · phone 2160 × 3840 px (9:16)</dd></div>
           <div class="detail"><dt data-i18n="d.format">Format</dt><dd data-i18n="d.format.v">Four images per pack — spring, summer, autumn and winter — delivered as a ZIP</dd></div>
           <div class="detail"><dt data-i18n="d.license">License</dt><dd data-i18n="d.license.v">Personal use only · no resale, redistribution or commercial use</dd></div>
           <div class="detail"><dt data-i18n="d.delivery">Delivery</dt><dd data-i18n="d.delivery.v">Instant download from Payhip after checkout</dd></div>
@@ -891,7 +1012,7 @@
         </details>
         <details class="faq-item reveal">
           <summary><span data-i18n="faq.q2">File format and resolution</span></summary>
-          <p class="faq-a" data-i18n="faq.a2">Each pack holds four high-resolution JPG files — spring, summer, autumn and winter — delivered together in one ZIP. Pixel sizes differ by pack (16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px), and the exact size is listed on each product. Files also carry 300 DPI metadata, but for a wallpaper the pixel size is what matters; when printing, the paper size and the image ratio decide the result.</p>
+          <p class="faq-a" data-i18n="faq.a2">Each pack holds four high-resolution JPG files — spring, summer, autumn and winter — delivered together in one ZIP. Pixel sizes differ by pack (16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px, 9:16 2160 × 3840 px), and the exact size is listed on each product. Files also carry 300 DPI metadata, but for a wallpaper the pixel size is what matters; when printing, the paper size and the image ratio decide the result.</p>
         </details>
         <details class="faq-item reveal">
           <summary><span data-i18n="faq.q3">Payment, download and refunds</span></summary>
@@ -899,7 +1020,11 @@
         </details>
         <details class="faq-item reveal">
           <summary><span data-i18n="faq.q4">What is in the master bundle?</span></summary>
-          <p class="faq-a" data-i18n="faq.a4">The master bundle (US$12.99) collects the first seven packs — 28 images — at less than the price of five single packs. Newer sets such as Gyeonghoeru Pavilion are released on their own first, and may be gathered into a new bundle later.</p>
+          <p class="faq-a" data-i18n="faq.a4">The master bundle (US$12.99) collects the first seven packs — 28 images — at less than the price of five single packs. Newer sets such as Gyeonghoeru Pavilion, and the phone 9:16 pack, are released on their own first and may be gathered into a new bundle later.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary><span data-i18n="faq.q5">Is there a phone wallpaper version?</span></summary>
+          <p class="faq-a" data-i18n="faq.a5">Yes. The Lakeside Dock set also comes as a phone-only 9:16 pack — four portrait JPG files at 2160 × 3840 px for US$3.00, sold on its own, separately from the 16:9 desktop packs and the bundle. More places will follow in the same format.</p>
         </details>
       </div>
     </div>
@@ -921,6 +1046,7 @@
         <a href="https://www.pinterest.com/ELOJO1220/four-seasons-fantasy-landscapes/" target="_blank" rel="noopener" data-i18n="foot.pinterest">Pinterest board</a>
         <a href="https://payhip.com/MUNGStudio/contact" target="_blank" rel="noopener" data-i18n="foot.contact">Contact</a>
         <a href="#collection" data-i18n="nav.collection">Collection</a>
+        <a href="#phone" data-i18n="nav.phone">Phone</a>
         <a href="#bundle" data-i18n="nav.bundle">Bundle</a>
         <a href="#faq" data-i18n="foot.faq">FAQ &amp; license</a>
       </nav>
@@ -973,7 +1099,7 @@
   var CM_I18N = {
     en: {
       "doc.title": "Creative MUNG — Korean Seasonal Fantasy Wallpapers",
-      "doc.desc": "Calm seasonal landscapes of Korea — a lakeside dock, a hanok courtyard, a stone bridge, a star-lit pavilion — each place reimagined in four seasons. High-resolution wallpapers, from US$3.00.",
+      "doc.desc": "Calm seasonal landscapes of Korea — a lakeside dock, a hanok courtyard, a stone bridge, a star-lit pavilion — each place reimagined in four seasons. High-resolution wallpapers for desktop and a 9:16 phone pack, from US$3.00.",
       "lang.label": "Language",
       "lang.change": "Change language",
       "brand.home": "Creative MUNG, home",
@@ -981,6 +1107,7 @@
       "skip": "Skip to the collection",
       "nav.label": "Main",
       "nav.collection": "Collection",
+      "nav.phone": "Phone",
       "nav.bundle": "Bundle",
       "nav.free": "Free sample",
       "nav.about": "About",
@@ -991,14 +1118,14 @@
       "hero.lead": "Quiet corners of Korea — a lakeside dock, a hanok courtyard, a stone bridge, a star-lit pavilion — each place imagined four times over, from the first blossom to the deepest snow.",
       "hero.cta1": "Browse the collection",
       "hero.cta2": "The master bundle · US$12.99",
-      "hero.meta1": "8 sets · 32 wallpapers",
+      "hero.meta1": "9 sets · 36 wallpapers",
       "hero.meta2": "From US$3.00",
-      "hero.meta3": "Up to 4442 × 2500 px",
+      "hero.meta3": "Desktop 4442 × 2500 px · phone 2160 × 3840 px",
       "hero.meta4": "Personal-use license",
       "hero.alt": "Gyeonghoeru Pavilion in autumn, its lantern-lit reflection under a golden river of stars",
       "col.eyebrow": "The collection",
       "col.title": "Each set, four ways",
-      "col.desc": "Every set begins with a real place in Korea — the pavilion at Gyeonghoeru, the ridge of Halla Mountain, a stone bridge deep in the forest. Then each season is drawn anew: blossom light in spring, storm skies in summer, lanterns and maple in autumn, the Milky Way over snow in winter. One place, four different stories.",
+      "col.desc": "Every set begins with a real place in Korea — the pavilion at Gyeonghoeru, the ridge of Halla Mountain, a stone bridge deep in the forest. Then each season is drawn anew: blossom light in spring, storm skies in summer, lanterns and maple in autumn, the Milky Way over snow in winter. One place, four different stories. The lakeside dock also comes as a phone-only 9:16 pack.",
       "badge.new": "New",
       "spec.seasons": "4 seasons",
       "card.link": "View on Payhip",
@@ -1025,7 +1152,7 @@
       "bundle.spec": "7 packs · 28 images · high-resolution JPG",
       "bundle.save": "Save US$8.01 — 38% off",
       "bundle.cta": "Get the bundle on Payhip",
-      "bundle.note": "The bundle collects the seven original sets. Gyeonghoeru Pavilion was released later and is sold on its own.",
+      "bundle.note": "The bundle collects the seven original sets. Gyeonghoeru Pavilion and the phone 9:16 pack are sold on their own.",
       "free.tag": "Free download",
       "free.title": "Try spring, on us.",
       "free.desc": "One full-resolution image from the Hanok Courtyard set — spring cherry blossoms, 16:9 at 4442 × 2500 px — yours at no cost. Set it as your wallpaper, then come back for the season that matches the light in your room.",
@@ -1033,10 +1160,10 @@
       "free.alt": "Spring at a hanok courtyard: cherry blossoms over a tiled wall beside a quiet pond",
       "about.title": "Small, still moments",
       "about.p1": "Creative MUNG makes calm seasonal landscapes from real places in Korea — a lakeside dock, a hanok courtyard, a stone bridge, Gyeonghoeru at night. Each place is reimagined four times, with its own light, sky and story, from the first blossom to the deepest snow.",
-      "about.p2": "Each set is made at high resolution — up to 4442 × 2500 px, with the exact pixel size listed on every product — so it fits a desktop, laptop or phone screen without stretching. The JPG files also carry 300 DPI metadata; for a wallpaper the pixel size is what matters, and printed results depend on the paper size and the image's ratio.",
+      "about.p2": "Desktop sets are drawn at 16:9, up to 4442 × 2500 px, and the phone pack is 9:16 at 2160 × 3840 px, made to sit on a phone screen without cropping. The exact pixel size is listed on every pack. The JPG files also carry 300 DPI metadata; for a wallpaper the pixel size is what matters, and printed results depend on the paper size and the image's ratio.",
       "about.p3": "Every image is AI-assisted digital artwork, finished and upscaled in the studio. New seasonal sets are added as they are made.",
       "d.files": "Files",
-      "d.files.v": "High-resolution JPG · up to 4442 × 2500 px · exact size shown on each pack",
+      "d.files.v": "High-resolution JPG · desktop up to 4442 × 2500 px · phone 2160 × 3840 px (9:16)",
       "d.format": "Format",
       "d.format.v": "Four images per pack — spring, summer, autumn and winter — delivered as a ZIP",
       "d.license": "License",
@@ -1071,16 +1198,31 @@
       "faq.q1": "License and where you can use it",
       "faq.a1": "Every pack is for personal use: set it as a wallpaper on your own computer, phone or tablet, or keep it in your own collection. Commercial use, resale, redistribution (including sharing the files publicly) and using the artwork to make products for sale are not allowed.",
       "faq.q2": "File format and resolution",
-      "faq.a2": "Each pack holds four high-resolution JPG files — spring, summer, autumn and winter — delivered together in one ZIP. Pixel sizes differ by pack (16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px), and the exact size is listed on each product. Files also carry 300 DPI metadata, but for a wallpaper the pixel size is what matters; when printing, the paper size and the image ratio decide the result.",
+      "faq.a2": "Each pack holds four high-resolution JPG files — spring, summer, autumn and winter — delivered together in one ZIP. Pixel sizes differ by pack (16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px, 9:16 2160 × 3840 px), and the exact size is listed on each product. Files also carry 300 DPI metadata, but for a wallpaper the pixel size is what matters; when printing, the paper size and the image ratio decide the result.",
       "faq.q3": "Payment, download and refunds",
       "faq.a3": "Checkout is handled by Payhip, with card or PayPal. As soon as payment is confirmed, your download link appears on the order page and is emailed to you. Because these are digital files, we can't offer a refund once the download has started — if a download fails or a file is damaged, write to us and we'll send a fresh copy.",
       "faq.q4": "What is in the master bundle?",
-      "faq.a4": "The master bundle (US$12.99) collects the first seven packs — 28 images — at less than the price of five single packs. Newer sets such as Gyeonghoeru Pavilion are released on their own first, and may be gathered into a new bundle later."
+      "faq.a4": "The master bundle (US$12.99) collects the first seven packs — 28 images — at less than the price of five single packs. Newer sets such as Gyeonghoeru Pavilion, and the phone 9:16 pack, are released on their own first and may be gathered into a new bundle later.",
+      "card.phonealt": "Also as a phone 9:16 pack",
+      "badge.phone": "Phone 9:16",
+      "spec.phone": "4 seasons · phone",
+      "place.dockmobile": "Lakeside Dock — Phone",
+      "alt.dockmobile": "Four portrait phone wallpapers of a lakeside dock, one for each season",
+      "phone.eyebrow": "Mobile 9:16",
+      "phone.title": "Made for your phone",
+      "phone.desc": "Four portrait phone wallpapers of one lakeside dock, one per season — 2160 × 3840 px, 4 JPG. Sold separately from the 16:9 desktop sets.",
+      "phone.badge": "Mobile 9:16",
+      "phone.spec.ratio": "9:16 portrait",
+      "phone.spec.files": "4 JPG",
+      "phone.cta": "Buy on Payhip",
+      "phone.desktop": "Desktop 16:9 version",
+      "faq.q5": "Is there a phone wallpaper version?",
+      "faq.a5": "Yes. The Lakeside Dock set also comes as a phone-only 9:16 pack — four portrait JPG files at 2160 × 3840 px for US$3.00, sold on its own, separately from the 16:9 desktop packs and the bundle. More places will follow in the same format."
     },
 
     ko: {
       "doc.title": "Creative MUNG — 한국 사계절 판타지 배경화면",
-      "doc.desc": "한국의 고요한 사계절 풍경 — 호숫가 나루터, 한옥 마당, 돌다리, 별빛 아래 누각. 네 계절로 다시 그린 고해상도 배경화면, US$3.00부터.",
+      "doc.desc": "한국의 고요한 사계절 풍경 — 호숫가 나루터, 한옥 마당, 돌다리, 별빛 아래 누각. 네 계절로 다시 그린 고해상도 배경화면과 9:16 휴대폰 팩, US$3.00부터.",
       "lang.label": "언어",
       "lang.change": "언어 변경",
       "brand.home": "Creative MUNG, 홈으로",
@@ -1088,6 +1230,7 @@
       "skip": "컬렉션으로 바로 가기",
       "nav.label": "주요 메뉴",
       "nav.collection": "컬렉션",
+      "nav.phone": "모바일",
       "nav.bundle": "번들",
       "nav.free": "무료 샘플",
       "nav.about": "소개",
@@ -1098,14 +1241,14 @@
       "hero.lead": "한국의 조용한 모퉁이들 — 호숫가 나루터, 한옥 마당, 돌다리, 별빛 아래 누각. 그곳을 첫 꽃이 피는 봄부터 가장 깊은 눈의 겨울까지, 네 번씩 다시 그렸습니다.",
       "hero.cta1": "컬렉션 둘러보기",
       "hero.cta2": "마스터 번들 · US$12.99",
-      "hero.meta1": "8개 세트 · 32장",
+      "hero.meta1": "9개 세트 · 36장",
       "hero.meta2": "US$3.00부터",
-      "hero.meta3": "최대 4442 × 2500 px",
+      "hero.meta3": "데스크톱 4442 × 2500 px · 모바일 2160 × 3840 px",
       "hero.meta4": "개인용 라이선스",
       "hero.alt": "가을의 경회루, 금빛 별의 강 아래로 등불이 비친 모습",
       "col.eyebrow": "컬렉션",
       "col.title": "세트마다, 네 가지 계절",
-      "col.desc": "모든 세트는 한국의 실제 명소에서 시작합니다. 경회루의 누각, 한라산의 능선, 숲속 깊은 곳의 돌다리처럼요. 그 위에 계절마다 다른 빛과 하늘, 등불과 은하수를 새로 담아, 한 장소를 네 편의 다른 이야기로 그립니다.",
+      "col.desc": "모든 세트는 한국의 실제 명소에서 시작합니다. 경회루의 누각, 한라산의 능선, 숲속 깊은 곳의 돌다리처럼요. 그 위에 계절마다 다른 빛과 하늘, 등불과 은하수를 새로 담아, 한 장소를 네 편의 다른 이야기로 그립니다. 호숫가 나루터는 휴대폰 전용 9:16 팩으로도 있습니다.",
       "badge.new": "신작",
       "spec.seasons": "사계절",
       "card.link": "Payhip에서 보기",
@@ -1132,7 +1275,7 @@
       "bundle.spec": "7개 팩 · 28장 · 고해상도 JPG",
       "bundle.save": "US$8.01 절약 — 38% 할인",
       "bundle.cta": "Payhip에서 번들 받기",
-      "bundle.note": "번들에는 처음 공개한 일곱 세트가 담겨 있습니다. 경회루는 나중에 공개되어 따로 판매합니다.",
+      "bundle.note": "번들에는 처음 공개한 일곱 세트가 담겨 있습니다. 경회루와 휴대폰 9:16 팩은 따로 판매합니다.",
       "free.tag": "무료 다운로드",
       "free.title": "봄 한 장은 무료로.",
       "free.desc": "한옥 마당 세트에서 봄 벚꽃 이미지 한 장을 원본 해상도(16:9, 4442 × 2500 px)로 무료로 드립니다. 배경화면으로 써 보시고, 방의 빛과 어울리는 계절을 골라 다시 찾아 주세요.",
@@ -1140,10 +1283,10 @@
       "free.alt": "봄의 한옥 마당: 기와 담장 너머로 핀 벚꽃과 고요한 연못",
       "about.title": "작고 고요한 순간들",
       "about.p1": "Creative MUNG은 한국의 실제 장소에서 고요한 사계절 풍경을 만듭니다. 호숫가 나루터, 한옥 마당, 숲속 돌다리, 밤의 경회루처럼요. 각 장소는 첫 꽃이 피는 봄부터 가장 깊은 겨울 눈까지, 저마다의 빛과 하늘, 이야기를 담아 네 번씩 다시 그려집니다.",
-      "about.p2": "각 세트는 최대 4442 × 2500 px의 고해상도로 제작되며, 정확한 픽셀 크기는 상품마다 적혀 있습니다. 데스크톱·노트북·스마트폰 화면에 늘어남 없이 맞춰 쓰기 좋습니다. JPG 파일에는 300 DPI 메타데이터도 들어 있지만, 배경화면에서는 픽셀 크기가 기준이고 인쇄 결과는 용지 크기와 이미지 비율에 따라 달라집니다.",
+      "about.p2": "데스크톱 세트는 16:9로 최대 4442 × 2500 px, 모바일 팩은 9:16으로 2160 × 3840 px입니다. 휴대폰 화면에 잘리지 않고 맞도록 만든 세로형이고, 정확한 픽셀 크기는 팩마다 적혀 있습니다. JPG 파일에는 300 DPI 메타데이터도 들어 있지만, 배경화면에서는 픽셀 크기가 기준이고 인쇄 결과는 용지 크기와 이미지 비율에 따라 달라집니다.",
       "about.p3": "모든 이미지는 AI 보조로 제작한 디지털 아트워크이며, 스튜디오에서 마무리와 업스케일을 거쳤습니다. 새 시즌 세트는 완성되는 대로 추가됩니다.",
       "d.files": "파일",
-      "d.files.v": "고해상도 JPG · 최대 4442 × 2500 px · 팩마다 정확한 크기 표기",
+      "d.files.v": "고해상도 JPG · 데스크톱 최대 4442 × 2500 px · 모바일 2160 × 3840 px(9:16)",
       "d.format": "구성",
       "d.format.v": "팩마다 네 장 — 봄, 여름, 가을, 겨울 — ZIP 파일로 전달",
       "d.license": "라이선스",
@@ -1178,16 +1321,31 @@
       "faq.q1": "라이선스와 사용 범위",
       "faq.a1": "모든 팩은 개인용입니다. 본인의 PC·스마트폰·태블릿 배경화면으로 쓰거나 개인 소장용으로 간직할 수 있습니다. 상업적 이용, 재판매, 재배포(파일을 공개적으로 공유하는 것 포함), 작품을 이용한 2차 판매 상품 제작은 허용되지 않습니다.",
       "faq.q2": "파일 형식과 해상도",
-      "faq.a2": "팩마다 봄·여름·가을·겨울 고해상도 JPG 네 장이 한 개의 ZIP 파일로 담겨 있습니다. 픽셀 크기는 팩마다 다르며(16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px), 정확한 크기는 상품마다 표기되어 있습니다. 파일에는 300 DPI 메타데이터가 들어 있지만 배경화면에서는 픽셀 크기가 기준이고, 인쇄할 때는 용지 크기와 이미지 비율에 따라 결과가 달라집니다.",
+      "faq.a2": "팩마다 봄·여름·가을·겨울 고해상도 JPG 네 장이 한 개의 ZIP 파일로 담겨 있습니다. 픽셀 크기는 팩마다 다르며(16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px, 9:16 2160 × 3840 px), 정확한 크기는 상품마다 표기되어 있습니다. 파일에는 300 DPI 메타데이터가 들어 있지만 배경화면에서는 픽셀 크기가 기준이고, 인쇄할 때는 용지 크기와 이미지 비율에 따라 결과가 달라집니다.",
       "faq.q3": "결제·다운로드·환불",
       "faq.a3": "결제는 Payhip에서 카드 또는 PayPal로 안전하게 처리됩니다. 결제가 확인되면 주문 페이지에 다운로드 링크가 바로 나타나고, 같은 링크가 메일로도 발송됩니다. 디지털 파일의 특성상 다운로드가 시작된 뒤에는 환불이 어렵습니다. 다운로드가 되지 않거나 파일이 손상되었다면 알려 주시면 새 파일을 보내 드립니다.",
       "faq.q4": "마스터 번들은 무엇이 들어 있나요?",
-      "faq.a4": "마스터 번들(US$12.99)에는 처음 공개한 일곱 팩, 28장이 담겨 있어 단품 다섯 개보다 낮은 가격입니다. 경회루처럼 나중에 만든 신작은 단품으로 먼저 공개되고, 추후 새 번들로 묶일 수 있습니다."
+      "faq.a4": "마스터 번들(US$12.99)에는 처음 공개한 일곱 팩, 28장이 담겨 있어 단품 다섯 개보다 낮은 가격입니다. 경회루처럼 나중에 만든 신작과 휴대폰 9:16 팩은 단품으로 먼저 공개되고, 추후 새 번들로 묶일 수 있습니다.",
+      "card.phonealt": "휴대폰 9:16 팩으로도",
+      "badge.phone": "휴대폰 9:16",
+      "spec.phone": "사계절 · 휴대폰",
+      "place.dockmobile": "호숫가 나루터 — 모바일",
+      "alt.dockmobile": "호숫가 나루터를 계절마다 담은 세로형 휴대폰 배경화면 네 장",
+      "phone.eyebrow": "모바일 9:16",
+      "phone.title": "휴대폰을 위해 그렸습니다",
+      "phone.desc": "호숫가 나루터 한 곳을 계절마다 한 장씩, 세로형 휴대폰 배경화면 네 장으로. 2160 × 3840 px, JPG 4장이며 16:9 데스크톱 세트와는 별도로 판매합니다.",
+      "phone.badge": "모바일 9:16",
+      "phone.spec.ratio": "9:16 세로",
+      "phone.spec.files": "JPG 4장",
+      "phone.cta": "Payhip에서 구매하기",
+      "phone.desktop": "데스크톱 16:9 버전",
+      "faq.q5": "휴대폰 배경화면도 있나요?",
+      "faq.a5": "네. 호숫가 나루터는 휴대폰 전용 9:16 팩으로도 있습니다. 2160 × 3840 px 세로형 JPG 네 장을 US$3.00에 따로 판매하며, 16:9 데스크톱 팩·번들과 별개입니다. 다른 장소도 같은 형식으로 차례로 추가할 예정입니다."
     },
 
     ja: {
       "doc.title": "Creative MUNG — 韓国四季ファンタジー壁紙",
-      "doc.desc": "韓国の静かな四季の風景 — 湖畔の桟橋、韓屋の中庭、石橋、星明かりの楼閣。四つの季節に描き直した高解像度の壁紙、US$3.00から。",
+      "doc.desc": "韓国の静かな四季の風景 — 湖畔の桟橋、韓屋の中庭、石橋、星明かりの楼閣。四つの季節に描き直した高解像度の壁紙と 9:16 のスマホパック、US$3.00から。",
       "lang.label": "言語",
       "lang.change": "言語を変更",
       "brand.home": "Creative MUNG、ホームへ",
@@ -1195,6 +1353,7 @@
       "skip": "コレクションへスキップ",
       "nav.label": "メインメニュー",
       "nav.collection": "コレクション",
+      "nav.phone": "スマホ",
       "nav.bundle": "バンドル",
       "nav.free": "無料サンプル",
       "nav.about": "について",
@@ -1205,14 +1364,14 @@
       "hero.lead": "韓国の静かな一角——湖畔の桟橋、韓屋の中庭、石橋、星明かりの楼閣。その場所を、最初の花からいちばん深い雪まで、四度ずつ描き直しました。",
       "hero.cta1": "コレクションを見る",
       "hero.cta2": "マスターバンドル · US$12.99",
-      "hero.meta1": "8セット · 32枚",
+      "hero.meta1": "9セット · 36枚",
       "hero.meta2": "US$3.00から",
-      "hero.meta3": "最大 4442 × 2500 px",
+      "hero.meta3": "PC 4442 × 2500 px · スマホ 2160 × 3840 px",
       "hero.meta4": "個人利用ライセンス",
       "hero.alt": "秋の慶会楼、金色の星の川の下に灯りが映る姿",
       "col.eyebrow": "コレクション",
       "col.title": "各セット、四つの姿",
-      "col.desc": "どのセットも、韓国の実際の名所から始まります。慶会楼の楼閣、漢拏山の稜線、森の奥の石橋。そこに季節ごとの光と空、灯りと天の川を描き直し、ひとつの場所を四つの物語にしています。",
+      "col.desc": "どのセットも、韓国の実際の名所から始まります。慶会楼の楼閣、漢拏山の稜線、森の奥の石橋。そこに季節ごとの光と空、灯りと天の川を描き直し、ひとつの場所を四つの物語にしています。湖畔の桟橋はスマホ専用の9:16パックでもあります。",
       "badge.new": "新作",
       "spec.seasons": "四季",
       "card.link": "Payhipで見る",
@@ -1239,7 +1398,7 @@
       "bundle.spec": "7パック · 28枚 · 高解像度 JPG",
       "bundle.save": "US$8.01お得 — 38%オフ",
       "bundle.cta": "Payhipでバンドルを入手",
-      "bundle.note": "バンドルには最初の7セットが入っています。慶会楼は後から公開されたため、単体での販売です。",
+      "bundle.note": "バンドルには最初の7セットが入っています。慶会楼とスマホ9:16パックは別売りです。",
       "free.tag": "無料ダウンロード",
       "free.title": "春を一枚、無料で。",
       "free.desc": "韓屋の中庭セットから、春の桜の画像を1枚、フル解像度（16:9・4442 × 2500 px）で無料でどうぞ。壁紙にしてみて、部屋の光に合う季節を選びに戻ってきてください。",
@@ -1247,10 +1406,10 @@
       "free.alt": "春の韓屋の中庭：瓦の塀ごしに咲く桜と静かな池",
       "about.title": "小さく静かな瞬間",
       "about.p1": "Creative MUNG は、韓国の実際の場所から静かな四季の風景をつくります。湖畔の桟橋、韓屋の中庭、森の石橋、夜の慶会楼。それぞれの場所を、最初の花から最も深い雪まで、独自の光と空、物語とともに四度描き直します。",
-      "about.p2": "各セットは最大 4442 × 2500 px の高解像度で制作し、正確なピクセルサイズは各商品に記載しています。デスクトップ・ノートPC・スマートフォンの画面に、引き伸ばさずに合わせられます。JPG には 300 DPI のメタデータも入っていますが、壁紙ではピクセルサイズが基準で、印刷の仕上がりは用紙サイズと画像の比率によって変わります。",
+      "about.p2": "デスクトップ版は16:9で最大 4442 × 2500 px、スマホパックは9:16で 2160 × 3840 px。スマホ画面にトリミングせず収まる縦型です。正確なピクセルサイズは各パックに記載しています。JPG には 300 DPI のメタデータも入っていますが、壁紙ではピクセルサイズが基準で、印刷の仕上がりは用紙サイズと画像の比率によって変わります。",
       "about.p3": "すべての画像はAIを活用したデジタルアートで、スタジオで仕上げとアップスケールを行っています。新しい季節のセットは完成しだい追加されます。",
       "d.files": "ファイル",
-      "d.files.v": "高解像度 JPG · 最大 4442 × 2500 px · パックごとに正確なサイズを記載",
+      "d.files.v": "高解像度 JPG · デスクトップ最大 4442 × 2500 px · スマホ 2160 × 3840 px(9:16)",
       "d.format": "内容",
       "d.format.v": "1パックにつき4枚 — 春・夏・秋・冬 — ZIPでお届け",
       "d.license": "ライセンス",
@@ -1285,16 +1444,31 @@
       "faq.q1": "ライセンスと利用範囲",
       "faq.a1": "すべてのパックは個人利用です。ご自身の PC・スマートフォン・タブレットの壁紙として使ったり、個人のコレクションとして保管したりできます。商用利用、再販売、再配布(ファイルの公開共有を含む)、作品を使った販売用商品の制作は認められていません。",
       "faq.q2": "ファイル形式と解像度",
-      "faq.a2": "各パックには春・夏・秋・冬の高解像度 JPG 4枚が1つの ZIP にまとまっています。ピクセルサイズはパックごとに異なり(16:9 4442 × 2500 px、3:2 3840 × 2560 px、1:1 2600 × 2600 px)、正確なサイズは各商品に記載しています。ファイルには 300 DPI のメタデータも入っていますが、壁紙ではピクセルサイズが基準で、印刷では用紙サイズと画像の比率で仕上がりが変わります。",
+      "faq.a2": "各パックには春・夏・秋・冬の高解像度 JPG 4枚が1つの ZIP にまとまっています。ピクセルサイズはパックごとに異なり(16:9 4442 × 2500 px、3:2 3840 × 2560 px、1:1 2600 × 2600 px、9:16 2160 × 3840 px)、正確なサイズは各商品に記載しています。ファイルには 300 DPI のメタデータも入っていますが、壁紙ではピクセルサイズが基準で、印刷では用紙サイズと画像の比率で仕上がりが変わります。",
       "faq.q3": "お支払い・ダウンロード・返金",
       "faq.a3": "お支払いは Payhip がカードまたは PayPal で安全に処理します。決済が確認されると注文ページにダウンロードリンクが表示され、同じリンクがメールでも届きます。デジタルファイルのため、ダウンロード開始後の返金はできません。ダウンロードできない、ファイルが壊れている場合はご連絡いただければ新しいファイルをお送りします。",
       "faq.q4": "マスターバンドルには何が入っていますか",
-      "faq.a4": "マスターバンドル(US$12.99)には最初の7パック・28枚が入っており、単品5パックより安い価格です。慶会楼のような新しい作品はまず単品で公開し、のちに新しいバンドルにまとめることがあります。"
+      "faq.a4": "マスターバンドル(US$12.99)には最初の7パック・28枚が入っており、単品5パックより安い価格です。慶会楼のような新しい作品やスマホ9:16パックはまず単品で公開し、のちに新しいバンドルにまとめることがあります。",
+      "card.phonealt": "スマホ9:16パックも",
+      "badge.phone": "スマホ 9:16",
+      "spec.phone": "四季 · スマホ",
+      "place.dockmobile": "湖畔の桟橋 — スマホ",
+      "alt.dockmobile": "湖畔の桟橋を四季ごとに描いた縦型スマホ壁紙4枚",
+      "phone.eyebrow": "モバイル 9:16",
+      "phone.title": "スマホのために描きました",
+      "phone.desc": "湖畔の桟橋を季節ごとに1枚ずつ、縦型のスマホ壁紙4枚に。2160 × 3840 px、JPG 4枚で、16:9 のデスクトップ版とは別売りです。",
+      "phone.badge": "モバイル 9:16",
+      "phone.spec.ratio": "9:16 縦型",
+      "phone.spec.files": "JPG 4枚",
+      "phone.cta": "Payhipで購入",
+      "phone.desktop": "デスクトップ16:9版",
+      "faq.q5": "スマホ用の壁紙はありますか？",
+      "faq.a5": "はい。湖畔の桟橋はスマホ専用の9:16パックでもあります。2160 × 3840 px の縦型 JPG 4枚、US$3.00 で、16:9 のデスクトップパックやバンドルとは別売りです。ほかの場所も同じ形式で順次追加していきます。"
     },
 
     zh: {
       "doc.title": "Creative MUNG — 韩国四季幻想壁纸",
-      "doc.desc": "韩国安静的四季风景 — 湖畔栈桥、韩屋庭院、石桥、星空下的楼阁。以四季重绘的高分辨率壁纸，US$3.00起。",
+      "doc.desc": "韩国安静的四季风景 — 湖畔栈桥、韩屋庭院、石桥、星空下的楼阁。以四季重绘的高分辨率壁纸与 9:16 手机套装，US$3.00起。",
       "lang.label": "语言",
       "lang.change": "切换语言",
       "brand.home": "Creative MUNG，返回首页",
@@ -1302,6 +1476,7 @@
       "skip": "跳到作品集",
       "nav.label": "主菜单",
       "nav.collection": "作品集",
+      "nav.phone": "手机",
       "nav.bundle": "套装",
       "nav.free": "免费样张",
       "nav.about": "关于",
@@ -1312,14 +1487,14 @@
       "hero.lead": "韩国安静的角落——湖畔栈桥、韩屋庭院、石桥、星空下的楼阁。每一处都从初绽的花到最深的雪，重绘四次。",
       "hero.cta1": "浏览作品集",
       "hero.cta2": "典藏套装 · US$12.99",
-      "hero.meta1": "8套 · 32张",
+      "hero.meta1": "9套 · 36张",
       "hero.meta2": "US$3.00起",
-      "hero.meta3": "最高 4442 × 2500 px",
+      "hero.meta3": "桌面 4442 × 2500 px · 手机 2160 × 3840 px",
       "hero.meta4": "个人使用许可",
       "hero.alt": "秋日的庆会楼，金色星河之下灯影映在水面",
       "col.eyebrow": "作品集",
       "col.title": "每一套，四种季节",
-      "col.desc": "每一套都从韩国的真实名胜出发——庆会楼的楼阁、汉拿山的山脊、森林深处的石桥。再为每个季节重新描绘光线、天空、灯火与银河，让同一处风景成为四段不同的故事。",
+      "col.desc": "每一套都从韩国的真实名胜出发——庆会楼的楼阁、汉拿山的山脊、森林深处的石桥。再为每个季节重新描绘光线、天空、灯火与银河，让同一处风景成为四段不同的故事。湖畔栈桥另有手机专用 9:16 套装。",
       "badge.new": "新品",
       "spec.seasons": "四季",
       "card.link": "在 Payhip 查看",
@@ -1346,7 +1521,7 @@
       "bundle.spec": "7套 · 28张 · 高分辨率 JPG",
       "bundle.save": "省 US$8.01 — 优惠 38%",
       "bundle.cta": "在 Payhip 获取套装",
-      "bundle.note": "套装收录最初的七套作品。庆会楼为后续发布，单独出售。",
+      "bundle.note": "套装收录最初的七套作品。庆会楼和手机 9:16 套装单独出售。",
       "free.tag": "免费下载",
       "free.title": "先免费试试春天。",
       "free.desc": "免费送你韩屋庭院系列的一张原分辨率春日樱花图（16:9，4442 × 2500 px）。先设为壁纸，再回来挑选与房里光线相配的季节。",
@@ -1354,10 +1529,10 @@
       "free.alt": "春日韩屋庭院：瓦墙之上樱花盛开，旁边是一池静水",
       "about.title": "微小而静止的瞬间",
       "about.p1": "Creative MUNG 从韩国的真实地点出发，创作安静的四季风景：湖畔栈桥、韩屋庭院、森林石桥、夜色中的庆会楼。每一处都从初绽的花到最深的雪，带着各自的光线、天空与故事，重绘四次。",
-      "about.p2": "每套都以最高 4442 × 2500 px 的高分辨率制作，具体像素尺寸标注在每件商品上，可贴合桌面、笔记本或手机屏幕而不会被拉伸。JPG 文件也带有 300 DPI 元数据；用作壁纸时以像素尺寸为准，打印效果则取决于纸张尺寸与图片比例。",
+      "about.p2": "桌面套装为 16:9，最高 4442 × 2500 px；手机套装为 9:16，2160 × 3840 px，为贴合手机屏幕而不裁切制作。具体像素尺寸标注在每套商品上。JPG 文件也带有 300 DPI 元数据；用作壁纸时以像素尺寸为准，打印效果则取决于纸张尺寸与图片比例。",
       "about.p3": "所有图像都是 AI 辅助的数字艺术作品，在工作室完成修饰与放大。新的季节系列将陆续上架。",
       "d.files": "文件",
-      "d.files.v": "高分辨率 JPG · 最高 4442 × 2500 px · 每套标注准确尺寸",
+      "d.files.v": "高分辨率 JPG · 桌面最高 4442 × 2500 px · 手机 2160 × 3840 px(9:16)",
       "d.format": "内容",
       "d.format.v": "每套四张 — 春、夏、秋、冬 — 以 ZIP 交付",
       "d.license": "许可",
@@ -1392,16 +1567,31 @@
       "faq.q1": "许可与使用范围",
       "faq.a1": "所有套装均为个人使用：可设为本人电脑、手机或平板电脑的壁纸，也可作为个人收藏保存。禁止商业使用、转售、再分发(包括公开分享文件)，以及用作品制作二次销售商品。",
       "faq.q2": "文件格式与分辨率",
-      "faq.a2": "每套包含春、夏、秋、冬四张高分辨率 JPG，放在一个 ZIP 文件中。像素尺寸因套而异(16:9 4442 × 2500 px、3:2 3840 × 2560 px、1:1 2600 × 2600 px)，具体尺寸标注在每件商品上。文件也带有 300 DPI 元数据，但作壁纸时以像素尺寸为准；打印效果取决于纸张尺寸与图片比例。",
+      "faq.a2": "每套包含春、夏、秋、冬四张高分辨率 JPG，放在一个 ZIP 文件中。像素尺寸因套而异(16:9 4442 × 2500 px、3:2 3840 × 2560 px、1:1 2600 × 2600 px、9:16 2160 × 3840 px)，具体尺寸标注在每件商品上。文件也带有 300 DPI 元数据，但作壁纸时以像素尺寸为准；打印效果取决于纸张尺寸与图片比例。",
       "faq.q3": "付款、下载与退款",
       "faq.a3": "结账由 Payhip 安全处理，支持银行卡或 PayPal。付款确认后，订单页面会立即显示下载链接，并同时发送到您的邮箱。由于是数字文件，下载开始后无法退款。若下载失败或文件损坏，请联系我们，我们会重新发送文件。",
       "faq.q4": "典藏套装包含什么？",
-      "faq.a4": "典藏套装(US$12.99)收录最初七套、共 28 张，价格低于五个单套。庆会楼等较新的作品会先单独发布，之后可能归入新的套装。"
+      "faq.a4": "典藏套装(US$12.99)收录最初七套、共 28 张，价格低于五个单套。庆会楼等较新的作品以及手机 9:16 套装会先单独发布，之后可能归入新的套装。",
+      "card.phonealt": "另有手机 9:16 套装",
+      "badge.phone": "手机 9:16",
+      "spec.phone": "四季 · 手机",
+      "place.dockmobile": "湖畔栈桥 — 手机",
+      "alt.dockmobile": "以四季描绘湖畔栈桥的四张竖版手机壁纸",
+      "phone.eyebrow": "移动端 9:16",
+      "phone.title": "为手机而画",
+      "phone.desc": "以湖畔栈桥为题，每个季节一张，共四张竖版手机壁纸。2160 × 3840 px，4 张 JPG，与 16:9 桌面版分开销售。",
+      "phone.badge": "移动端 9:16",
+      "phone.spec.ratio": "9:16 竖版",
+      "phone.spec.files": "4 张 JPG",
+      "phone.cta": "在 Payhip 购买",
+      "phone.desktop": "桌面 16:9 版",
+      "faq.q5": "有手机壁纸版本吗？",
+      "faq.a5": "有。湖畔栈桥另有手机专用 9:16 套装：4 张竖版 JPG，2160 × 3840 px，US$3.00，与 16:9 桌面套装和套装包分开销售。其他景点也会陆续以相同格式推出。"
     },
 
     es: {
       "doc.title": "Creative MUNG — Fondos de fantasía estacional de Corea",
-      "doc.desc": "Paisajes estacionales serenos de Corea: un embarcadero junto al lago, un patio hanok, un puente de piedra, un pabellón bajo las estrellas. Fondos de alta resolución desde US$3.00.",
+      "doc.desc": "Paisajes estacionales serenos de Corea: un embarcadero junto al lago, un patio hanok, un puente de piedra, un pabellón bajo las estrellas. Fondos de alta resolución y un pack 9:16 para móvil, desde US$3.00.",
       "lang.label": "Idioma",
       "lang.change": "Cambiar idioma",
       "brand.home": "Creative MUNG, inicio",
@@ -1409,6 +1599,7 @@
       "skip": "Ir a la colección",
       "nav.label": "Menú principal",
       "nav.collection": "Colección",
+      "nav.phone": "Móvil",
       "nav.bundle": "Pack",
       "nav.free": "Muestra gratis",
       "nav.about": "Acerca de",
@@ -1419,14 +1610,14 @@
       "hero.lead": "Rincones tranquilos de Corea: un embarcadero junto al lago, un patio hanok, un puente de piedra, un pabellón bajo las estrellas. Cada lugar, imaginado cuatro veces, desde la primera flor hasta la nieve más profunda.",
       "hero.cta1": "Ver la colección",
       "hero.cta2": "Pack completo · US$12.99",
-      "hero.meta1": "8 sets · 32 fondos",
+      "hero.meta1": "9 sets · 36 fondos",
       "hero.meta2": "Desde US$3.00",
-      "hero.meta3": "Hasta 4442 × 2500 px",
+      "hero.meta3": "Escritorio 4442 × 2500 px · móvil 2160 × 3840 px",
       "hero.meta4": "Licencia de uso personal",
       "hero.alt": "El pabellón Gyeonghoeru en otoño, su reflejo iluminado por faroles bajo un río dorado de estrellas",
       "col.eyebrow": "La colección",
       "col.title": "Cada set, cuatro versiones",
-      "col.desc": "Cada serie parte de un lugar real de Corea: el pabellón de Gyeonghoeru, la cresta del monte Halla, un puente de piedra en lo profundo del bosque. Sobre él, cada estación se dibuja de nuevo —la luz de las flores, los cielos de tormenta, los faroles y el arce, la Vía Láctea sobre la nieve— para que un mismo lugar cuente cuatro historias distintas.",
+      "col.desc": "Cada serie parte de un lugar real de Corea: el pabellón de Gyeonghoeru, la cresta del monte Halla, un puente de piedra en lo profundo del bosque. Sobre él, cada estación se dibuja de nuevo —la luz de las flores, los cielos de tormenta, los faroles y el arce, la Vía Láctea sobre la nieve— para que un mismo lugar cuente cuatro historias distintas. El embarcadero junto al lago también existe como pack 9:16 para móvil.",
       "badge.new": "Nuevo",
       "spec.seasons": "4 estaciones",
       "card.link": "Ver en Payhip",
@@ -1453,7 +1644,7 @@
       "bundle.spec": "7 packs · 28 imágenes · JPG de alta resolución",
       "bundle.save": "Ahorra US$8.01 — 38% menos",
       "bundle.cta": "Comprar el pack en Payhip",
-      "bundle.note": "El pack reúne los siete sets originales. Gyeonghoeru se publicó después y se vende por separado.",
+      "bundle.note": "El pack reúne los siete sets originales. Gyeonghoeru y el pack 9:16 para móvil se venden por separado.",
       "free.tag": "Descarga gratuita",
       "free.title": "Prueba la primavera, por nuestra cuenta.",
       "free.desc": "Una imagen a resolución completa del set Patio hanok —cerezos en flor, 16:9 a 4442 × 2500 px— gratis. Ponla como fondo y vuelve por la estación que combine con la luz de tu habitación.",
@@ -1461,10 +1652,10 @@
       "free.alt": "Primavera en un patio hanok: cerezos en flor sobre un muro de tejas junto a un estanque tranquilo",
       "about.title": "Momentos pequeños y quietos",
       "about.p1": "Creative MUNG crea paisajes estacionales serenos a partir de lugares reales de Corea: un embarcadero junto al lago, un patio hanok, un puente de piedra, Gyeonghoeru de noche. Cada lugar se reinventa cuatro veces, con su propia luz, su cielo y su historia, desde la primera flor hasta la nieve más profunda.",
-      "about.p2": "Cada set se crea en alta resolución —hasta 4442 × 2500 px, con el tamaño exacto indicado en cada producto— para que encaje en la pantalla de un ordenador, un portátil o un móvil sin deformarse. Los JPG incluyen además metadatos de 300 DPI; como fondo de pantalla manda el tamaño en píxeles, y al imprimir el resultado depende del papel y de la proporción de la imagen.",
+      "about.p2": "Los sets de escritorio son 16:9, hasta 4442 × 2500 px, y el pack de móvil es 9:16 a 2160 × 3840 px, hecho para encajar en la pantalla del teléfono sin recortes. El tamaño exacto figura en cada pack. Los JPG incluyen además metadatos de 300 DPI; como fondo de pantalla manda el tamaño en píxeles, y al imprimir el resultado depende del papel y de la proporción de la imagen.",
       "about.p3": "Todas las imágenes son obra digital asistida por IA, terminada y ampliada en el estudio. Se añaden nuevos sets estacionales a medida que se crean.",
       "d.files": "Archivos",
-      "d.files.v": "JPG de alta resolución · hasta 4442 × 2500 px · tamaño exacto en cada pack",
+      "d.files.v": "JPG de alta resolución · escritorio hasta 4442 × 2500 px · móvil 2160 × 3840 px (9:16)",
       "d.format": "Formato",
       "d.format.v": "Cuatro imágenes por pack —primavera, verano, otoño e invierno— en un ZIP",
       "d.license": "Licencia",
@@ -1499,16 +1690,31 @@
       "faq.q1": "Licencia y usos permitidos",
       "faq.a1": "Todos los packs son para uso personal: puedes usarlos como fondo en tu propio ordenador, móvil o tablet, o guardarlos en tu colección. No se permite el uso comercial, la reventa, la redistribución (incluido compartir los archivos públicamente) ni crear productos para vender con las obras.",
       "faq.q2": "Formato y resolución",
-      "faq.a2": "Cada pack incluye cuatro JPG de alta resolución —primavera, verano, otoño e invierno— en un único ZIP. El tamaño en píxeles varía según el pack (16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px) y figura en cada producto. Los archivos también llevan metadatos de 300 DPI, pero como fondo manda el tamaño en píxeles; al imprimir, el papel y la proporción de la imagen deciden el resultado.",
+      "faq.a2": "Cada pack incluye cuatro JPG de alta resolución —primavera, verano, otoño e invierno— en un único ZIP. El tamaño en píxeles varía según el pack (16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px, 9:16 2160 × 3840 px) y figura en cada producto. Los archivos también llevan metadatos de 300 DPI, pero como fondo manda el tamaño en píxeles; al imprimir, el papel y la proporción de la imagen deciden el resultado.",
       "faq.q3": "Pago, descarga y reembolsos",
       "faq.a3": "El pago lo gestiona Payhip con tarjeta o PayPal. En cuanto se confirma, el enlace de descarga aparece en la página del pedido y también llega por correo. Al ser archivos digitales, no podemos reembolsar una vez iniciada la descarga; si falla o el archivo está dañado, escríbenos y te enviamos una copia nueva.",
       "faq.q4": "¿Qué incluye el pack completo?",
-      "faq.a4": "El pack completo (US$12.99) reúne los siete packs originales —28 imágenes— por menos que cinco packs sueltos. Las series más nuevas, como el Pabellón Gyeonghoeru, se publican primero por separado y pueden agruparse en un nuevo pack más adelante."
+      "faq.a4": "El pack completo (US$12.99) reúne los siete packs originales —28 imágenes— por menos que cinco packs sueltos. Las series más nuevas, como el Pabellón Gyeonghoeru, y el pack 9:16 para móvil se publican primero por separado y pueden agruparse en un nuevo pack más adelante.",
+      "card.phonealt": "También en pack 9:16 para móvil",
+      "badge.phone": "Móvil 9:16",
+      "spec.phone": "4 estaciones · móvil",
+      "place.dockmobile": "Embarcadero del lago — móvil",
+      "alt.dockmobile": "Cuatro fondos verticales para móvil del embarcadero junto al lago, uno por estación",
+      "phone.eyebrow": "Móvil 9:16",
+      "phone.title": "Pensado para tu móvil",
+      "phone.desc": "Cuatro fondos verticales para móvil de un mismo embarcadero, uno por estación: 2160 × 3840 px, 4 JPG. Se vende aparte de los sets de escritorio 16:9.",
+      "phone.badge": "Móvil 9:16",
+      "phone.spec.ratio": "9:16 vertical",
+      "phone.spec.files": "4 JPG",
+      "phone.cta": "Comprar en Payhip",
+      "phone.desktop": "Versión de escritorio 16:9",
+      "faq.q5": "¿Hay una versión para móvil?",
+      "faq.a5": "Sí. El embarcadero junto al lago también existe como pack 9:16 para móvil: cuatro JPG verticales de 2160 × 3840 px por US$3.00, vendido por separado de los packs de escritorio 16:9 y del pack completo. Otros lugares llegarán en el mismo formato."
     },
 
     fr: {
       "doc.title": "Creative MUNG — Fonds d'écran fantaisie saisonnière coréenne",
-      "doc.desc": "Paysages saisonniers apaisés de Corée : un ponton au bord du lac, une cour hanok, un pont de pierre, un pavillon éclairé d'étoiles. Fonds d'écran haute résolution, à partir de US$3.00.",
+      "doc.desc": "Paysages saisonniers apaisés de Corée : un ponton au bord du lac, une cour hanok, un pont de pierre, un pavillon éclairé d'étoiles. Fonds d'écran haute résolution et pack 9:16 pour mobile, à partir de US$3.00.",
       "lang.label": "Langue",
       "lang.change": "Changer de langue",
       "brand.home": "Creative MUNG, accueil",
@@ -1516,6 +1722,7 @@
       "skip": "Aller à la collection",
       "nav.label": "Menu principal",
       "nav.collection": "Collection",
+      "nav.phone": "Mobile",
       "nav.bundle": "Pack",
       "nav.free": "Échantillon gratuit",
       "nav.about": "À propos",
@@ -1526,14 +1733,14 @@
       "hero.lead": "Des coins tranquilles de Corée — un ponton au bord du lac, une cour hanok, un pont de pierre, un pavillon éclairé d'étoiles. Chaque lieu réimaginé quatre fois, de la première floraison à la neige la plus profonde.",
       "hero.cta1": "Voir la collection",
       "hero.cta2": "Pack intégral · US$12.99",
-      "hero.meta1": "8 séries · 32 fonds",
+      "hero.meta1": "9 séries · 36 fonds",
       "hero.meta2": "À partir de US$3.00",
-      "hero.meta3": "Jusqu'à 4442 × 2500 px",
+      "hero.meta3": "Bureau 4442 × 2500 px · mobile 2160 × 3840 px",
       "hero.meta4": "Licence d'usage personnel",
       "hero.alt": "Le pavillon Gyeonghoeru en automne, son reflet éclairé de lanternes sous une rivière d'étoiles dorées",
       "col.eyebrow": "La collection",
       "col.title": "Chaque série, quatre versions",
-      "col.desc": "Chaque série part d'un lieu réel de Corée : le pavillon de Gyeonghoeru, la crête du mont Halla, un pont de pierre au fond de la forêt. Puis chaque saison est redessinée — lumière des floraisons, ciels d'orage, lanternes et érables, Voie lactée sur la neige — pour qu'un même lieu raconte quatre histoires différentes.",
+      "col.desc": "Chaque série part d'un lieu réel de Corée : le pavillon de Gyeonghoeru, la crête du mont Halla, un pont de pierre au fond de la forêt. Puis chaque saison est redessinée — lumière des floraisons, ciels d'orage, lanternes et érables, Voie lactée sur la neige — pour qu'un même lieu raconte quatre histoires différentes. Le ponton au bord du lac existe aussi en pack 9:16 pour mobile.",
       "badge.new": "Nouveau",
       "spec.seasons": "4 saisons",
       "card.link": "Voir sur Payhip",
@@ -1560,7 +1767,7 @@
       "bundle.spec": "7 packs · 28 images · JPG haute résolution",
       "bundle.save": "Économisez US$8.01 — 38 % de réduction",
       "bundle.cta": "Obtenir le pack sur Payhip",
-      "bundle.note": "Le pack réunit les sept séries originales. Gyeonghoeru, paru plus tard, se vend séparément.",
+      "bundle.note": "Le pack réunit les sept séries originales. Gyeonghoeru et le pack 9:16 pour mobile se vendent séparément.",
       "free.tag": "Téléchargement gratuit",
       "free.title": "Essayez le printemps, offert.",
       "free.desc": "Une image en pleine résolution de la série Cour hanok — cerisiers en fleurs, 16:9 en 4442 × 2500 px — offerte. Mettez-la en fond d'écran, puis revenez pour la saison qui s'accorde à la lumière de votre pièce.",
@@ -1568,10 +1775,10 @@
       "free.alt": "Printemps dans une cour hanok : cerisiers en fleurs au-dessus d'un mur de tuiles, près d'un bassin tranquille",
       "about.title": "De petits instants immobiles",
       "about.p1": "Creative MUNG crée des paysages saisonniers apaisés à partir de lieux réels de Corée : un ponton au bord du lac, une cour hanok, un pont de pierre, Gyeonghoeru la nuit. Chaque lieu est réimaginé quatre fois, avec sa lumière, son ciel et son histoire, de la première floraison à la neige la plus profonde.",
-      "about.p2": "Chaque série est réalisée en haute résolution — jusqu'à 4442 × 2500 px, la taille exacte étant indiquée sur chaque produit — pour s'adapter sans étirement à un écran d'ordinateur, de portable ou de téléphone. Les JPG contiennent aussi des métadonnées 300 DPI ; pour un fond d'écran, c'est la taille en pixels qui compte, et à l'impression le résultat dépend du format du papier et du ratio de l'image.",
+      "about.p2": "Les séries bureau sont en 16:9, jusqu'à 4442 × 2500 px, et le pack mobile est en 9:16 à 2160 × 3840 px, conçu pour tenir sur un écran de téléphone sans recadrage. La taille exacte est indiquée sur chaque pack. Les JPG portent aussi des métadonnées 300 DPI ; pour un fond d'écran, c'est la taille en pixels qui compte, et à l'impression le résultat dépend du format du papier et du ratio de l'image.",
       "about.p3": "Chaque image est une œuvre numérique assistée par IA, finalisée et agrandie au studio. De nouvelles séries saisonnières sont ajoutées au fil de leur création.",
       "d.files": "Fichiers",
-      "d.files.v": "JPG haute résolution · jusqu'à 4442 × 2500 px · taille exacte indiquée par pack",
+      "d.files.v": "JPG haute résolution · bureau jusqu'à 4442 × 2500 px · mobile 2160 × 3840 px (9:16)",
       "d.format": "Contenu",
       "d.format.v": "Quatre images par pack — printemps, été, automne, hiver — livrées en ZIP",
       "d.license": "Licence",
@@ -1606,11 +1813,26 @@
       "faq.q1": "Licence et usages autorisés",
       "faq.a1": "Tous les packs sont destinés à un usage personnel : fond d'écran sur votre propre ordinateur, téléphone ou tablette, ou conservation dans votre collection. L'usage commercial, la revente, la redistribution (y compris le partage public des fichiers) et la création de produits destinés à la vente à partir des œuvres sont interdits.",
       "faq.q2": "Format et résolution",
-      "faq.a2": "Chaque pack contient quatre JPG haute résolution — printemps, été, automne, hiver — réunis dans un seul ZIP. La taille en pixels varie selon le pack (16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px) et figure sur chaque produit. Les fichiers portent aussi des métadonnées 300 DPI, mais pour un fond d'écran c'est la taille en pixels qui compte ; à l'impression, le format du papier et le ratio de l'image décident du résultat.",
+      "faq.a2": "Chaque pack contient quatre JPG haute résolution — printemps, été, automne, hiver — réunis dans un seul ZIP. La taille en pixels varie selon le pack (16:9 4442 × 2500 px, 3:2 3840 × 2560 px, 1:1 2600 × 2600 px, 9:16 2160 × 3840 px) et figure sur chaque produit. Les fichiers portent aussi des métadonnées 300 DPI, mais pour un fond d'écran c'est la taille en pixels qui compte ; à l'impression, le format du papier et le ratio de l'image décident du résultat.",
       "faq.q3": "Paiement, téléchargement et remboursement",
       "faq.a3": "Le paiement est géré par Payhip, par carte ou PayPal. Dès la confirmation, le lien de téléchargement s'affiche sur la page de commande et vous est envoyé par e-mail. S'agissant de fichiers numériques, aucun remboursement n'est possible une fois le téléchargement commencé ; si un fichier ne se télécharge pas ou est endommagé, écrivez-nous et nous vous enverrons une nouvelle copie.",
       "faq.q4": "Que contient le pack intégral ?",
-      "faq.a4": "Le pack intégral (US$12.99) réunit les sept premiers packs — 28 images — pour moins que cinq packs séparés. Les séries plus récentes, comme le pavillon Gyeonghoeru, paraissent d'abord à l'unité et pourront être regroupées dans un nouveau pack."
+      "faq.a4": "Le pack intégral (US$12.99) réunit les sept premiers packs — 28 images — pour moins que cinq packs séparés. Les séries plus récentes, comme le pavillon Gyeonghoeru, ainsi que le pack 9:16 pour mobile paraissent d'abord à l'unité et pourront être regroupées dans un nouveau pack.",
+      "card.phonealt": "Aussi en pack 9:16 pour mobile",
+      "badge.phone": "Mobile 9:16",
+      "spec.phone": "4 saisons · mobile",
+      "place.dockmobile": "Ponton du lac — mobile",
+      "alt.dockmobile": "Quatre fonds verticaux pour mobile du ponton au bord du lac, un par saison",
+      "phone.eyebrow": "Mobile 9:16",
+      "phone.title": "Pensé pour votre téléphone",
+      "phone.desc": "Quatre fonds verticaux pour mobile d'un même ponton, un par saison : 2160 × 3840 px, 4 JPG. Vendu séparément des séries bureau 16:9.",
+      "phone.badge": "Mobile 9:16",
+      "phone.spec.ratio": "9:16 vertical",
+      "phone.spec.files": "4 JPG",
+      "phone.cta": "Acheter sur Payhip",
+      "phone.desktop": "Version bureau 16:9",
+      "faq.q5": "Existe-t-il une version pour téléphone ?",
+      "faq.a5": "Oui. La série du ponton au bord du lac existe aussi en pack 9:16 pour mobile : quatre JPG verticaux en 2160 × 3840 px pour US$3.00, vendu séparément des packs bureau 16:9 et du pack intégral. D'autres lieux suivront dans le même format."
     }
   };
 
@@ -1679,6 +1901,7 @@
       }
       if (code) code.textContent = lang.toUpperCase();
       /* Let the lightbox redraw its own (dynamically composed) labels. */
+      if (window.CM_renderPhone) { try { window.CM_renderPhone(); } catch(e){} }
       if (window.CM_refreshLB) { try { window.CM_refreshLB(); } catch(e){} }
     }
 
@@ -1803,6 +2026,103 @@
 </script>
 
 <script>
+  /* ---------- phone 9:16 packs ----------
+     One entry per phone pack. To add another pack:
+       1. append an object below (pack, dir, cover, buy, desktop, price),
+       2. add assets/covers/{cover}.jpg + -sm.jpg and assets/seasons/{dir}/{spring..winter}.webp,
+       3. add a "place.{pack}" name to each language in CM_I18N if the default differs.
+     Everything else — copy, tiles, lightbox triggers, links — follows from this list. */
+  (function(){
+    var PACKS = [
+      {
+        pack: 'dockmobile',
+        dir: 'lake-mobile',
+        cover: 'lake-mobile',
+        buy: 'https://payhip.com/b/YcBea?utm_source=creativemung_site&utm_medium=phone',
+        desktop: 'https://payhip.com/b/qAw4V?utm_source=creativemung_site&utm_medium=phone',
+        ratio: '9:16',
+        px: '2160 × 3840',
+        price: 'US$3.00',
+        name: 'Lakeside Dock — Phone'
+      }
+    ];
+
+    var SEASONS = ['spring','summer','autumn','winter'];
+    var host = document.getElementById('phoneRows');
+    if (!host) return;
+
+    function dict(){
+      var l = document.documentElement.getAttribute('data-lang') || 'en';
+      var all = window.CM_I18N || {};
+      return all[l] || all.en || {};
+    }
+    function t(key, fallback){
+      var d = dict();
+      if (d[key] != null) return d[key];
+      var en = (window.CM_I18N || {}).en || {};
+      if (en[key] != null) return en[key];
+      return fallback != null ? fallback : '';
+    }
+    function esc(v){
+      return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function tile(p, season, title){
+      var seasonName = t('season.' + season, season);
+      var label = title + ' — ' + seasonName + ' — ' + t('card.preview', 'Preview');
+      return '<button class="phone-tile" type="button"'
+        + ' data-pack="' + esc(p.pack) + '" data-dir="' + esc(p.dir) + '"'
+        + ' data-buy="' + esc(p.buy) + '" data-ratio="' + esc(p.ratio) + '"'
+        + ' data-px="' + esc(p.px) + '" data-season="' + season + '"'
+        + ' aria-label="' + esc(label) + '">'
+        + '<img src="assets/seasons/' + esc(p.dir) + '/' + season + '.webp"'
+        + ' alt="' + esc(title + ' — ' + seasonName) + '"'
+        + ' width="1080" height="1920" loading="lazy" decoding="async">'
+        + '<span class="phone-tile-season">' + esc(seasonName) + '</span>'
+        + '</button>';
+    }
+
+    function row(p){
+      var title = t('place.' + p.pack, p.name);
+      var tiles = SEASONS.map(function(s){ return tile(p, s, title); }).join('');
+      var alt = p.desktop
+        ? '<a class="phone-alt" href="' + esc(p.desktop) + '" target="_blank" rel="noopener">'
+          + '<span data-i18n="phone.desktop">' + esc(t('phone.desktop')) + '</span> <span aria-hidden="true">↗</span></a>'
+        : '';
+      return '<article class="phone-row">'
+        + '<div class="phone-copy">'
+          + '<p class="phone-badge"><span data-i18n="phone.badge">' + esc(t('phone.badge')) + '</span></p>'
+          + '<h3 class="phone-title">' + esc(title) + '</h3>'
+          + '<p class="phone-desc">' + esc(t('phone.desc')) + '</p>'
+          + '<div class="phone-spec">'
+            + '<span>' + esc(t('phone.spec.ratio')) + '</span>'
+            + '<span>' + esc(p.px) + ' px</span>'
+            + '<span>' + esc(t('phone.spec.files')) + '</span>'
+            + '<span class="phone-price">' + esc(p.price) + '</span>'
+          + '</div>'
+          + '<div class="phone-actions">'
+            + '<a class="btn btn-phone" href="' + esc(p.buy) + '" target="_blank" rel="noopener">'
+              + '<span data-i18n="phone.cta">' + esc(t('phone.cta')) + '</span> <span aria-hidden="true">↗</span></a>'
+            + alt
+          + '</div>'
+        + '</div>'
+        + '<div class="phone-strip">' + tiles + '</div>'
+      + '</article>';
+    }
+
+    function render(){
+      host.innerHTML = PACKS.map(row).join('');
+      document.dispatchEvent(new CustomEvent('cm:phone-rendered'));
+      /* Also cover browsers without CustomEvent plumbing: expose the hook. */
+      if (typeof window.CM_onPhoneRender === 'function') window.CM_onPhoneRender();
+    }
+
+    window.CM_renderPhone = render;
+    render();
+  })();
+</script>
+
+<script>
   /* ---------- lightbox (large preview) ---------- */
   (function(){
     var SEASONS = ['spring','summer','autumn','winter'];
@@ -1819,7 +2139,28 @@
     var counter = document.getElementById('lbCounter');
     var tabs    = Array.prototype.slice.call(lb.querySelectorAll('.lb-tab'));
     var closeBtn= lb.querySelector('.lb-close');
-    var triggers= Array.prototype.slice.call(document.querySelectorAll('.card-media[data-pack]'));
+    var triggers= [];
+
+    /* Card covers and phone tiles both open the same lightbox. */
+    function bindTriggers(){
+      triggers = Array.prototype.slice.call(
+        document.querySelectorAll('.card-media[data-pack], .phone-tile[data-pack]'));
+      triggers.forEach(function(btn){
+        if (btn.getAttribute('data-cm-bound')) return;
+        btn.setAttribute('data-cm-bound', '1');
+        btn.addEventListener('click', function(){ open(btn); });
+      });
+      labelCards();
+    }
+    document.addEventListener('cm:phone-rendered', bindTriggers);
+    window.CM_onPhoneRender = bindTriggers;
+
+    function isPortrait(ratio){
+      var parts = String(ratio || '').split(':');
+      if (parts.length !== 2) return false;
+      var w = parseFloat(parts[0]), h = parseFloat(parts[1]);
+      return isFinite(w) && isFinite(h) && h > w;
+    }
 
     var state = null;          /* {pack, dir, ratio, px, buy, season} */
     var lastFocus = null;
@@ -1846,6 +2187,8 @@
     /* Titles on the cards double as the accessible name of the preview button. */
     function labelCards(){
       triggers.forEach(function(btn){
+        /* Phone tiles already name their season in their own label. */
+        if (btn.classList.contains('phone-tile')) return;
         var name = t('place.' + btn.getAttribute('data-pack'));
         var hint = t('card.preview');
         btn.setAttribute('aria-label', name + ' — ' + hint);
@@ -1895,8 +2238,10 @@
         ratio: btn.getAttribute('data-ratio'),
         px: btn.getAttribute('data-px'),
         buy: btn.getAttribute('data-buy'),
-        season: seasonMemory[pack] || 'spring'
+        season: seasonMemory[pack] || btn.getAttribute('data-season') || 'spring'
       };
+      if (SEASONS.indexOf(state.season) === -1) state.season = 'spring';
+      panel.classList.toggle('is-portrait', isPortrait(state.ratio));
       lastFocus = document.activeElement;
       lb.hidden = false;
       document.body.classList.add('lb-open');
@@ -1920,10 +2265,7 @@
     }
 
     /* --- triggers --- */
-    triggers.forEach(function(btn){
-      btn.addEventListener('click', function(){ open(btn); });
-    });
-    labelCards();
+    bindTriggers();
 
     /* --- controls --- */
     Array.prototype.forEach.call(lb.querySelectorAll('[data-lb-close]'), function(el){
