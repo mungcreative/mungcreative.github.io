@@ -379,6 +379,10 @@
   .skip{position:absolute; left:-9999px; top:0; background:var(--ink); color:var(--ivory); padding:10px 16px; z-index:100}
   .skip:focus{left:12px; top:12px}
 
+  /* Korean wraps at word boundaries, and anchors clear the fixed header */
+  html[lang="ko"] body{word-break:keep-all; overflow-wrap:break-word}
+  section[id]{scroll-margin-top:90px}
+
   /* ---------- narrow screens: hero & rhythm ---------- */
   @media (max-width:760px){
     .hero{padding-top:78px}
