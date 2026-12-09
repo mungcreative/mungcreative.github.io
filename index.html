@@ -336,6 +336,12 @@
     color:#ffd166; font-size:10px; letter-spacing:.24em; text-transform:uppercase; font-weight:600;
   }
   .phone-badge::before{content:""; width:6px; height:6px; border-radius:50%; background:#ffd166; flex:none}
+  .phone-badges{display:flex; align-items:center; gap:10px; margin:0 0 18px}
+  .phone-badges .phone-badge{margin:0}
+  .phone-new{
+    padding:7px 11px; border-radius:40px; background:#ffd166; color:#0f1520;
+    font-size:9px; letter-spacing:.2em; text-transform:uppercase; font-weight:700; line-height:1;
+  }
   .phone-title{
     font-family:var(--serif); font-weight:400; font-size:clamp(26px,3.1vw,38px);
     line-height:1.14; margin:0 0 15px; color:#f7f2e6;
@@ -2444,15 +2450,11 @@
 
     function cover(p, title){
       var label = title + ' — ' + t('card.preview', 'Preview');
-      var badge = p.isNew
-        ? '<span class="badge" data-i18n="badge.new">' + esc(t('badge.new', 'New')) + '</span>'
-        : '';
       return '<button class="phone-cover" type="button"'
         + ' data-pack="' + esc(p.pack) + '" data-dir="' + esc(p.dir) + '"'
         + ' data-buy="' + esc(p.buy) + '" data-ratio="' + esc(p.ratio) + '"'
         + ' data-px="' + esc(p.px) + '" data-season="spring"'
         + ' aria-label="' + esc(label) + '">'
-        + badge
         + '<img src="assets/covers/' + esc(p.cover) + '-sm.jpg"'
         + ' srcset="assets/covers/' + esc(p.cover) + '-sm.jpg 700w, assets/covers/' + esc(p.cover) + '.jpg 1200w"'
         + ' sizes="(max-width:860px) 92vw, 560px" loading="lazy" decoding="async"'
@@ -2481,7 +2483,10 @@
         : '';
       return '<article class="phone-row" id="phone-' + esc(p.pack) + '">'
         + '<div class="phone-copy">'
-          + '<p class="phone-badge"><span data-i18n="phone.badge">' + esc(t('phone.badge')) + '</span></p>'
+          + '<div class="phone-badges">'
+            + '<p class="phone-badge"><span data-i18n="phone.badge">' + esc(t('phone.badge')) + '</span></p>'
+            + (p.isNew ? '<span class="phone-new" data-i18n="badge.new">' + esc(t('badge.new', 'New')) + '</span>' : '')
+          + '</div>'
           + '<h3 class="phone-title">' + esc(title) + '</h3>'
           + '<p class="phone-desc">' + esc(t('phone.desc.' + p.pack, t('phone.desc'))) + '</p>'
           + '<div class="phone-spec">'
