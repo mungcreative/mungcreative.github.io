@@ -324,6 +324,7 @@
   .phone-bundle-media img{display:block; width:100%; height:auto; transition:transform 1.1s cubic-bezier(.2,.7,.3,1)}
   .phone-bundle-media:hover img{transform:scale(1.015)}
   .phone-bundle-btn{white-space:nowrap}
+  .phone-bundle-save{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#d3b98c; margin:-8px 0 0; text-align:center}
   .phone-rows{display:flex; flex-direction:column; gap:58px}
   .phone-row{
     display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);
@@ -1197,11 +1198,12 @@
       </div>
       <div class="phone-bundle reveal">
         <a class="phone-bundle-media" href="https://payhip.com/b/h1ATj?utm_source=creativemung_site&amp;utm_medium=phone_bundle" data-ga-location="phone_bundle" target="_blank" rel="noopener">
-          <img src="assets/covers/mobile-bundle-banner-sm.jpg?v=2" srcset="assets/covers/mobile-bundle-banner-sm.jpg?v=2 800w, assets/covers/mobile-bundle-banner.jpg?v=2 1600w" sizes="(max-width:900px) 92vw, 1180px" width="1600" height="620" loading="lazy" decoding="async" alt="" data-i18n-alt="phone.bundle.alt">
+          <img src="assets/covers/mobile-bundle-cover-19packs-sm.jpg" srcset="assets/covers/mobile-bundle-cover-19packs-sm.jpg 800w, assets/covers/mobile-bundle-cover-19packs.jpg 1600w" sizes="(max-width:900px) 92vw, 1180px" width="1600" height="1000" loading="lazy" decoding="async" alt="" data-i18n-alt="phone.bundle.alt">
         </a>
         <a class="btn btn-phone phone-bundle-btn" href="https://payhip.com/b/h1ATj?utm_source=creativemung_site&amp;utm_medium=phone_bundle" data-ga-location="phone_bundle" target="_blank" rel="noopener">
-          <span data-i18n="phone.bundle">Ten phone packs in one bundle — 40 wallpapers — US$19.99</span> <span aria-hidden="true">↗</span>
+          <span data-i18n="phone.bundle">19 phone packs in one bundle — 76 wallpapers — US$19.99</span> <span aria-hidden="true">↗</span>
         </a>
+        <p class="phone-bundle-save" data-i18n="phone.bundle.save">Regular US$53.97 — save US$33.98 (63% off)</p>
       </div>
       <div class="phone-rows" id="phoneRows">
         <!-- Phone packs are rendered from CM_PHONE_PACKS below. To add another
@@ -1244,32 +1246,44 @@
     <div class="wrap">
       <div class="bundle-head reveal">
         <p class="eyebrow" data-i18n="bundle.eyebrow">Best value</p>
-        <h2 data-i18n="bundle.title">Korean Seasonal Fantasy Master Bundle — Vol.1 (7 Packs, 28 Images)</h2>
-        <p data-i18n="bundle.desc">Vol.1 of the master bundle: seven sets — twenty-eight images — in one download, at less than the price of five individual packs. Suncheon Bay, Seoraksan Ulsanbawi and Gyeonghoeru Milky Way are not part of Vol.1 and are sold separately.</p>
+        <h2 data-i18n="bundle.title">Korean Seasonal Fantasy Master Bundle (19 Packs, 76 Images)</h2>
+        <p data-i18n="bundle.desc">All nineteen sets — 76 images — in one download: 19 Korean landmarks, four seasons each. Regular price US$56.97, now US$12.99 (77% off). The phone 9:16 packs are sold separately.</p>
       </div>
       <div class="bundle-media reveal">
-        <img src="assets/covers/bundle-montage-sm.jpg" srcset="assets/covers/bundle-montage-sm.jpg 700w, assets/covers/bundle-montage.jpg 1600w" sizes="(max-width:1240px) 92vw, 1180px" loading="lazy" alt="Seven autumn scenes from the bundle: a lakeside dock, a hanok courtyard, a lighthouse, a stone bridge, Halla Mountain, a lone tree and Seongsan Ilchulbong" data-i18n-alt="bundle.alt" width="1600" height="501">
+        <img src="assets/covers/bundle-cover-19packs-sm.jpg" srcset="assets/covers/bundle-cover-19packs-sm.jpg 800w, assets/covers/bundle-cover-19packs.jpg 1600w" sizes="(max-width:1240px) 92vw, 1180px" loading="lazy" alt="The 19-pack master bundle cover — nineteen Korean landmarks in four seasons, 76 desktop wallpapers" data-i18n-alt="bundle.alt" width="1600" height="1067">
       </div>
       <div class="bundle-detail">
         <div class="reveal">
           <ul class="bundle-list">
+            <li data-i18n="place.sinduridune">Sinduri Coastal Dune, Taean</li>
+            <li data-i18n="place.injebirch">Wondae-ri Birch Forest, Inje</li>
+            <li data-i18n="place.bidulginang">Bidulginang Falls, Pocheon</li>
+            <li data-i18n="place.chaeseokgang">Chaeseokgang Sea Cliffs, Buan</li>
+            <li data-i18n="place.darangi">Darangi Village Rice Terraces, Namhae</li>
+            <li data-i18n="place.mindungsan">Mindungsan Silver Grass Ridge, Jeongseon</li>
+            <li data-i18n="place.jusanji">Jusanji Pond, Cheongsong</li>
+            <li data-i18n="place.dodamsambong">Dodamsambong Peaks, Danyang</li>
+            <li data-i18n="place.damyang">Damyang Metasequoia Road</li>
+            <li data-i18n="place.suncheon">Suncheon Bay Wetland</li>
+            <li data-i18n="place.ulsanbawi">Seoraksan Ulsanbawi</li>
+            <li data-i18n="place.gyeonghoeru">Gyeonghoeru Pavilion</li>
+            <li data-i18n="place.halla">Halla Mountain</li>
+            <li data-i18n="place.seongsan">Seongsan Ilchulbong</li>
             <li data-i18n="place.dock">Lakeside Dock</li>
             <li data-i18n="place.hanok">Hanok Courtyard</li>
             <li data-i18n="place.lighthouse">Coastal Lighthouse</li>
             <li data-i18n="place.bridge">Forest Stone Bridge</li>
-            <li data-i18n="place.seongsan">Seongsan Ilchulbong</li>
             <li data-i18n="place.lonetree">Lone Tree Hill</li>
-            <li data-i18n="place.halla">Halla Mountain</li>
           </ul>
-          <p class="bundle-spec" data-i18n="bundle.spec">7 packs · 28 images · high-resolution JPG</p>
-          <p class="bundle-exclude"><strong data-i18n="bundle.exclude.title">What's inside: 7 themes · 28 images</strong><span data-i18n="bundle.exclude.note">Gyeonghoeru Milky Way is not part of the bundle — it is sold separately as its own pack. The phone 9:16 packs are separate too.</span></p>
+          <p class="bundle-spec" data-i18n="bundle.spec">19 packs · 76 images · high-resolution JPG</p>
+          <p class="bundle-exclude"><strong data-i18n="bundle.exclude.title">What's inside: 19 themes · 76 images</strong><span data-i18n="bundle.exclude.note">Every desktop pack is included — all 19 themes, 76 images. The phone 9:16 packs are sold separately.</span></p>
         </div>
         <div class="reveal">
           <div class="price-block">
             <span class="price-now">US$12.99</span>
-            <span class="price-was">US$21.00</span>
+            <span class="price-was">US$56.97</span>
           </div>
-          <p class="save" data-i18n="bundle.save">Save US$8.01 — 38% off</p>
+          <p class="save" data-i18n="bundle.save">Save US$43.98 — 77% off</p>
           <a class="btn btn-solid" href="https://payhip.com/b/WdvU5?utm_source=creativemung_site&amp;utm_medium=bundle" data-ga-location="bundle" target="_blank" rel="noopener"><span data-i18n="bundle.cta">Get the bundle on Payhip</span> <span aria-hidden="true">↗</span></a>
           <p class="fineprint" data-i18n="bundle.note">Instant download from Payhip after checkout. The phone 9:16 packs are sold separately.</p>
         </div>
@@ -1283,7 +1297,7 @@
       <div class="discover-head reveal">
         <p class="eyebrow" data-i18n="discover.eyebrow">Discover the collection</p>
         <h2 data-i18n="discover.title">Discover the collection.</h2>
-        <p data-i18n="discover.desc">Every place is drawn four times — spring blossom, summer storm, autumn lanterns, winter snow — as high-resolution packs. Browse the 16:9 desktop sets, the 9:16 phone packs, or take seven themes in one master bundle.</p>
+        <p data-i18n="discover.desc">Every place is drawn four times — spring blossom, summer storm, autumn lanterns, winter snow — as high-resolution packs. Browse the 16:9 desktop sets, the 9:16 phone packs, or take all nineteen themes in one master bundle.</p>
       </div>
       <div class="discover-grid">
         <a class="discover-card reveal" href="#collection">
@@ -1300,8 +1314,8 @@
         </a>
         <a class="discover-card discover-card-bundle reveal" href="#bundle">
           <span class="discover-tag" data-i18n="bundle.eyebrow">Best value</span>
-          <span class="discover-name" data-i18n="discover.bundle.name">The master bundle</span>
-          <span class="discover-copy" data-i18n="discover.bundle.desc">Seven themes, 28 images in one download. US$12.99 — Gyeonghoeru Milky Way sold separately.</span>
+          <span class="discover-name" data-i18n="discover.bundle.name">The master bundle · 19 packs</span>
+          <span class="discover-copy" data-i18n="discover.bundle.desc">Nineteen themes, 76 images in one download. US$12.99 — 77% off.</span>
           <span class="discover-go" data-i18n="discover.bundle.cta">See the bundle</span>
         </a>
       </div>
@@ -1355,7 +1369,7 @@
         </details>
         <details class="faq-item reveal">
           <summary><span data-i18n="faq.q4">What is in the master bundle?</span></summary>
-          <p class="faq-a" data-i18n="faq.a4">The master bundle (US$12.99) includes seven themes — 28 images: Lakeside Dock, Hanok Courtyard, Coastal Lighthouse, Forest Stone Bridge, Seongsan Ilchulbong, Lone Tree Hill and Halla Mountain. Gyeonghoeru Milky Way is not part of the bundle and is sold on its own, as are the phone 9:16 packs.</p>
+          <p class="faq-a" data-i18n="faq.a4">The master bundle (US$12.99, regular price US$56.97) includes all nineteen desktop themes — 76 images: Sinduri Coastal Dune, Taean · Wondae-ri Birch Forest, Inje · Bidulginang Falls, Pocheon · Chaeseokgang Sea Cliffs, Buan · Darangi Village Rice Terraces, Namhae · Mindungsan Silver Grass Ridge, Jeongseon · Jusanji Pond, Cheongsong · Dodamsambong Peaks, Danyang · Damyang Metasequoia Road · Suncheon Bay Wetland · Seoraksan Ulsanbawi · Gyeonghoeru Pavilion · Halla Mountain · Seongsan Ilchulbong · Lakeside Dock · Hanok Courtyard · Coastal Lighthouse · Forest Stone Bridge · Lone Tree Hill. The phone 9:16 packs are sold separately.</p>
         </details>
         <details class="faq-item reveal">
           <summary><span data-i18n="faq.q5">Is there a phone wallpaper version?</span></summary>
@@ -1511,18 +1525,18 @@
       "alt.bridge": "A forest stone bridge in four seasons",
       "alt.lonetree": "A lone tree on a quiet hill in four seasons",
       "bundle.eyebrow": "Best value",
-      "bundle.title": "Korean Seasonal Fantasy Master Bundle — Vol.1 (7 Packs, 28 Images)",
-      "bundle.desc": "Vol.1 of the master bundle: seven sets — twenty-eight images — in one download, at less than the price of five individual packs. Suncheon Bay, Seoraksan Ulsanbawi and Gyeonghoeru Milky Way are not part of Vol.1 and are sold separately.",
-      "bundle.alt": "Seven autumn scenes from the bundle: a lakeside dock, a hanok courtyard, a lighthouse, a stone bridge, Halla Mountain, a lone tree and Seongsan Ilchulbong",
-      "bundle.spec": "7 packs · 28 images · high-resolution JPG",
-      "bundle.save": "Save US$8.01 — 38% off",
+      "bundle.title": "Korean Seasonal Fantasy Master Bundle (19 Packs, 76 Images)",
+      "bundle.desc": "All nineteen sets — 76 images — in one download: 19 Korean landmarks, four seasons each. Regular price US$56.97, now US$12.99 (77% off). The phone 9:16 packs are sold separately.",
+      "bundle.alt": "The 19-pack master bundle cover — nineteen Korean landmarks in four seasons, 76 desktop wallpapers",
+      "bundle.spec": "19 packs · 76 images · high-resolution JPG",
+      "bundle.save": "Save US$43.98 — 77% off",
       "bundle.cta": "Get the bundle on Payhip",
       "bundle.note": "Instant download from Payhip after checkout. The phone 9:16 packs are sold separately.",
-      "bundle.exclude.title": "What's inside: 7 themes · 28 images",
-      "bundle.exclude.note": "Gyeonghoeru Milky Way is not part of the bundle — it is sold separately as its own pack. The phone 9:16 packs are separate too.",
+      "bundle.exclude.title": "What's inside: 19 themes · 76 images",
+      "bundle.exclude.note": "Every desktop pack is included — all 19 themes, 76 images. The phone 9:16 packs are sold separately.",
       "discover.eyebrow": "Discover the collection",
       "discover.title": "Discover the collection.",
-      "discover.desc": "Every place is drawn four times — spring blossom, summer storm, autumn lanterns, winter snow — as high-resolution packs. Browse the 16:9 desktop sets, the 9:16 phone packs, or take seven themes in one master bundle.",
+      "discover.desc": "Every place is drawn four times — spring blossom, summer storm, autumn lanterns, winter snow — as high-resolution packs. Browse the 16:9 desktop sets, the 9:16 phone packs, or take all nineteen themes in one master bundle.",
       "discover.desktop.tag": "Desktop 16:9",
       "discover.desktop.name": "The desktop collection",
       "discover.desktop.desc": "Nineteen sets, four seasons each, 3840 × 2160 to 4442 × 2500 px. From US$2.99 per pack.",
@@ -1531,8 +1545,8 @@
       "discover.phone.name": "The phone collection",
       "discover.phone.desc": "Nineteen portrait packs at 2160 × 3840 px, four seasons each. From US$1.99 per pack.",
       "discover.phone.cta": "Browse phone packs",
-      "discover.bundle.name": "The master bundle · Vol.1",
-      "discover.bundle.desc": "Seven themes, 28 images in one download. US$12.99 — Gyeonghoeru Milky Way sold separately.",
+      "discover.bundle.name": "The master bundle · 19 packs",
+      "discover.bundle.desc": "Nineteen themes, 76 images in one download. US$12.99 — 77% off.",
       "discover.bundle.cta": "See the bundle",
       "about.title": "Small, still moments",
       "about.p1": "Creative MUNG makes calm seasonal landscapes from real places in Korea — a lakeside dock, a hanok courtyard, a stone bridge, Gyeonghoeru at night. Each place is reimagined four times, with its own light, sky and story, from the first blossom to the deepest snow.",
@@ -1578,7 +1592,7 @@
       "faq.q3": "Payment, download and refunds",
       "faq.a3": "Checkout is handled by Payhip, with card or PayPal. As soon as payment is confirmed, your download link appears on the order page and is emailed to you. Because these are digital files, we can't offer a refund once the download has started — if a download fails or a file is damaged, write to us and we'll send a fresh copy.",
       "faq.q4": "What is in the master bundle?",
-      "faq.a4": "The master bundle (US$12.99) includes seven themes — 28 images: Lakeside Dock, Hanok Courtyard, Coastal Lighthouse, Forest Stone Bridge, Seongsan Ilchulbong, Lone Tree Hill and Halla Mountain. Gyeonghoeru Milky Way is not part of the bundle and is sold on its own, as are the phone 9:16 packs.",
+      "faq.a4": "The master bundle (US$12.99, regular price US$56.97) includes all nineteen desktop themes — 76 images: Sinduri Coastal Dune, Taean · Wondae-ri Birch Forest, Inje · Bidulginang Falls, Pocheon · Chaeseokgang Sea Cliffs, Buan · Darangi Village Rice Terraces, Namhae · Mindungsan Silver Grass Ridge, Jeongseon · Jusanji Pond, Cheongsong · Dodamsambong Peaks, Danyang · Damyang Metasequoia Road · Suncheon Bay Wetland · Seoraksan Ulsanbawi · Gyeonghoeru Pavilion · Halla Mountain · Seongsan Ilchulbong · Lakeside Dock · Hanok Courtyard · Coastal Lighthouse · Forest Stone Bridge · Lone Tree Hill. The phone 9:16 packs are sold separately.",
       "card.phonealt": "Also as a phone 9:16 pack",
       "badge.phone": "Phone 9:16",
       "spec.phone": "4 seasons · phone",
@@ -1615,8 +1629,9 @@
       "phone.desc.lonetreemobile": "A single tree on a quiet grassy hill, four ways — blossom, high summer, amber autumn and snow — with the sky filling the upper two thirds of the screen.",
       "phone.alt": "{name} — four portrait phone wallpapers, one for each season",
       "phone.intro": "Portrait wallpapers at 2160 × 3840 px — the same four seasons drawn tall for a lock screen or home screen. Sold separately from the 16:9 desktop sets.",
-      "phone.bundle": "Ten phone packs in one bundle — 40 wallpapers — US$19.99",
-      "phone.bundle.alt": "Ten Korean landmarks as 9:16 phone wallpapers — the phone bundle",
+      "phone.bundle": "19 phone packs in one bundle — 76 wallpapers — US$19.99",
+      "phone.bundle.alt": "Nineteen Korean landmarks as 9:16 phone wallpapers — the phone bundle",
+      "phone.bundle.save": "Regular US$53.97 — save US$33.98 (63% off)",
       "phone.badge": "Mobile 9:16",
       "phone.spec.ratio": "9:16 portrait",
       "phone.spec.files": "4 JPG",
@@ -1705,18 +1720,18 @@
       "alt.bridge": "사계절의 숲속 돌다리",
       "alt.lonetree": "사계절의 조용한 언덕 위 외로운 나무",
       "bundle.eyebrow": "가장 알뜰한 선택",
-      "bundle.title": "한국 사계절 환상 마스터 번들 — Vol.1 (7팩, 28장)",
-      "bundle.desc": "마스터 번들 Vol.1: 일곱 세트, 스물여덟 장을 한 번에, 개별 팩 다섯 개보다 낮은 가격으로. 순천만·설악산 울산바위·경회루 은하수는 Vol.1에 포함되지 않으며 따로 판매합니다.",
-      "bundle.alt": "번들에 담긴 일곱 개의 가을 장면: 호숫가 나루터, 한옥 마당, 등대, 돌다리, 한라산, 외로운 나무, 성산일출봉",
-      "bundle.spec": "7개 팩 · 28장 · 고해상도 JPG",
-      "bundle.save": "US$8.01 절약 — 38% 할인",
+      "bundle.title": "한국 사계절 환상 마스터 번들 (19팩, 76장)",
+      "bundle.desc": "열아홉 세트, 76장을 한 번에: 한국 명소 19곳을 계절마다 네 장씩 담았습니다. 정가 US$56.97에서 US$12.99로(77% 할인). 휴대폰 9:16 팩은 따로 판매합니다.",
+      "bundle.alt": "19팩 마스터 번들 표지 — 사계절로 그린 한국 명소 19곳, 데스크톱 배경화면 76장",
+      "bundle.spec": "19개 팩 · 76장 · 고해상도 JPG",
+      "bundle.save": "US$43.98 절약 — 77% 할인",
       "bundle.cta": "Payhip에서 번들 받기",
       "bundle.note": "결제 후 Payhip에서 바로 내려받습니다. 휴대폰 9:16 팩은 따로 판매합니다.",
-      "bundle.exclude.title": "포함 구성: 7개 테마 · 28장",
-      "bundle.exclude.note": "경회루 은하수(Gyeonghoeru Milky Way)는 번들에 포함되지 않고 단품으로 따로 판매합니다. 휴대폰 9:16 팩도 별도입니다.",
+      "bundle.exclude.title": "포함 구성: 19개 테마 · 76장",
+      "bundle.exclude.note": "데스크톱 팩 19종(76장)이 모두 번들에 포함됩니다. 휴대폰 9:16 팩은 별도 판매입니다.",
       "discover.eyebrow": "컬렉션 둘러보기",
       "discover.title": "컬렉션을 둘러보세요.",
-      "discover.desc": "모든 장소를 봄꽃, 여름 소나기, 가을 등불, 겨울 눈의 네 계절로 그렸습니다. 16:9 데스크톱 세트, 9:16 휴대폰 팩, 또는 일곱 테마를 한 번에 담은 마스터 번들 중에서 골라 보세요.",
+      "discover.desc": "모든 장소를 봄꽃, 여름 소나기, 가을 등불, 겨울 눈의 네 계절로 그렸습니다. 16:9 데스크톱 세트, 9:16 휴대폰 팩, 또는 열아홉 테마를 한 번에 담은 마스터 번들 중에서 골라 보세요.",
       "discover.desktop.tag": "데스크톱 16:9",
       "discover.desktop.name": "데스크톱 컬렉션",
       "discover.desktop.desc": "19개 세트, 세트마다 사계절 4장, 3840 × 2160 ~ 4442 × 2500 px. 팩당 US$2.99부터.",
@@ -1725,8 +1740,8 @@
       "discover.phone.name": "휴대폰 컬렉션",
       "discover.phone.desc": "세로 19개 팩, 2160 × 3840 px, 세트마다 사계절 4장. 팩당 US$1.99부터.",
       "discover.phone.cta": "휴대폰 팩 보기",
-      "discover.bundle.name": "마스터 번들 · Vol.1",
-      "discover.bundle.desc": "일곱 테마 28장을 한 번에. US$12.99 — 경회루 은하수는 별도 판매입니다.",
+      "discover.bundle.name": "마스터 번들 · 19팩",
+      "discover.bundle.desc": "열아홉 테마 76장을 한 번에. US$12.99 — 77% 할인.",
       "discover.bundle.cta": "번들 보기",
       "about.title": "작고 고요한 순간들",
       "about.p1": "Creative MUNG은 한국의 실제 장소에서 고요한 사계절 풍경을 만듭니다. 호숫가 나루터, 한옥 마당, 숲속 돌다리, 밤의 경회루처럼요. 각 장소는 첫 꽃이 피는 봄부터 가장 깊은 겨울 눈까지, 저마다의 빛과 하늘, 이야기를 담아 네 번씩 다시 그려집니다.",
@@ -1772,7 +1787,7 @@
       "faq.q3": "결제·다운로드·환불",
       "faq.a3": "결제는 Payhip에서 카드 또는 PayPal로 안전하게 처리됩니다. 결제가 확인되면 주문 페이지에 다운로드 링크가 바로 나타나고, 같은 링크가 메일로도 발송됩니다. 디지털 파일의 특성상 다운로드가 시작된 뒤에는 환불이 어렵습니다. 다운로드가 되지 않거나 파일이 손상되었다면 알려 주시면 새 파일을 보내 드립니다.",
       "faq.q4": "마스터 번들은 무엇이 들어 있나요?",
-      "faq.a4": "마스터 번들(US$12.99)에는 일곱 테마 28장이 들어 있습니다. 호숫가 나루터, 한옥 마당, 해안 등대, 숲속 돌다리, 성산일출봉, 외로운 나무 언덕, 한라산입니다. 경회루 은하수는 번들에 포함되지 않고 단품으로, 휴대폰 9:16 팩도 따로 판매합니다.",
+      "faq.a4": "마스터 번들(US$12.99, 정가 US$56.97)에는 데스크톱 테마 19종, 76장이 모두 들어 있습니다: 태안 신두리 해안사구 · 인제 원대리 자작나무숲 · 포천 비둘기낭 폭포 · 부안 채석강 · 남해 가천 다랭이마을 · 정선 민둥산 억새능선 · 청송 주산지 · 단양 도담삼봉 · 담양 메타세쿼이아길 · 순천만 습지 · 설악산 울산바위 · 경회루 · 한라산 · 성산일출봉 · 호숫가 나루터 · 한옥 마당 · 해안 등대 · 숲속 돌다리 · 외로운 나무 언덕. 휴대폰 9:16 팩은 따로 판매합니다.",
       "card.phonealt": "휴대폰 9:16 팩으로도",
       "badge.phone": "휴대폰 9:16",
       "spec.phone": "사계절 · 휴대폰",
@@ -1809,8 +1824,9 @@
       "phone.desc.lonetreemobile": "고요한 풀언덕 위 나무 한 그루. 봄꽃, 한여름, 황금빛 가을, 눈 덮인 겨울 — 하늘이 화면 위쪽 3분의 2를 채웁니다.",
       "phone.alt": "{name} — 사계절 세로형 휴대폰 배경화면 4장",
       "phone.intro": "2160 × 3840 px 세로형 배경화면. 같은 사계절을 잠금화면·홈화면에 맞게 세로로 그렸습니다. 16:9 데스크톱 세트와는 별도로 판매합니다.",
-      "phone.bundle": "모바일 10팩 묶음 번들 — 40장 — US$19.99",
-      "phone.bundle.alt": "한국 명소 10곳의 9:16 배경화면 — 모바일 마스터 번들",
+      "phone.bundle": "모바일 19팩 묶음 번들 — 76장 — US$19.99",
+      "phone.bundle.alt": "한국 명소 19곳의 9:16 배경화면 — 모바일 마스터 번들",
+      "phone.bundle.save": "정가 US$53.97 — US$33.98 절약(63% 할인)",
       "phone.badge": "모바일 9:16",
       "phone.spec.ratio": "9:16 세로",
       "phone.spec.files": "JPG 4장",
@@ -1899,18 +1915,18 @@
       "alt.bridge": "四季の森の石橋",
       "alt.lonetree": "四季の静かな丘の一本木",
       "bundle.eyebrow": "いちばんお得",
-      "bundle.title": "韓国四季ファンタジー マスターバンドル — Vol.1（7パック・28枚）",
-      "bundle.desc": "マスターバンドル Vol.1：7セット・28枚をひとつのダウンロードで、単品5パックより安く。順天湾・雪岳山ウルサンバウィ・景福宮慶会楼の天の川は Vol.1 に含まれず、別売りです。",
-      "bundle.alt": "バンドルに収めた七つの秋の風景：湖畔の桟橋、韓屋の中庭、灯台、石橋、漢拏山、一本木、城山日出峰",
-      "bundle.spec": "7パック · 28枚 · 高解像度 JPG",
-      "bundle.save": "US$8.01お得 — 38%オフ",
+      "bundle.title": "韓国四季ファンタジー マスターバンドル（19パック・76枚）",
+      "bundle.desc": "19セット・76枚をひとつのダウンロードで：韓国の名所19か所を、それぞれ四季4枚ずつ。定価 US$56.97 のところ US$12.99（77%オフ）。スマホ 9:16 パックは別売りです。",
+      "bundle.alt": "19パックのマスターバンドル表紙 — 四季で描いた韓国の名所19か所、デスクトップ壁紙76枚",
+      "bundle.spec": "19パック · 76枚 · 高解像度 JPG",
+      "bundle.save": "US$43.98お得 — 77%オフ",
       "bundle.cta": "Payhipでバンドルを入手",
       "bundle.note": "お支払い後、Payhip からすぐにダウンロードできます。スマホ 9:16 パックは別売りです。",
-      "bundle.exclude.title": "内容：7テーマ · 28枚",
-      "bundle.exclude.note": "慶会楼の天の川（Gyeonghoeru Milky Way）はバンドルに含まれず、単品での販売です。スマホ 9:16 パックも別売りです。",
+      "bundle.exclude.title": "内容：19テーマ · 76枚",
+      "bundle.exclude.note": "デスクトップパック19種（76枚）すべてがバンドルに含まれます。スマホ 9:16 パックは別売りです。",
       "discover.eyebrow": "コレクションを見る",
       "discover.title": "コレクションをどうぞ。",
-      "discover.desc": "どの場所も、春の花、夏の雨、秋の灯り、冬の雪——四つの季節で描いています。16:9 のデスクトップセット、9:16 のスマホパック、七つのテーマをまとめたマスターバンドルからお選びください。",
+      "discover.desc": "どの場所も、春の花、夏の雨、秋の灯り、冬の雪——四つの季節で描いています。16:9 のデスクトップセット、9:16 のスマホパック、19のテーマをまとめたマスターバンドルからお選びください。",
       "discover.desktop.tag": "デスクトップ 16:9",
       "discover.desktop.name": "デスクトップコレクション",
       "discover.desktop.desc": "19セット、各4季節、3840 × 2160 〜 4442 × 2500 px。1パック US$2.99 から。",
@@ -1919,8 +1935,8 @@
       "discover.phone.name": "スマホコレクション",
       "discover.phone.desc": "縦位置19パック、2160 × 3840 px、各4季節。1パック US$1.99 から。",
       "discover.phone.cta": "スマホパックを見る",
-      "discover.bundle.name": "マスターバンドル · Vol.1",
-      "discover.bundle.desc": "七つのテーマ、28枚をまとめて。US$12.99 — 慶会楼の天の川は別売りです。",
+      "discover.bundle.name": "マスターバンドル · 19パック",
+      "discover.bundle.desc": "19のテーマ、76枚をまとめて。US$12.99 — 77%オフ。",
       "discover.bundle.cta": "バンドルを見る",
       "about.title": "小さく静かな瞬間",
       "about.p1": "Creative MUNG は、韓国の実際の場所から静かな四季の風景をつくります。湖畔の桟橋、韓屋の中庭、森の石橋、夜の慶会楼。それぞれの場所を、最初の花から最も深い雪まで、独自の光と空、物語とともに四度描き直します。",
@@ -1966,7 +1982,7 @@
       "faq.q3": "お支払い・ダウンロード・返金",
       "faq.a3": "お支払いは Payhip がカードまたは PayPal で安全に処理します。決済が確認されると注文ページにダウンロードリンクが表示され、同じリンクがメールでも届きます。デジタルファイルのため、ダウンロード開始後の返金はできません。ダウンロードできない、ファイルが壊れている場合はご連絡いただければ新しいファイルをお送りします。",
       "faq.q4": "マスターバンドルには何が入っていますか",
-      "faq.a4": "マスターバンドル(US$12.99)には七つのテーマ、28枚が入っています。湖畔の桟橋、韓屋の中庭、海辺の灯台、森の石橋、城山日出峰、一本木の丘、漢拏山です。慶会楼の天の川は含まれず単品で、スマホ9:16パックも別売りです。",
+      "faq.a4": "マスターバンドル(US$12.99、定価 US$56.97)にはデスクトップの19テーマ、76枚がすべて入っています：泰安 新斗里 海岸砂丘 · 麟蹄 院垈里 白樺林 · 抱川 ビドゥギナン滝 · 扶安 彩石江 · 南海 ダランイ村の棚田 · 旌善 ミンドゥン山 ススキの稜線 · 青松 注山池 · 丹陽 島潭三峰 · 潭陽メタセコイア並木 · 順天湾湿地 · 雪岳山 蔚山岩 · 慶会楼 · 漢拏山 · 城山日出峰 · 湖畔の桟橋 · 韓屋の中庭 · 海辺の灯台 · 森の石橋 · 一本木の丘。スマホ 9:16 パックは別売りです。",
       "card.phonealt": "スマホ9:16パックも",
       "badge.phone": "スマホ 9:16",
       "spec.phone": "四季 · スマホ",
@@ -2003,8 +2019,9 @@
       "phone.desc.lonetreemobile": "静かな草原の丘に立つ一本の木。花、真夏、琥珀色の秋、雪 — 空が画面の上三分の二を占めます。",
       "phone.alt": "{name} — 四季の縦長スマホ壁紙4枚",
       "phone.intro": "2160 × 3840 px の縦型壁紙。同じ四季をロック画面・ホーム画面に合わせて縦に描き直しました。16:9 のデスクトップ版とは別売りです。",
-      "phone.bundle": "スマホ10パックのセット — 40枚 — US$19.99",
-      "phone.bundle.alt": "韓国の名所10か所の9:16壁紙 — モバイルマスターバンドル",
+      "phone.bundle": "スマホ19パックのセット — 76枚 — US$19.99",
+      "phone.bundle.alt": "韓国の名所19か所の9:16壁紙 — モバイルマスターバンドル",
+      "phone.bundle.save": "定価 US$53.97 — US$33.98お得（63%オフ）",
       "phone.badge": "モバイル 9:16",
       "phone.spec.ratio": "9:16 縦型",
       "phone.spec.files": "JPG 4枚",
@@ -2093,18 +2110,18 @@
       "alt.bridge": "四季森林石桥",
       "alt.lonetree": "四季中安静山丘上的孤树",
       "bundle.eyebrow": "最超值",
-      "bundle.title": "韩国四季幻想典藏套装 — Vol.1（7 套，28 张）",
-      "bundle.desc": "典藏套装 Vol.1：七套、二十八张一次下载，价格低于五个单套。顺天湾、雪岳山蔚山岩、庆会楼银河不在 Vol.1 中，另行出售。",
-      "bundle.alt": "套装中的七幅秋景：湖畔栈桥、韩屋庭院、灯塔、石桥、汉拿山、孤树与城山日出峰",
-      "bundle.spec": "7套 · 28张 · 高分辨率 JPG",
-      "bundle.save": "省 US$8.01 — 优惠 38%",
+      "bundle.title": "韩国四季幻想典藏套装（19 套，76 张）",
+      "bundle.desc": "十九套、76 张一次下载：韩国 19 处名胜，每处四季各 4 张。原价 US$56.97，现价 US$12.99（77% 优惠）。手机 9:16 套装另行出售。",
+      "bundle.alt": "19 套典藏套装封面 — 四季中的韩国 19 处名胜，76 张桌面壁纸",
+      "bundle.spec": "19 套 · 76 张 · 高分辨率 JPG",
+      "bundle.save": "省 US$43.98 — 优惠 77%",
       "bundle.cta": "在 Payhip 获取套装",
       "bundle.note": "结账后可在 Payhip 立即下载。手机 9:16 套装另行出售。",
-      "bundle.exclude.title": "包含内容：7 个主题 · 28 张",
-      "bundle.exclude.note": "庆会楼银河（Gyeonghoeru Milky Way）不在套装内，需单独购买。手机 9:16 套装也另行出售。",
+      "bundle.exclude.title": "包含内容：19 个主题 · 76 张",
+      "bundle.exclude.note": "全部 19 款桌面套装（76 张）均包含在套装内。手机 9:16 套装另行出售。",
       "discover.eyebrow": "看看作品集",
       "discover.title": "看看整个作品集。",
-      "discover.desc": "每一处风景都画了四次——春花、夏雨、秋灯、冬雪，做成高分辨率套装。可以选 16:9 桌面套装、9:16 手机套装，或一次收齐七个主题的典藏套装。",
+      "discover.desc": "每一处风景都画了四次——春花、夏雨、秋灯、冬雪，做成高分辨率套装。可以选 16:9 桌面套装、9:16 手机套装，或一次收齐十九个主题的典藏套装。",
       "discover.desktop.tag": "桌面 16:9",
       "discover.desktop.name": "桌面作品集",
       "discover.desktop.desc": "19 套，每套四季 4 张，3840 × 2160 至 4442 × 2500 px。每套 US$2.99 起。",
@@ -2113,8 +2130,8 @@
       "discover.phone.name": "手机作品集",
       "discover.phone.desc": "19 个竖版套装，2160 × 3840 px，每套四季 4 张。每套 US$1.99 起。",
       "discover.phone.cta": "看手机套装",
-      "discover.bundle.name": "典藏套装 · Vol.1",
-      "discover.bundle.desc": "七个主题、28 张一次下载。US$12.99 — 庆会楼银河另行出售。",
+      "discover.bundle.name": "典藏套装 · 19 套",
+      "discover.bundle.desc": "十九个主题、76 张一次下载。US$12.99 — 77% 优惠。",
       "discover.bundle.cta": "看套装",
       "about.title": "微小而静止的瞬间",
       "about.p1": "Creative MUNG 从韩国的真实地点出发，创作安静的四季风景：湖畔栈桥、韩屋庭院、森林石桥、夜色中的庆会楼。每一处都从初绽的花到最深的雪，带着各自的光线、天空与故事，重绘四次。",
@@ -2160,7 +2177,7 @@
       "faq.q3": "付款、下载与退款",
       "faq.a3": "结账由 Payhip 安全处理，支持银行卡或 PayPal。付款确认后，订单页面会立即显示下载链接，并同时发送到您的邮箱。由于是数字文件，下载开始后无法退款。若下载失败或文件损坏，请联系我们，我们会重新发送文件。",
       "faq.q4": "典藏套装包含什么？",
-      "faq.a4": "典藏套装(US$12.99)包含七个主题、共 28 张：湖畔栈桥、韩屋庭院、海边灯塔、林中石桥、城山日出峰、孤树山丘和汉拿山。庆会楼银河不在其中，需单独购买；手机 9:16 套装也另行出售。",
+      "faq.a4": "典藏套装（US$12.99，原价 US$56.97）包含全部十九个桌面主题、共 76 张：泰安 新斗里海岸沙丘 · 麟蹄 院垈里 白桦林 · 抱川 鸽子囊瀑布 · 扶安 彩石江 · 南海 达朗伊村梯田 · 旌善 敏登山 芒草山脊 · 青松 注山池 · 丹阳 岛潭三峰 · 潭阳水杉林荫大道 · 顺天湾湿地 · 雪岳山 蔚山岩 · 庆会楼 · 汉拿山 · 城山日出峰 · 湖畔栈桥 · 韩屋庭院 · 海岸灯塔 · 森林石桥 · 孤树之丘。手机 9:16 套装另行出售。",
       "card.phonealt": "另有手机 9:16 套装",
       "badge.phone": "手机 9:16",
       "spec.phone": "四季 · 手机",
@@ -2197,8 +2214,9 @@
       "phone.desc.lonetreemobile": "安静草丘上的一棵树。花开、盛夏、琥珀秋色、雪原——天空占满画面上方三分之二。",
       "phone.alt": "{name} — 四季竖版手机壁纸4张",
       "phone.intro": "2160 × 3840 px 竖版壁纸。把同样的四季按锁屏、主屏纵向重绘，与 16:9 桌面版分开销售。",
-      "phone.bundle": "手机 10 个合集打包 — 共 40 张 — US$19.99",
-      "phone.bundle.alt": "韩国十处名胜的 9:16 手机壁纸 — 手机总合包",
+      "phone.bundle": "手机 19 个合集打包 — 共 76 张 — US$19.99",
+      "phone.bundle.alt": "韩国十九处名胜的 9:16 手机壁纸 — 手机总合包",
+      "phone.bundle.save": "原价 US$53.97 — 省 US$33.98（63% 优惠）",
       "phone.badge": "移动端 9:16",
       "phone.spec.ratio": "9:16 竖版",
       "phone.spec.files": "4 张 JPG",
@@ -2287,18 +2305,18 @@
       "alt.bridge": "Un puente de piedra en el bosque en cuatro estaciones",
       "alt.lonetree": "Un árbol solitario en una colina tranquila en cuatro estaciones",
       "bundle.eyebrow": "Mejor valor",
-      "bundle.title": "Pack completo: Fantasía estacional de Corea — Vol.1 (7 packs, 28 imágenes)",
-      "bundle.desc": "Vol.1 del pack completo: siete sets —veintiocho imágenes— en una sola descarga, por menos que cinco packs individuales. Suncheon Bay, Seoraksan Ulsanbawi y Gyeonghoeru Milky Way no forman parte del Vol.1 y se venden aparte.",
-      "bundle.alt": "Siete escenas otoñales del pack: un embarcadero, un patio hanok, un faro, un puente de piedra, el monte Halla, un árbol solitario y Seongsan Ilchulbong",
-      "bundle.spec": "7 packs · 28 imágenes · JPG de alta resolución",
-      "bundle.save": "Ahorra US$8.01 — 38% menos",
+      "bundle.title": "Pack completo: Fantasía estacional de Corea (19 packs, 76 imágenes)",
+      "bundle.desc": "Las diecinueve series — 76 imágenes — en una sola descarga: 19 lugares de Corea, cuatro estaciones cada uno. Precio habitual US$56.97, ahora US$12.99 (77% de descuento). Los packs 9:16 para móvil se venden por separado.",
+      "bundle.alt": "Portada del pack completo de 19 packs — diecinueve lugares de Corea en cuatro estaciones, 76 fondos de escritorio",
+      "bundle.spec": "19 packs · 76 imágenes · JPG de alta resolución",
+      "bundle.save": "Ahorra US$43.98 — 77% menos",
       "bundle.cta": "Comprar el pack en Payhip",
       "bundle.note": "Descarga inmediata en Payhip tras el pago. Los packs 9:16 para móvil se venden aparte.",
-      "bundle.exclude.title": "Incluye: 7 temas · 28 imágenes",
-      "bundle.exclude.note": "Gyeonghoeru Milky Way no está incluido: se vende por separado como pack propio. Los packs 9:16 para móvil también van aparte.",
+      "bundle.exclude.title": "Incluye: 19 temas · 76 imágenes",
+      "bundle.exclude.note": "Todos los packs de escritorio están incluidos: 19 temas, 76 imágenes. Los packs 9:16 para móvil se venden por separado.",
       "discover.eyebrow": "Descubre la colección",
       "discover.title": "Descubre la colección.",
-      "discover.desc": "Cada lugar está dibujado cuatro veces —flor de primavera, tormenta de verano, faroles de otoño, nieve de invierno— en packs de alta resolución. Elige los sets de escritorio 16:9, los packs de móvil 9:16 o los siete temas en un solo pack completo.",
+      "discover.desc": "Cada lugar está dibujado cuatro veces —flor de primavera, tormenta de verano, faroles de otoño, nieve de invierno— en packs de alta resolución. Elige los sets de escritorio 16:9, los packs de móvil 9:16 o los diecinueve temas en un solo pack completo.",
       "discover.desktop.tag": "Escritorio 16:9",
       "discover.desktop.name": "La colección de escritorio",
       "discover.desktop.desc": "Diecinueve sets, cuatro estaciones cada uno, de 3840 × 2160 a 4442 × 2500 px. Desde US$2.99 por pack.",
@@ -2307,8 +2325,8 @@
       "discover.phone.name": "La colección para móvil",
       "discover.phone.desc": "Diecinueve packs verticales de 2160 × 3840 px, cuatro estaciones cada uno. Desde US$1.99 por pack.",
       "discover.phone.cta": "Ver packs de móvil",
-      "discover.bundle.name": "El pack completo · Vol.1",
-      "discover.bundle.desc": "Siete temas, 28 imágenes en una descarga. US$12.99 — Gyeonghoeru Milky Way se vende aparte.",
+      "discover.bundle.name": "El pack completo · 19 packs",
+      "discover.bundle.desc": "Diecinueve temas, 76 imágenes en una descarga. US$12.99 — 77% de descuento.",
       "discover.bundle.cta": "Ver el pack",
       "about.title": "Momentos pequeños y quietos",
       "about.p1": "Creative MUNG crea paisajes estacionales serenos a partir de lugares reales de Corea: un embarcadero junto al lago, un patio hanok, un puente de piedra, Gyeonghoeru de noche. Cada lugar se reinventa cuatro veces, con su propia luz, su cielo y su historia, desde la primera flor hasta la nieve más profunda.",
@@ -2354,7 +2372,7 @@
       "faq.q3": "Pago, descarga y reembolsos",
       "faq.a3": "El pago lo gestiona Payhip con tarjeta o PayPal. En cuanto se confirma, el enlace de descarga aparece en la página del pedido y también llega por correo. Al ser archivos digitales, no podemos reembolsar una vez iniciada la descarga; si falla o el archivo está dañado, escríbenos y te enviamos una copia nueva.",
       "faq.q4": "¿Qué incluye el pack completo?",
-      "faq.a4": "El pack completo (US$12.99) reúne siete temas —28 imágenes—: embarcadero junto al lago, patio hanok, faro costero, puente de piedra del bosque, Seongsan Ilchulbong, colina del árbol solitario y monte Halla. Gyeonghoeru Milky Way no está incluido y se vende por separado, igual que los packs 9:16 para móvil.",
+      "faq.a4": "El pack completo (US$12.99, precio habitual US$56.97) incluye los diecinueve temas de escritorio — 76 imágenes: Duna costera de Sinduri, Taean · Bosque de abedules de Wondae-ri, Inje · Cascada Bidulginang, Pocheon · Acantilados de Chaeseokgang, Buan · Terrazas de arroz del pueblo Darangi, Namhae · Cresta de hierba plateada de Mindungsan, Jeongseon · Estanque de Jusanji, Cheongsong · Picos de Dodamsambong, Danyang · Avenida de metasecuoyas de Damyang · Humedal de Suncheon · Ulsanbawi, Seoraksan · Pabellón Gyeonghoeru · Monte Halla · Seongsan Ilchulbong · Embarcadero del lago · Patio hanok · Faro costero · Puente de piedra del bosque · Colina del árbol solitario. Los packs 9:16 para móvil se venden por separado.",
       "card.phonealt": "También en pack 9:16 para móvil",
       "badge.phone": "Móvil 9:16",
       "spec.phone": "4 estaciones · móvil",
@@ -2391,8 +2409,9 @@
       "phone.desc.lonetreemobile": "Un solo árbol en una colina tranquila, cuatro versiones —flor, pleno verano, otoño dorado y nieve— con el cielo ocupando los dos tercios superiores de la pantalla.",
       "phone.alt": "{name} — cuatro fondos verticales para móvil, uno por estación",
       "phone.intro": "Fondos verticales de 2160 × 3840 px: las mismas cuatro estaciones dibujadas en vertical para la pantalla de bloqueo o de inicio. Se vende aparte de los sets de escritorio 16:9.",
-      "phone.bundle": "Diez packs de móvil en un solo paquete — 40 fondos — US$19.99",
-      "phone.bundle.alt": "Diez lugares de Corea en fondos 9:16 — el lote de móvil",
+      "phone.bundle": "Diecinueve packs de móvil en un solo paquete — 76 fondos — US$19.99",
+      "phone.bundle.alt": "Diecinueve lugares de Corea en fondos 9:16 — el lote de móvil",
+      "phone.bundle.save": "Precio habitual US$53.97 — ahorra US$33.98 (63% de descuento)",
       "phone.badge": "Móvil 9:16",
       "phone.spec.ratio": "9:16 vertical",
       "phone.spec.files": "4 JPG",
@@ -2481,18 +2500,18 @@
       "alt.bridge": "Un pont de pierre en forêt en quatre saisons",
       "alt.lonetree": "Un arbre seul sur une colline tranquille en quatre saisons",
       "bundle.eyebrow": "Meilleur rapport qualité-prix",
-      "bundle.title": "Pack intégral : fantaisie saisonnière coréenne — Vol.1 (7 packs, 28 images)",
-      "bundle.desc": "Vol.1 du pack intégral : sept séries — vingt-huit images — en un seul téléchargement, pour moins que cinq packs séparés. Suncheon Bay, Seoraksan Ulsanbawi et Gyeonghoeru Milky Way ne font pas partie du Vol.1 et sont vendus à part.",
-      "bundle.alt": "Sept scènes d'automne du pack : un ponton, une cour hanok, un phare, un pont de pierre, le mont Halla, un arbre seul et Seongsan Ilchulbong",
-      "bundle.spec": "7 packs · 28 images · JPG haute résolution",
-      "bundle.save": "Économisez US$8.01 — 38 % de réduction",
+      "bundle.title": "Pack intégral : fantaisie saisonnière coréenne (19 packs, 76 images)",
+      "bundle.desc": "Les dix-neuf séries — 76 images — en un seul téléchargement : 19 sites de Corée, quatre saisons chacun. Prix habituel US$56.97, aujourd'hui US$12.99 (77 % de réduction). Les packs 9:16 pour mobile sont vendus à part.",
+      "bundle.alt": "Couverture du pack intégral 19 packs — dix-neuf sites de Corée en quatre saisons, 76 fonds d'écran bureau",
+      "bundle.spec": "19 packs · 76 images · JPG haute résolution",
+      "bundle.save": "Économisez US$43.98 — 77 % de réduction",
       "bundle.cta": "Obtenir le pack sur Payhip",
       "bundle.note": "Téléchargement immédiat sur Payhip après paiement. Les packs 9:16 pour mobile sont vendus à part.",
-      "bundle.exclude.title": "Contenu : 7 thèmes · 28 images",
-      "bundle.exclude.note": "Gyeonghoeru Milky Way n'est pas inclus dans le pack — il est vendu séparément. Les packs 9:16 pour mobile sont également à part.",
+      "bundle.exclude.title": "Contenu : 19 thèmes · 76 images",
+      "bundle.exclude.note": "Tous les packs bureau sont inclus : 19 thèmes, 76 images. Les packs 9:16 pour mobile sont vendus à part.",
       "discover.eyebrow": "Découvrir la collection",
       "discover.title": "Découvrez la collection.",
-      "discover.desc": "Chaque lieu est dessiné quatre fois — fleurs de printemps, orage d'été, lanternes d'automne, neige d'hiver — en packs haute résolution. Choisissez les séries bureau 16:9, les packs mobile 9:16, ou les sept thèmes réunis dans le pack intégral.",
+      "discover.desc": "Chaque lieu est dessiné quatre fois — fleurs de printemps, orage d'été, lanternes d'automne, neige d'hiver — en packs haute résolution. Choisissez les séries bureau 16:9, les packs mobile 9:16, ou les dix-neuf thèmes réunis dans le pack intégral.",
       "discover.desktop.tag": "Bureau 16:9",
       "discover.desktop.name": "La collection bureau",
       "discover.desktop.desc": "Dix-neuf séries, quatre saisons chacune, de 3840 × 2160 à 4442 × 2500 px. À partir de US$2.99 le pack.",
@@ -2501,8 +2520,8 @@
       "discover.phone.name": "La collection mobile",
       "discover.phone.desc": "Dix-neuf packs verticaux de 2160 × 3840 px, quatre saisons chacun. À partir de US$1.99 le pack.",
       "discover.phone.cta": "Voir les packs mobile",
-      "discover.bundle.name": "Le pack intégral · Vol.1",
-      "discover.bundle.desc": "Sept thèmes, 28 images en un téléchargement. US$12.99 — Gyeonghoeru Milky Way vendu à part.",
+      "discover.bundle.name": "Le pack intégral · 19 packs",
+      "discover.bundle.desc": "Dix-neuf thèmes, 76 images en un téléchargement. US$12.99 — 77 % de réduction.",
       "discover.bundle.cta": "Voir le pack",
       "about.title": "De petits instants immobiles",
       "about.p1": "Creative MUNG crée des paysages saisonniers apaisés à partir de lieux réels de Corée : un ponton au bord du lac, une cour hanok, un pont de pierre, Gyeonghoeru la nuit. Chaque lieu est réimaginé quatre fois, avec sa lumière, son ciel et son histoire, de la première floraison à la neige la plus profonde.",
@@ -2548,7 +2567,7 @@
       "faq.q3": "Paiement, téléchargement et remboursement",
       "faq.a3": "Le paiement est géré par Payhip, par carte ou PayPal. Dès la confirmation, le lien de téléchargement s'affiche sur la page de commande et vous est envoyé par e-mail. S'agissant de fichiers numériques, aucun remboursement n'est possible une fois le téléchargement commencé ; si un fichier ne se télécharge pas ou est endommagé, écrivez-nous et nous vous enverrons une nouvelle copie.",
       "faq.q4": "Que contient le pack intégral ?",
-      "faq.a4": "Le pack intégral (US$12.99) réunit sept thèmes — 28 images : ponton du lac, cour hanok, phare côtier, pont de pierre en forêt, Seongsan Ilchulbong, colline de l'arbre seul et mont Halla. Gyeonghoeru Milky Way n'est pas inclus et se vend séparément, comme les packs 9:16 pour mobile.",
+      "faq.a4": "Le pack intégral (US$12.99, prix habituel US$56.97) réunit les dix-neuf thèmes bureau — 76 images : Dune côtière de Sinduri, Taean · Forêt de bouleaux de Wondae-ri, Inje · Cascade Bidulginang, Pocheon · Falaises de Chaeseokgang, Buan · Rizières en terrasses du village Darangi, Namhae · Crête d'herbe argentée du Mindungsan, Jeongseon · Étang de Jusanji, Cheongsong · Pics de Dodamsambong, Danyang · Allée de métaséquoias de Damyang · Marais de Suncheon · Ulsanbawi, Seoraksan · Pavillon Gyeonghoeru · Mont Halla · Seongsan Ilchulbong · Ponton du lac · Cour hanok · Phare côtier · Pont de pierre en forêt · Colline de l'arbre seul. Les packs 9:16 pour mobile sont vendus à part.",
       "card.phonealt": "Aussi en pack 9:16 pour mobile",
       "badge.phone": "Mobile 9:16",
       "spec.phone": "4 saisons · mobile",
@@ -2585,8 +2604,9 @@
       "phone.desc.lonetreemobile": "Un arbre seul sur une colline paisible, quatre versions — floraison, plein été, automne doré et neige — le ciel occupant les deux tiers supérieurs de l'écran.",
       "phone.alt": "{name} — quatre fonds verticaux pour mobile, un par saison",
       "phone.intro": "Des fonds verticaux en 2160 × 3840 px : les mêmes quatre saisons redessinées à la verticale pour l'écran de verrouillage ou d'accueil. Vendu séparément des séries bureau 16:9.",
-      "phone.bundle": "Dix packs mobiles en un seul lot — 40 fonds — 19,99 $US",
-      "phone.bundle.alt": "Dix sites coréens en fonds 9:16 — le lot mobile",
+      "phone.bundle": "Dix-neuf packs mobiles en un seul lot — 76 fonds — 19,99 $US",
+      "phone.bundle.alt": "Dix-neuf sites coréens en fonds 9:16 — le lot mobile",
+      "phone.bundle.save": "Prix habituel 53,97 $US — économisez 33,98 $US (63 % de réduction)",
       "phone.badge": "Mobile 9:16",
       "phone.spec.ratio": "9:16 vertical",
       "phone.spec.files": "4 JPG",
@@ -3338,9 +3358,9 @@
       '19CIZ': ['[Mobile 9:16] Forest Stone Bridge', 'mobile'],
       '7JWiV': ['[Mobile 9:16] Lone Tree Hill', 'mobile'],
       /* master bundle */
-      'WdvU5': ['Korean Seasonal Fantasy Master Bundle — Vol.1 (7 Packs, 28 Images)', 'bundle'],
+      'WdvU5': ['Korean Seasonal Fantasy Master Bundle (19 Packs, 76 Images)', 'bundle'],
       /* mobile master bundle */
-      'h1ATj': ['Korean Seasonal Fantasy — Mobile Master Bundle (10 Packs, 40 Images)', 'mobile_bundle']
+      'h1ATj': ['Korean Seasonal Fantasy — Mobile Master Bundle (19 Packs, 76 Images)', 'mobile_bundle']
     };
 
     function locationOf(a){
