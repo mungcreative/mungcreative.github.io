@@ -1469,7 +1469,7 @@
         </p>
       </div>
       <div class="lb-buy">
-        <span class="lb-price">US$3.00</span>
+        <span class="lb-price" id="lbPrice">US$2.99</span>
         <a class="btn btn-solid" id="lbBuy" data-ga-location="lightbox" href="#" target="_blank" rel="noopener"><span data-i18n="lb.buy">Buy on Payhip</span> <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -3214,6 +3214,7 @@
     var seasonEl= document.getElementById('lbSeason');
     var ratioEl = document.getElementById('lbRatio');
     var pxEl    = document.getElementById('lbPx');
+    var priceEl = document.getElementById('lbPrice');
     var buyEl   = document.getElementById('lbBuy');
     var counter = document.getElementById('lbCounter');
     var tabs    = Array.prototype.slice.call(lb.querySelectorAll('.lb-tab'));
@@ -3281,6 +3282,7 @@
       seasonEl.textContent = seasonName;
       ratioEl.textContent = state.ratio;
       pxEl.textContent = state.px + ' px';
+      if (priceEl && state.price) priceEl.textContent = state.price;
       buyEl.setAttribute('href', state.buy);
       counter.textContent = (SEASONS.indexOf(state.season) + 1) + ' / ' + SEASONS.length;
       tabs.forEach(function(tab){
@@ -3310,11 +3312,16 @@
     function open(btn){
       if (closeTimer){ clearTimeout(closeTimer); closeTimer = null; }
       var pack = btn.getAttribute('data-pack');
+      var price = '';
+      var cardEl = btn.closest('.card');
+      if (cardEl){ var pEl = cardEl.querySelector('.price'); if (pEl) price = pEl.textContent.trim(); }
+      else { var rowEl = btn.closest('.phone-row'); if (rowEl){ var qEl = rowEl.querySelector('.phone-price'); if (qEl) price = qEl.textContent.trim(); } }
       state = {
         pack: pack,
         dir: btn.getAttribute('data-dir'),
         ratio: btn.getAttribute('data-ratio'),
         px: btn.getAttribute('data-px'),
+        price: price,
         buy: btn.getAttribute('data-buy'),
         season: seasonMemory[pack] || btn.getAttribute('data-season') || 'spring'
       };
