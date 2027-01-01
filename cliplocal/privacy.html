@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipLocal — Privacy Policy / 개인정보처리방침</title>
+<meta name="description" content="ClipLocal Privacy Policy: no server, local-only storage, your own Notion token. Includes the Chrome Web Store Limited Use statement.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/icon128.png">
+<link rel="stylesheet" href="assets/legal.css">
+</head>
+<body>
+
+<header class="lnav">
+  <div class="lnav-inner">
+    <a class="brand" href="index.html" aria-label="ClipLocal">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#7c8cff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#3dd6f5"/></linearGradient></defs>
+        <rect width="32" height="32" rx="9" fill="url(#lg)"/>
+        <rect x="8" y="7" width="12" height="15" rx="2.5" fill="#08101f" opacity=".85"/>
+        <rect x="13" y="11" width="11" height="14" rx="2.5" fill="#fff"/>
+        <path d="M16 15.5h5M16 18.5h5M16 21.5h3" stroke="#7c8cff" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      ClipLocal
+    </a>
+    <nav class="lnav-links" aria-label="Legal">
+      <a href="index.html" data-ui="home">Home</a>
+      <a href="privacy.html" class="on" aria-current="page" data-ui="privacy">Privacy</a>
+      <a href="refund.html" data-ui="refund">Refund policy</a>
+      <a href="terms.html" data-ui="terms">Terms</a>
+    </nav>
+    <div class="lnav-actions">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-doc-lang="en" class="active" aria-pressed="true">EN</button>
+        <button type="button" data-doc-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeToggle" data-ui-aria="theme" aria-label="Toggle light or dark theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="doc-wrap">
+
+<!-- ============================== ENGLISH ============================== -->
+<article class="doc" data-lang-block="en" lang="en">
+  <h1>ClipLocal Privacy Policy</h1>
+  <p class="doc-meta">Last updated: January 1, 2027</p>
+  <p class="doc-op">Operated by Creative MUNG · Contact: <a href="mailto:creativemung.cs@gmail.com">creativemung.cs@gmail.com</a></p>
+
+  <div class="callout">
+    <p><strong>The short version:</strong> ClipLocal has no server and no account. Everything it stores stays in your browser's local extension storage on this device. Clipped pages go only to your own Notion workspace, using the integration token you supply. A license key goes only to Polar to confirm your purchase. There are no analytics, no ads, no tracking, and no one reads your data.</p>
+  </div>
+
+  <p>ClipLocal ("ClipLocal", "we", "us") is a Chrome extension that saves web pages you choose to clip into your own Notion workspace. It is operated by Creative MUNG ("the developer"), contactable at <a href="mailto:creativemung.cs@gmail.com">creativemung.cs@gmail.com</a>.</p>
+  <p>We designed ClipLocal so that we do not need to receive your data at all. We do not run a server, we do not ask you to create an account, and we do not use analytics or advertising.</p>
+
+  <h2 id="en-1">1. What ClipLocal processes on your device</h2>
+  <p>ClipLocal processes the following only when you act (click the toolbar icon and choose to extract, save, or copy a clip):</p>
+  <ul>
+    <li><strong>Page content of the active tab</strong> — the title, URL, and main text of the page you are viewing, read from the page as your browser has already rendered it.</li>
+    <li><strong>Your Notion integration token</strong> — the Internal Integration token you paste into the extension settings.</li>
+    <li><strong>Your preferences</strong> — chosen database, property mapping, default status/tags, language and theme.</li>
+    <li><strong>Clip history</strong> — a local list of your recent clips (title, URL, status, tags, time, and whether the clip was saved to Notion or copied to the clipboard).</li>
+    <li><strong>License information</strong> — if you purchase a lifetime license, your license key and a device activation ID.</li>
+  </ul>
+  <p>All of the above is stored <strong>only in your browser's local extension storage</strong> (<code>chrome.storage.local</code>) on this device. It is not transmitted to us, because there is no ClipLocal server to transmit it to.</p>
+
+  <h2 id="en-2">2. Where your data is sent</h2>
+  <ul>
+    <li><strong>To Notion.</strong> When you press "Save to Notion", the page content you reviewed, together with the properties and tags you chose, is sent directly from your browser to Notion's public API (<code>https://api.notion.com</code>) using the integration token you supplied, in order to create a page in the database you selected. Notion's handling of that data is governed by Notion's own privacy policy. ClipLocal requests only the access required to insert pages and read the database schema you shared.</li>
+    <li><strong>To Polar (only when you buy or activate a license).</strong> If you enter a license key, ClipLocal sends the key and our public organization identifier to Polar (<code>https://api.polar.sh</code>) to confirm that the key is valid. Purchases are handled by Polar as merchant of record; Polar collects your email address and payment details under Polar's privacy policy. We receive only the information needed to support your license (for example, your license key and order confirmation).</li>
+    <li><strong>Nowhere else.</strong> ClipLocal contains no analytics, no telemetry, no crash reporting, no advertising SDK, and no other third-party network endpoint. The extension loads no remote code.</li>
+  </ul>
+
+  <h2 id="en-3">3. What we never do</h2>
+  <ul>
+    <li>We do not collect, receive, or store the pages you clip.</li>
+    <li>We do not sell, rent, or share your information with anyone.</li>
+    <li>We do not use your information for advertising, profiling, or creditworthiness purposes.</li>
+    <li>We do not read or transfer pages in your other tabs, and we do not collect your browsing history. The page is read only after you invoke ClipLocal on the tab you are viewing.</li>
+    <li>No human (including the developer) reads your page content or your token.</li>
+  </ul>
+
+  <h2 id="en-4">4. Google API Services User Data Policy and Limited Use</h2>
+  <p>ClipLocal's use of information is limited to the single purpose described above: saving the web page you are currently viewing into your own Notion database.</p>
+  <div class="quote">
+    <p>"The use of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements."</p>
+    <p>"The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements."</p>
+  </div>
+  <p>In line with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" rel="noopener" target="_blank">Chrome Web Store Limited Use requirements</a> and the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener" target="_blank">Google API Services User Data Policy</a>, ClipLocal:</p>
+  <ul>
+    <li>uses information only for the single purpose described in this policy;</li>
+    <li>does not use or transfer user data for advertising, including retargeting or personalized advertising;</li>
+    <li>does not sell user data, and does not transfer it to third parties except where necessary to provide or improve the single purpose (page content goes only to the Notion workspace you choose, with your own token; a license key goes only to Polar to validate a purchase) or as required by law;</li>
+    <li>does not use or transfer user data to determine creditworthiness or for lending purposes;</li>
+    <li>does not allow humans to read user data, except with your explicit consent for specific content or as required by law.</li>
+  </ul>
+
+  <h2 id="en-5">5. Your choices, retention and deletion</h2>
+  <ul>
+    <li><strong>Token and settings:</strong> clear them at any time in the extension's Settings by choosing "Disconnect &amp; clear local data", or by removing the extension. Uninstalling ClipLocal deletes its local storage.</li>
+    <li><strong>History:</strong> clear individual clips or the whole local history in the side panel.</li>
+    <li><strong>Notion pages:</strong> pages already created remain in your Notion workspace and are managed there by you.</li>
+    <li>Because we do not hold any account or server-side data about you, there is no separate data request to make — nothing is retained by us.</li>
+    <li>For purchase records (email, receipt), please contact Polar as the merchant of record; we will help where we can.</li>
+  </ul>
+
+  <h2 id="en-6">6. Children's privacy</h2>
+  <p>ClipLocal is not directed to children under 13 (or under 16 where applicable) and we do not knowingly process their personal information.</p>
+
+  <h2 id="en-7">7. Changes to this policy</h2>
+  <p>If we change how ClipLocal handles data, we will update this page and change the "Last updated" date. If the change is material (for example, if a future version adds an optional cloud feature), we will announce it in the extension's release notes before it takes effect.</p>
+
+  <h2 id="en-8">8. Contact</h2>
+  <p>Creative MUNG — <a href="mailto:creativemung.cs@gmail.com">creativemung.cs@gmail.com</a></p>
+  <p class="note">ClipLocal is an independent product and is not affiliated with or endorsed by Notion Labs, Inc. "Notion" is a trademark of Notion Labs, Inc. and is used only to describe compatibility.</p>
+</article>
+
+<!-- ============================== 한국어 ============================== -->
+<article class="doc" data-lang-block="ko" lang="ko" hidden>
+  <h1>ClipLocal 개인정보처리방침 <span class="doc-meta" style="display:inline;font-weight:600">(한국어 요약)</span></h1>
+  <p class="doc-meta">최종 업데이트: 2027년 1월 1일</p>
+  <p class="doc-op">운영자: Creative MUNG · 문의: <a href="mailto:creativemung.cs@gmail.com">creativemung.cs@gmail.com</a></p>
+
+  <div class="callout">
+    <p><strong>한 줄 요지:</strong> ClipLocal에는 서버도 계정도 없습니다. 저장되는 모든 것은 이 기기의 Chrome 확장 프로그램 로컬 저장소에만 머물고, 저희에게 전송되지 않습니다. 클리핑한 페이지는 직접 넣은 연동 토큰으로 내 노션 워크스페이스에만, 라이선스 키는 구매 확인을 위해 Polar에만 전송됩니다. 분석·광고·추적은 없고, 누구도 내용을 열람하지 않습니다.</p>
+  </div>
+
+  <p>이 문서는 위 영문 원문의 한국어 요약입니다. 문장이 서로 다르게 해석될 경우 영문 원문이 우선합니다. 이 페이지는 영문과 한국어를 모두 제공하며, 상단의 EN / 한국어 버튼으로 전환할 수 있습니다.</p>
+
+  <h2 id="ko-1">1. 기기에서 처리하는 정보</h2>
+  <p>ClipLocal은 사용자가 동작할 때(툴바 아이콘을 클릭해 추출·저장·복사를 선택할 때)에만 다음 정보를 처리합니다.</p>
+  <ul>
+    <li><strong>현재 활성 탭의 페이지 내용</strong> — 보고 있는 페이지의 제목, URL, 본문. 크롬이 이미 화면에 렌더링해 둔 그대로 읽습니다.</li>
+    <li><strong>노션 연동 토큰</strong> — 확장 설정에 직접 붙여넣은 Internal Integration 토큰.</li>
+    <li><strong>설정</strong> — 선택한 데이터베이스, 속성 매핑, 기본 상태·태그, 언어, 테마.</li>
+    <li><strong>클립 기록</strong> — 최근 클립의 제목·URL·상태·태그·시각과 노션에 저장됐는지 클립보드로 복사됐는지 여부.</li>
+    <li><strong>라이선스 정보</strong> — 평생 라이선스를 구매한 경우 라이선스 키와 기기 활성화 ID.</li>
+  </ul>
+  <p>위 정보는 모두 <strong>이 기기의 브라우저 로컬 확장 저장소</strong>(<code>chrome.storage.local</code>)에만 저장됩니다. 전송받을 ClipLocal 서버가 아예 없으므로 저희에게 전송되지 않습니다.</p>
+
+  <h2 id="ko-2">2. 정보가 전송되는 곳</h2>
+  <ul>
+    <li><strong>Notion</strong> — "노션에 저장"을 누를 때만, 검토한 페이지 내용과 선택한 속성·태그를 직접 넣은 연동 토큰으로 <code>https://api.notion.com</code>에 브라우저에서 곧바로 전송해 선택한 데이터베이스에 페이지를 만듭니다. 그 데이터의 처리는 노션의 개인정보처리방침을 따릅니다. ClipLocal은 페이지 생성과 공유한 데이터베이스 스키마 조회에 필요한 접근만 요청합니다.</li>
+    <li><strong>Polar (라이선스를 구매·활성화할 때만)</strong> — 라이선스 키를 입력하면 키와 공개 organization id를 <code>https://api.polar.sh</code>에 보내 유효성을 확인합니다. 구매는 판매 대행사(Merchant of Record) Polar가 처리하며, Polar는 자체 개인정보처리방침에 따라 이메일 주소와 결제 정보를 수집합니다. 저희는 라이선스 지원에 필요한 정보(예: 라이선스 키, 주문 확인)만 받습니다.</li>
+    <li><strong>그 밖의 곳은 없습니다.</strong> 분석, 원격 측정, 오류 보고, 광고 SDK, 기타 제3자 통신 엔드포인트가 없으며 원격 코드를 불러오지 않습니다.</li>
+  </ul>
+
+  <h2 id="ko-3">3. 하지 않는 일</h2>
+  <ul>
+    <li>클리핑한 페이지를 수집·수신·보관하지 않습니다.</li>
+    <li>이용 정보를 판매·임대·공유하지 않습니다.</li>
+    <li>광고·프로파일링·신용평가 목적으로 사용하지 않습니다.</li>
+    <li>다른 탭의 페이지를 읽거나 전송하지 않고, 방문 기록을 수집하지 않습니다. 페이지는 보고 있는 탭에서 ClipLocal을 실행했을 때만 읽습니다.</li>
+    <li>개발자를 포함한 어떤 사람도 페이지 내용이나 토큰을 열람하지 않습니다.</li>
+  </ul>
+
+  <h2 id="ko-4">4. Google API Services User Data Policy 및 Limited Use</h2>
+  <p>ClipLocal의 정보 이용은 위에 설명한 단일 목적(보고 있는 웹 페이지를 내 노션 데이터베이스에 저장)으로 제한됩니다. 아래 두 문장이 원문입니다.</p>
+  <div class="quote">
+    <p>"The use of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements."</p>
+    <p>"The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements."</p>
+  </div>
+  <p>ClipLocal은 Chrome 웹 스토어 Limited Use 요구사항과 Google API Services User Data Policy에 따라 다음과 같이 동작합니다.</p>
+  <ul>
+    <li>정보를 이 방침에 적힌 단일 목적으로만 이용합니다.</li>
+    <li>광고(리타기팅·맞춤 광고 포함)를 위해 사용자 데이터를 이용하거나 전송하지 않습니다.</li>
+    <li>사용자 데이터를 판매하지 않으며, 단일 목적 제공·개선에 필요한 경우(페이지 내용은 내가 고른 노션 워크스페이스에 내 토큰으로만, 라이선스 키는 구매 확인을 위해 Polar에만) 또는 법령이 요구하는 경우를 제외하고 제3자에게 전송하지 않습니다.</li>
+    <li>신용평가·대출 목적으로 사용자 데이터를 이용하거나 전송하지 않습니다.</li>
+    <li>특정 콘텐츠에 대한 명시적 동의가 있거나 법령이 요구하는 경우를 제외하고 사람이 사용자 데이터를 읽지 않습니다.</li>
+  </ul>
+
+  <h2 id="ko-5">5. 선택·보관·삭제</h2>
+  <ul>
+    <li><strong>토큰과 설정:</strong> 확장 설정의 "연결 해제 및 로컬 데이터 삭제"를 누르거나 확장을 제거하면 언제든 지워집니다. ClipLocal을 제거하면 로컬 저장소가 삭제됩니다.</li>
+    <li><strong>기록:</strong> 사이드 패널에서 개별 클립이나 전체 로컬 기록을 지울 수 있습니다.</li>
+    <li><strong>노션 페이지:</strong> 이미 만든 페이지는 내 노션 워크스페이스에 남아 직접 관리합니다.</li>
+    <li>저희가 보관하는 계정 정보나 서버 데이터가 없으므로 별도로 요청할 데이터가 없습니다. 저희 쪽에 보관되는 것은 없습니다.</li>
+    <li>구매 기록(이메일, 영수증)은 판매 대행사 Polar에 문의해 주세요. 저희가 도울 수 있는 부분은 함께 도와드립니다.</li>
+  </ul>
+
+  <h2 id="ko-6">6. 아동의 개인정보</h2>
+  <p>ClipLocal은 만 13세 미만(해당 지역에서는 16세 미만) 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 처리하지 않습니다.</p>
+
+  <h2 id="ko-7">7. 방침의 변경</h2>
+  <p>ClipLocal의 데이터 처리 방식이 바뀌면 이 페이지를 갱신하고 "최종 업데이트" 날짜를 변경합니다. 중요한 변경(예: 향후 버전에 선택적 클라우드 기능 추가)은 효력이 발생하기 전에 확장 프로그램 릴리스 노트에서 알립니다.</p>
+
+  <h2 id="ko-8">8. 문의</h2>
+  <p>Creative MUNG — <a href="mailto:creativemung.cs@gmail.com">creativemung.cs@gmail.com</a></p>
+  <p class="note">ClipLocal은 독립 제품이며 Notion Labs, Inc.와 제휴하거나 그 보증을 받지 않았습니다. "Notion"은 Notion Labs, Inc.의 상표이며 호환성 설명 목적으로만 사용합니다.</p>
+</article>
+
+</main>
+
+<footer class="lfoot">
+  <div class="lfoot-inner">
+    <div class="lfoot-links">
+      <a href="index.html" data-ui="home">Home</a>
+      <a href="privacy.html" data-ui="privacy">Privacy</a>
+      <a href="refund.html" data-ui="refund">Refund policy</a>
+      <a href="terms.html" data-ui="terms">Terms</a>
+      <a href="mailto:creativemung.cs@gmail.com" data-ui="support">Support</a>
+    </div>
+    <div data-ui="disclaimer">ClipLocal is an independent product and is not affiliated with or endorsed by Notion Labs, Inc.</div>
+    <div data-ui="copy">© 2027 Creative MUNG · ClipLocal v0.1.0 · Contact: creativemung.cs@gmail.com</div>
+  </div>
+</footer>
+
+<script src="assets/legal.js"></script>
+</body>
+</html>

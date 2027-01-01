@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipLocal — A local-first Notion web clipper</title>
+<meta name="description" content="ClipLocal saves the page Chrome has already rendered straight into your own Notion database — logged-in pages included. No server, local token only. Free plan, lifetime $14.99 regular, $9.99 at launch. Launching soon on the Chrome Web Store.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/icon128.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClipLocal — A local-first Notion web clipper">
+<meta property="og:description" content="Save the page you're actually looking at — into Notion. Local extraction, your own token, no ClipLocal server. Launching soon on the Chrome Web Store.">
+<meta property="og:image" content="https://mungcreative.github.io/cliplocal/assets/og-image.png">
+<meta property="og:url" content="https://mungcreative.github.io/cliplocal/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b13">
+<style>
+  /* ============ tokens ============ */
+  :root{
+    --bg:#070b13; --bg-soft:#0b1220; --surface:#0f172a; --surface-2:#131d33; --surface-3:#1a2540;
+    --border:#22304d; --border-strong:#33456d;
+    --text:#eef2fb; --muted:#9aa8c2; --faint:#6b7a96;
+    --accent:#7c8cff; --accent-2:#3dd6f5; --accent-3:#b07cff;
+    --chip-bg:rgba(124,140,255,.16); --chip-text:#b9c3ff;
+    --grad:linear-gradient(120deg,#7c8cff 0%,#a78bfa 45%,#3dd6f5 100%);
+    --good:#34d399; --warn:#fbbf24; --bad:#fb7185;
+    --good-bg:rgba(52,211,153,.10); --bad-bg:rgba(251,113,133,.10); --warn-bg:rgba(251,191,36,.10); --info-bg:rgba(124,140,255,.10);
+    --card-shadow:0 14px 44px rgba(0,0,0,.38);
+    --radius:18px;
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Liberation Sans","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Noto Sans Mono CJK KR","Liberation Mono",monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f6fb; --bg-soft:#eaeff8; --surface:#ffffff; --surface-2:#f4f7fd; --surface-3:#e8eef9;
+    --border:#d8e0ef; --border-strong:#b9c7de;
+    --text:#0d1526; --muted:#4e5d79; --faint:#7c89a3;
+    --accent:#4f5bd5; --accent-2:#0891b2; --accent-3:#7c3aed;
+    --chip-bg:rgba(79,91,213,.12); --chip-text:#3d49b8;
+    --good:#059669; --warn:#b45309; --bad:#e11d48;
+    --good-bg:rgba(5,150,105,.10); --bad-bg:rgba(225,29,72,.08); --warn-bg:rgba(180,83,9,.10); --info-bg:rgba(79,91,213,.08);
+    --card-shadow:0 12px 34px rgba(15,23,42,.09);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  ::selection{background:rgba(124,140,255,.35)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  html[data-theme="light"] .grad{background:linear-gradient(120deg,#4f46e5 0%,#7c3aed 50%,#0e7490 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  html[lang="ko"] h1, html[lang="ko"] .sec-title, html[lang="ko"] .cta-card h2, html[lang="ko"] .sample-title, html[lang="ko"] .price .amount b{word-break:keep-all}
+  html[lang="ko"] body{word-break:keep-all}
+  html[lang="ko"] .sec-kicker{letter-spacing:.04em;text-transform:none}
+  code{font-family:var(--mono);font-size:.88em;background:var(--surface-3);border:1px solid var(--border);padding:1px 6px;border-radius:6px}
+  section{scroll-margin-top:84px}
+
+  /* ============ nav ============ */
+  .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 82%, transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.02em;font-size:18px}
+  .brand svg{width:30px;height:30px;flex:none}
+  .brand .mock{font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:999px;border:1px solid var(--border-strong);color:var(--muted)}
+  .nav-links{display:flex;gap:20px;margin-left:8px}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500}
+  .nav-links a:hover{color:var(--text)}
+  .nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:2px;background:var(--surface)}
+  .seg button{border:0;background:transparent;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+  .seg button.active{background:var(--surface-3);color:var(--text)}
+  .icon-btn{width:34px;height:34px;border-radius:999px;border:1px solid var(--border);background:var(--surface);cursor:pointer;display:grid;place-items:center;color:var(--muted)}
+  .icon-btn:hover{color:var(--text);border-color:var(--border-strong)}
+  .icon-btn svg{width:16px;height:16px}
+  html[data-theme="dark"] .ic-sun{display:none}
+  html[data-theme="light"] .ic-moon{display:none}
+
+  /* ============ buttons ============ */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease, background .12s ease;white-space:nowrap}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--grad);color:#08101f;box-shadow:0 8px 26px rgba(124,140,255,.35)}
+  html[data-theme="light"] .btn-primary{color:#fff}
+  .btn-primary:hover{box-shadow:0 10px 32px rgba(124,140,255,.5)}
+  .btn-ghost{background:var(--surface);border-color:var(--border);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--border-strong)}
+  .btn-sm{padding:8px 14px;font-size:13px;border-radius:10px}
+  .btn-block{width:100%}
+  .btn[disabled]{opacity:.6;cursor:default}
+  .btn.cws-btn[disabled]{opacity:.84;cursor:default}
+  .btn.cws-btn[disabled]:hover{box-shadow:0 8px 26px rgba(124,140,255,.22)}
+  .demo-note{display:flex;gap:8px;align-items:flex-start;margin:-18px 0 30px;font-size:13px;color:var(--faint);line-height:1.55;max-width:780px}
+  .demo-note b{color:var(--muted);font-weight:700}
+  .foot-note a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  .foot-note a:hover{color:var(--text)}
+
+  /* ============ hero ============ */
+  .hero{position:relative;overflow:hidden;padding:78px 0 64px}
+  .hero::before{content:"";position:absolute;inset:-30% -10% auto;height:720px;background:
+    radial-gradient(600px 380px at 18% 20%, rgba(124,140,255,.30), transparent 65%),
+    radial-gradient(520px 340px at 82% 8%, rgba(61,214,245,.20), transparent 62%),
+    radial-gradient(460px 300px at 60% 60%, rgba(176,124,255,.14), transparent 65%);
+    filter:blur(10px);pointer-events:none}
+  html[data-theme="light"] .hero::before{opacity:.55}
+  .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);font-size:13px;font-weight:600;color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.15)}
+  .badge .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+  .hero h1{font-size:clamp(2.25rem,4.3vw,3.7rem);line-height:1.07;letter-spacing:-.03em;margin:22px 0 18px;font-weight:800}
+  .hero .lead{font-size:17.5px;color:var(--muted);max-width:620px;margin:0 0 26px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-note{font-size:12.5px;color:var(--faint);margin-top:12px}
+  .trust{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .trust li{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted);font-weight:500}
+  .trust svg{width:15px;height:15px;color:var(--good);flex:none}
+
+  /* hero visual */
+  .hero-visual{position:relative;min-height:380px}
+  .hv-card{position:relative;background:var(--surface);border:1px solid var(--border-strong);border-radius:20px;box-shadow:var(--card-shadow);padding:20px}
+  .hv-head{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px}
+  .hv-head svg{width:22px;height:22px}
+  .hv-pill{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--good);background:var(--good-bg);border:1px solid rgba(52,211,153,.35);border-radius:999px;padding:3px 9px}
+  .hv-title{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:16px 0 10px}
+  .hv-chips{display:flex;gap:6px;margin-bottom:14px}
+  .hv-chips span{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--chip-text)}
+  .hv-lines{display:grid;gap:8px;margin-bottom:18px}
+  .hv-lines i{display:block;height:9px;border-radius:6px;background:var(--surface-3)}
+  .hv-lines i:nth-child(1){width:100%}.hv-lines i:nth-child(2){width:92%}.hv-lines i:nth-child(3){width:78%}.hv-lines i:nth-child(4){width:56%}
+  .hv-save{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:9px 14px;border-radius:10px;background:var(--grad);color:#08101f}
+  html[data-theme="light"] .hv-save{color:#fff}
+  .hv-float{position:absolute;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:9px 13px;border-radius:12px;background:var(--surface);border:1px solid var(--border-strong);box-shadow:0 12px 30px rgba(0,0,0,.28);white-space:nowrap}
+  .hv-f1{top:-22px;right:-6px;color:var(--good)}
+  .hv-f2{bottom:14px;left:-30px;color:var(--warn)}
+  .hv-f3{right:-14px;bottom:-22px;color:var(--muted)}
+  html[data-theme="light"] .hv-float{box-shadow:0 10px 24px rgba(15,23,42,.12)}
+
+  /* ============ sections ============ */
+  .section{padding:74px 0;border-top:1px solid var(--border)}
+  .sec-kicker{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  .sec-title{font-size:clamp(1.7rem,2.9vw,2.5rem);letter-spacing:-.025em;line-height:1.16;margin:0 0 14px;font-weight:800}
+  .sec-lead{color:var(--muted);font-size:16.5px;max-width:700px;margin:0 0 34px}
+
+  /* pains */
+  .pain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .pain{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px}
+  .pain .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--bad-bg);color:var(--bad);border:1px solid rgba(251,113,133,.3)}
+  .pain h3{margin:4px 0 0;font-size:18px;letter-spacing:-.01em}
+  .pain p{margin:0;color:var(--muted);font-size:14.5px}
+  .pain .tag{margin-top:auto;padding-top:12px;font-size:12.5px;font-weight:700;color:var(--good);display:flex;align-items:center;gap:6px}
+  .pain .tag::before{content:"→"}
+
+  /* ============ demo ============ */
+  .demo-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(370px,.86fr);gap:22px;align-items:start}
+  .demo-grid>*{min-width:0}
+  .panel,.browser{min-width:0;max-width:100%}
+  .browser{border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);overflow:hidden;box-shadow:var(--card-shadow)}
+  .browser-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+  .dots{display:flex;gap:6px}
+  .dots i{width:10px;height:10px;border-radius:50%;background:var(--border-strong)}
+  .dots i:nth-child(1){background:#fb7185}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#34d399}
+  .urlbar{flex:1;display:flex;align-items:center;gap:8px;background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:6px 11px;font-size:12.5px;color:var(--muted);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .urlbar svg{width:12px;height:12px;flex:none;color:var(--good)}
+  .sample-switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .sample-switch .lbl{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .seg-pill{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:3px;background:var(--surface)}
+  .seg-pill button{border:0;background:transparent;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+  .seg-pill button.active{background:var(--grad);color:#08101f}
+  html[data-theme="light"] .seg-pill button.active{color:#fff}
+  .sample-page{padding:26px 30px 24px}
+  .ribbon{display:none;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:10px;background:var(--warn-bg);border:1px solid rgba(251,191,36,.35);color:var(--warn);margin-bottom:18px}
+  .ribbon.show{display:flex}
+  .site-row{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+  .site-row .site-dot{width:18px;height:18px;border-radius:5px;background:var(--grad);display:inline-block}
+  .sample-title{font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.22;letter-spacing:-.02em;margin:10px 0 8px;font-weight:800}
+  .sample-meta{font-size:12.5px;color:var(--faint);margin-bottom:18px}
+  .sample-body p{margin:0 0 14px;font-size:15px;color:var(--text);opacity:.92}
+  .sample-body blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 10px 10px 0;font-size:15.5px;font-weight:600}
+  .sample-body ul{margin:12px 0 16px;padding-left:20px}
+  .sample-body li{margin:5px 0;font-size:14.5px;color:var(--text);opacity:.92}
+  .sample-jp{font-size:14px;color:var(--muted);border-top:1px dashed var(--border);padding-top:12px;margin-top:4px}
+  .official-note{display:flex;gap:10px;align-items:flex-start;margin:0 30px 26px;padding:12px 14px;border-radius:12px;background:var(--bad-bg);border:1px solid rgba(251,113,133,.28);font-size:13px;color:var(--bad);font-weight:600;line-height:1.45}
+  .official-note svg{width:16px;height:16px;flex:none;margin-top:2px}
+
+  /* panel */
+  .panel{border-radius:var(--radius);border:1px solid var(--border-strong);background:var(--surface);box-shadow:var(--card-shadow);overflow:hidden}
+  .panel-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--surface-2);border-bottom:1px solid var(--border)}
+  .panel-head svg{width:24px;height:24px}
+  .panel-head .name{font-weight:800;font-size:15px;letter-spacing:-.01em}
+  .panel-head .pill{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--good);background:var(--good-bg);border:1px solid rgba(52,211,153,.35);padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .panel-head .reextract{margin-left:auto;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:12px;font-weight:600;border-radius:8px;padding:5px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .panel-head .reextract:hover{color:var(--text)}
+  .panel-head .reextract svg{width:12px;height:12px}
+  .panel-head .reextract.spinning svg{animation:spin .6s linear}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .panel-body{padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .panel-body>*{min-width:0}
+  #recentList{grid-template-columns:minmax(0,1fr)}
+  .recent-item{min-width:0}
+  .banner>div{min-width:0;overflow-wrap:anywhere}
+  .extract-stats{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--good);font-weight:600}
+  .extract-stats .pulse{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(52,211,153,.16)}
+  .field{display:grid;gap:6px;min-width:0}
+  .field>label{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .field>label .hint{text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted);font-size:11.5px}
+  input[type=text],select{width:100%;background:var(--bg-soft);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 11px;font:inherit;font-size:13.5px;line-height:1.4}
+  input[type=text]:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  input[readonly]{color:var(--muted);font-size:12.5px;font-family:var(--mono)}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa8c2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:6px 8px;align-items:center}
+  .chips:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+  .chip{display:inline-flex;align-items:center;gap:4px;background:var(--chip-bg);color:var(--chip-text);border-radius:999px;padding:3px 5px 3px 10px;font-size:12px;font-weight:600}
+  .chip button{border:0;background:transparent;color:inherit;cursor:pointer;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:13px;line-height:1;opacity:.75}
+  .chip button:hover{opacity:1;background:rgba(0,0,0,.15)}
+  .chips input{border:0;background:transparent;flex:1 1 80px;min-width:64px;width:auto;padding:3px 4px;font-size:13px}
+  .chips input:focus{outline:none}
+  .pre-box{background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted);white-space:pre-wrap;word-break:break-word;max-height:112px;overflow:hidden;position:relative;margin:0}
+  .pre-box.expanded{max-height:320px;overflow:auto}
+  .pre-box::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent, var(--bg-soft));pointer-events:none}
+  .pre-box.expanded::after{display:none}
+  .link-btn{border:0;background:transparent;color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
+  .sim-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);border:1px solid rgba(251,191,36,.25)}
+  .sim-row .txt{font-size:12.5px;font-weight:600}
+  .sim-row .sub{font-size:11.5px;color:var(--muted);font-weight:500}
+  .switch{position:relative;display:inline-block;width:36px;height:20px;flex:none;margin-left:auto}
+  .switch input{opacity:0;width:0;height:0;position:absolute}
+  .slider{position:absolute;inset:0;background:var(--surface-3);border:1px solid var(--border-strong);border-radius:999px;cursor:pointer;transition:.18s}
+  .slider::before{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;border-radius:50%;background:var(--muted);transition:.18s}
+  .switch input:checked + .slider{background:rgba(251,191,36,.3);border-color:var(--warn)}
+  .switch input:checked + .slider::before{transform:translateX(16px);background:var(--warn)}
+  .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .actions .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .banner{display:none;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;font-size:13px;font-weight:600;line-height:1.45;border:1px solid transparent}
+  .banner.show{display:flex}
+  .banner svg{width:16px;height:16px;flex:none;margin-top:1px}
+  .banner.success{background:var(--good-bg);border-color:rgba(52,211,153,.35);color:var(--good)}
+  .banner.error{background:var(--bad-bg);border-color:rgba(251,113,133,.35);color:var(--bad)}
+  .banner.warn{background:var(--warn-bg);border-color:rgba(251,191,36,.35);color:var(--warn)}
+  .banner .sub{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+  .quota{padding:11px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .quota-top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12.5px;font-weight:600}
+  .quota-top .up{color:var(--accent);text-decoration:none;font-weight:700}
+  .quota-top .up:hover{text-decoration:underline}
+  .bar{height:6px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width .35s ease}
+  .bar.full i{background:linear-gradient(90deg,#fb7185,#fbbf24)}
+  .bar.pro i{background:var(--good)}
+  .clipboard{display:none;gap:8px}
+  .clipboard.show{display:grid}
+  .clipboard .cl-head{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+  .clipboard .cl-head .ok{color:var(--good);text-transform:none;letter-spacing:0}
+  .clipboard pre{margin:0;max-height:150px;overflow:auto}
+  .recent{display:grid;gap:6px}
+  .recent-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+  .recent-item{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-size:12.5px}
+  .recent-item .rt{flex:1;min-width:0}
+  .recent-item .rt b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+  .recent-item .rt span{color:var(--faint);font-size:11.5px}
+  .recent-item .kind{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;flex:none}
+  .kind.notion{background:var(--good-bg);color:var(--good)}
+  .kind.fallback{background:var(--warn-bg);color:var(--warn)}
+  .recent-empty{font-size:12.5px;color:var(--faint);padding:6px 2px}
+
+  /* ============ compare ============ */
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--card-shadow)}
+  table.cmp{width:100%;min-width:820px;border-collapse:collapse}
+  .cmp th,.cmp td{padding:13px 16px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;font-size:14px}
+  .cmp tr:last-child td{border-bottom:0}
+  .cmp thead th{font-size:13px;letter-spacing:.01em;background:var(--surface-2);font-weight:800;position:relative}
+  .cmp thead th.cmp-us{background:linear-gradient(180deg, rgba(124,140,255,.22), rgba(124,140,255,.08));color:var(--text)}
+  .cmp th.cmp-feat{width:24%;font-weight:700;color:var(--muted)}
+  .cmp td.cmp-feat{font-weight:700;color:var(--text)}
+  .cmp td.cmp-us,.cmp th.cmp-us{background:rgba(124,140,255,.07)}
+  .cmp thead th.cmp-us{background:linear-gradient(180deg, rgba(124,140,255,.24), rgba(124,140,255,.09))}
+  .cell{display:flex;gap:8px;align-items:flex-start;line-height:1.4}
+  .cell .ic{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px}
+  .ic.yes{background:var(--good-bg);color:var(--good)}
+  .ic.no{background:var(--bad-bg);color:var(--bad)}
+  .ic.part,.ic.warn{background:var(--warn-bg);color:var(--warn)}
+  .ic.neutral{background:var(--surface-3);color:var(--muted)}
+  .cmp-notes{margin:14px 0 0;font-size:12.5px;color:var(--faint);line-height:1.6}
+  .cmp-notes p{margin:0 0 4px}
+
+  /* ============ pricing ============ */
+  .price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:880px}
+  .price{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+  .price.featured{border-color:transparent;background:
+    linear-gradient(var(--surface),var(--surface)) padding-box,
+    var(--grad) border-box;border:1.5px solid transparent;box-shadow:0 24px 60px rgba(124,140,255,.22)}
+  .price .p-badge{position:absolute;top:-12px;left:26px;font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:999px;background:var(--grad);color:#08101f}
+  html[data-theme="light"] .price .p-badge{color:#fff}
+  .price h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+  .price .amount{display:flex;align-items:baseline;gap:10px;margin:10px 0 2px}
+  .price .amount b{font-size:44px;letter-spacing:-.04em;line-height:1}
+  .price .amount s{color:var(--faint);font-size:15px}
+  .price .amount .per{font-size:13px;color:var(--muted);font-weight:600}
+  .price .p-desc{color:var(--muted);font-size:14px;margin:6px 0 18px}
+  .price ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:9px}
+  .price li{display:flex;gap:9px;align-items:flex-start;font-size:14px}
+  .price li svg{width:16px;height:16px;color:var(--good);flex:none;margin-top:3px}
+  .price .btn{margin-top:auto}
+  .price-strip{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  .price-strip span{font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--border);background:var(--surface);padding:6px 12px;border-radius:999px}
+  .price-note{font-size:12.5px;color:var(--faint);margin:14px 0 0;max-width:880px;line-height:1.6}
+
+  /* ============ faq ============ */
+  .faq{max-width:820px;display:grid;gap:10px}
+  .faq details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0 18px}
+  .faq summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:20px;font-weight:500;color:var(--muted);line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+
+  /* ============ CTA band ============ */
+  .cta-band{margin:20px auto 70px;max-width:1180px;padding:0 24px}
+  .cta-card{position:relative;overflow:hidden;border-radius:26px;padding:44px 40px;border:1px solid var(--border-strong);background:
+    radial-gradient(500px 260px at 12% 10%, rgba(124,140,255,.30), transparent 60%),
+    radial-gradient(460px 240px at 90% 90%, rgba(61,214,245,.20), transparent 60%),
+    var(--surface);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .cta-card h2{margin:0 0 8px;font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.025em}
+  .cta-card p{margin:0;color:var(--muted);max-width:560px}
+  .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* ============ footer ============ */
+  footer{border-top:1px solid var(--border);padding:34px 0 46px;color:var(--muted);font-size:13px}
+  .foot-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
+  .foot-links a{text-decoration:none;color:var(--muted)}
+  .foot-links a:hover{color:var(--text)}
+  .foot-note{font-size:12px;color:var(--faint);line-height:1.7;max-width:820px}
+
+  /* ============ modal / toast ============ */
+  .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(3,6,14,.68);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .modal[hidden]{display:none}
+  .modal-card{width:min(470px,100%);background:var(--surface);border:1px solid var(--border-strong);border-radius:22px;padding:26px;box-shadow:0 30px 90px rgba(0,0,0,.55);max-height:92vh;overflow:auto}
+  .modal-card h3{margin:0 0 6px;font-size:21px;letter-spacing:-.02em;line-height:1.25}
+  .modal-card .m-lead{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .m-price{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}
+  .m-price b{font-size:38px;letter-spacing:-.04em;line-height:1}
+  .m-price s{color:var(--faint)}
+  .m-price span{font-size:12.5px;color:var(--muted);font-weight:600}
+  .m-list{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+  .m-list li{display:flex;gap:8px;font-size:14px;align-items:flex-start}
+  .m-list svg{width:16px;height:16px;color:var(--good);flex:none;margin-top:3px}
+  .m-secure{font-size:11.5px;color:var(--faint);line-height:1.55;margin:12px 0 0}
+  .m-btns{display:grid;gap:8px}
+  .m-key{margin-top:12px;border-top:1px dashed var(--border);padding-top:12px;display:none;gap:8px}
+  .m-key.show{display:grid}
+  .m-key .row{display:flex;gap:8px}
+  .m-key .err{color:var(--bad);font-size:12px;font-weight:600;display:none}
+  .m-key .err.show{display:block}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:700;z-index:70;box-shadow:0 14px 34px rgba(0,0,0,.35);max-width:calc(100vw - 40px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ============ responsive ============ */
+  @media (max-width:1020px){
+    .hero-grid{grid-template-columns:1fr;gap:56px}
+    .hero-visual{max-width:520px}
+    .demo-grid{grid-template-columns:1fr}
+    .pain-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:480px){
+    .panel-head .pill{display:none}
+    .hero-visual{min-height:0;padding-bottom:26px}
+    .hv-float{font-size:11.5px;padding:7px 10px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .nav-inner{padding:10px 16px;gap:10px}
+    .brand .mock{display:none}
+    .nav-actions{gap:6px}
+    .nav-actions .btn{display:none}
+    .hero{padding:46px 0 44px}
+    .hero .lead{font-size:16px}
+    .section{padding:52px 0}
+    .sample-page{padding:20px 18px}
+    .official-note{margin:0 18px 20px}
+    .hero-visual{min-height:0;display:grid;gap:10px}
+    .hv-float{position:static;white-space:normal;box-shadow:none;justify-self:start}
+    .hv-f1{order:-1}
+    .price-grid{grid-template-columns:1fr}
+    .cta-card{padding:28px 22px}
+    .row2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="ClipLocal">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#7c8cff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#3dd6f5"/></linearGradient></defs>
+        <rect width="32" height="32" rx="9" fill="url(#lg)"/>
+        <rect x="8" y="7" width="12" height="15" rx="2.5" fill="#08101f" opacity=".85"/>
+        <rect x="13" y="11" width="11" height="14" rx="2.5" fill="#fff"/>
+        <path d="M16 15.5h5M16 18.5h5M16 21.5h3" stroke="#7c8cff" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      ClipLocal
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#demo" data-i18n="nav.demo">Preview</a>
+      <a href="#compare" data-i18n="nav.compare">Compare</a>
+      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" class="active">EN</button>
+        <button type="button" data-set-lang="ko">한국어</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle light or dark theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" class="btn btn-primary btn-sm cws-btn" data-cws disabled>Coming soon to Chrome Web Store</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span><span data-i18n="hero.badge">No server · Local token only · Lifetime $14.99 (launch $9.99)</span></span>
+      <h1 data-i18n-html="hero.h1">Save the page you're <span class="grad">actually looking at</span> — into Notion.</h1>
+      <p class="lead" data-i18n="hero.lead">Notion's own clipper asks its servers to re-fetch the URL, so logged-in pages come back as a link and a title — and “Please go online to save to Notion” shows up even when you are online. ClipLocal reads the page Chrome has already rendered, lets you edit properties and tags (Korean, Japanese and Chinese input included), and saves it to your own Notion database. If a save ever fails, the full Markdown is already on your clipboard.</p>
+      <div class="hero-ctas">
+        <button type="button" class="btn btn-primary cws-btn" data-cws disabled>Coming soon to Chrome Web Store</button>
+        <a href="#pricing" class="btn btn-ghost" data-i18n="hero.cta2">See pricing</a>
+        <a href="#demo" class="btn btn-ghost" data-i18n="hero.cta1">Try the live preview</a>
+      </div>
+      <div class="hero-note" data-i18n="hero.note">Launching soon on the Chrome Web Store. Free plan included · Lifetime $14.99, $9.99 at launch.</div>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="hero.trust1">No account. No ClipLocal server.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="hero.trust2">Your Notion token stays on this device.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="hero.trust3">Korean · 日本語 · 中文 input that doesn't break.</span></li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-card">
+        <div class="hv-head">
+          <svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg2" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#7c8cff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#3dd6f5"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg2)"/><rect x="8" y="7" width="12" height="15" rx="2.5" fill="#08101f" opacity=".85"/><rect x="13" y="11" width="11" height="14" rx="2.5" fill="#fff"/><path d="M16 15.5h5M16 18.5h5M16 21.5h3" stroke="#7c8cff" stroke-width="1.6" stroke-linecap="round"/></svg>
+          ClipLocal <span class="hv-pill" data-i18n="hv.tag">LOCAL</span>
+        </div>
+        <div class="hv-title" data-i18n="hv.title">Local-first reading notes</div>
+        <div class="hv-chips"><span>research</span><span>tools</span></div>
+        <div class="hv-lines"><i></i><i></i><i></i><i></i></div>
+        <div class="hv-save">✓ <span data-i18n="hv.save">Saved to Reading List · 0.8s</span></div>
+      </div>
+      <div class="hv-float hv-f1">✓ <span data-i18n="hv.f1">Saved to Reading List</span></div>
+      <div class="hv-float hv-f2">📋 <span data-i18n="hv.f2">Fallback: Markdown on clipboard</span></div>
+      <div class="hv-float hv-f3">🔒 <span data-i18n="hv.f3">0 servers · token stays local</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAINS ==================== -->
+<section class="section" id="why">
+  <div class="wrap">
+    <p class="sec-kicker" data-i18n="pain.kicker">Why another clipper</p>
+    <h2 class="sec-title" data-i18n="pain.title">Three things the official Notion Web Clipper still gets wrong.</h2>
+    <p class="sec-lead" data-i18n="pain.lead">From 1–3★ reviews of the 1M-user official extension (checked January 2027).</p>
+    <div class="pain-grid">
+      <div class="pain">
+        <div class="num">1</div>
+        <h3 data-i18n="pain1.t">Link + title only</h3>
+        <p data-i18n="pain1.d">Logged-in dashboards, intranet docs and paywalled articles are re-fetched by Notion's server and saved as a bare link. Reviewers keep reporting the body text missing.</p>
+        <div class="tag" data-i18n="pain1.tag">Reads the rendered DOM locally</div>
+      </div>
+      <div class="pain">
+        <div class="num">2</div>
+        <h3 data-i18n="pain2.t">“Please go online to save to Notion”</h3>
+        <p data-i18n="pain2.d">Shown even when you are online: the save goes Notion server → page, and that hop fails. The clip is simply gone.</p>
+        <div class="tag" data-i18n="pain2.tag">Local extraction + clipboard fallback</div>
+      </div>
+      <div class="pain">
+        <div class="num">3</div>
+        <h3 data-i18n="pain3.t">No properties. Broken CJK input.</h3>
+        <p data-i18n="pain3.d">You can't pick a database, add tags or set status before saving — and typing Korean, Japanese or Chinese in the panel garbles the text.</p>
+        <div class="tag" data-i18n="pain3.tag">IME-safe property editor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DEMO ==================== -->
+<section class="section" id="demo">
+  <div class="wrap">
+    <p class="sec-kicker" data-i18n="demo.kicker">Interactive preview</p>
+    <h2 class="sec-title" data-i18n="demo.title">Click through a whole clip</h2>
+    <p class="sec-lead" data-i18n="demo.lead">The same side panel you get in the extension, running on a sample page. Edit the title (try Korean or Japanese), add tags, save, or flip the switch to see what happens when a save fails.</p>
+    <p class="demo-note" data-i18n="demo.note">Preview only — it runs entirely in this browser with sample data. No account, no Notion connection, nothing is uploaded.</p>
+
+    <div class="sample-switch">
+      <span class="lbl" data-i18n="demo.stateLabel">Sample page</span>
+      <div class="seg-pill" role="group" aria-label="Sample page state">
+        <button type="button" id="btnPublic" class="active" data-i18n="demo.statePublic">Public article</button>
+        <button type="button" id="btnMember" data-i18n="demo.stateMember">Members-only page</button>
+      </div>
+    </div>
+
+    <div class="demo-grid">
+      <!-- fake browser -->
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="urlbar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span id="sampleUrl">https://fieldnotes.example.org/notes/local-first-clipping</span>
+          </div>
+        </div>
+        <article class="sample-page">
+          <div class="ribbon" id="sampleRibbon"></div>
+          <div class="site-row"><span class="site-dot"></span><span id="sampleSite">Fieldnotes</span></div>
+          <h3 class="sample-title" id="sampleTitle">Local-first reading notes: why your clipper should read the page, not the URL</h3>
+          <div class="sample-meta" id="sampleByline">Mina Park · Jan 3, 2027 · 6 min read</div>
+          <div class="sample-body" id="sampleBody"></div>
+        </article>
+        <div class="official-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span id="officialNote"></span>
+        </div>
+      </div>
+
+      <!-- side panel -->
+      <aside class="panel" aria-label="ClipLocal side panel demo">
+        <div class="panel-head">
+          <svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg3" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#7c8cff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#3dd6f5"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg3)"/><rect x="8" y="7" width="12" height="15" rx="2.5" fill="#08101f" opacity=".85"/><rect x="13" y="11" width="11" height="14" rx="2.5" fill="#fff"/><path d="M16 15.5h5M16 18.5h5M16 21.5h3" stroke="#7c8cff" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="name">ClipLocal</span>
+          <span class="pill" data-i18n="panel.local">100% LOCAL</span>
+          <button type="button" class="reextract" id="btnReextract"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><polyline points="21 3 21 9 15 9"/></svg><span data-i18n="panel.reextract">Extract again</span></button>
+        </div>
+        <div class="panel-body">
+          <div class="extract-stats"><span class="pulse"></span><span id="extractStats">Extracted from the rendered DOM · 13 blocks · 132 words</span></div>
+
+          <div class="field">
+            <label for="clipTitle"><span data-i18n="panel.titleLabel">Title</span><span class="hint" data-i18n="panel.titleHint">Try 한국어 / 日本語 — IME-safe</span></label>
+            <input type="text" id="clipTitle" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <label for="clipUrl"><span data-i18n="panel.urlLabel">URL</span></label>
+            <input type="text" id="clipUrl" readonly>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="clipStatus"><span data-i18n="panel.statusLabel">Status</span></label>
+              <select id="clipStatus">
+                <option value="inbox" data-i18n="st.inbox">Inbox</option>
+                <option value="reading" selected data-i18n="st.reading">Reading</option>
+                <option value="done" data-i18n="st.done">Done</option>
+                <option value="archive" data-i18n="st.archive">Archive</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="clipDb"><span data-i18n="panel.dbLabel">Database</span></label>
+              <select id="clipDb">
+                <option value="reading" data-i18n="panel.dbValue">📚 Reading List</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="tagInput"><span data-i18n="panel.tagsLabel">Tags</span></label>
+            <div class="chips" id="chipsBox">
+              <input type="text" id="tagInput" autocomplete="off" spellcheck="false" data-i18n-placeholder="panel.tagPlaceholder" placeholder="Add tag + Enter">
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span data-i18n="panel.contentLabel">Content preview</span><button type="button" class="link-btn" id="btnExpand" data-i18n="panel.contentToggleShow">Show full</button></label>
+            <pre class="pre-box" id="mdPreview" tabindex="0"></pre>
+          </div>
+
+          <div class="sim-row">
+            <div>
+              <div class="txt" data-i18n="panel.simLabel">Simulate a failed save</div>
+              <div class="sub" data-i18n="panel.simHint">Watch the automatic Markdown fallback</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="simFail"><span class="slider"></span></label>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary btn-block" id="btnSave">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <span id="btnSaveLabel" data-i18n="panel.save">Save to Notion</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-block" id="btnCopy">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span data-i18n="panel.copy">Copy Markdown</span>
+            </button>
+          </div>
+
+          <div class="banner" id="resultBanner" role="status" aria-live="polite"></div>
+
+          <div class="quota">
+            <div class="quota-top">
+              <span id="quotaText">Free plan — 0 of 10 saves used this month</span>
+              <a href="#pricing" class="up" id="quotaUpgrade" data-i18n="panel.upgrade">Upgrade · $9.99</a>
+            </div>
+            <div class="bar" id="quotaBar"><i></i></div>
+          </div>
+
+          <div class="clipboard" id="clipboardBox">
+            <div class="cl-head"><span data-i18n="panel.clipboardLabel">Clipboard · Markdown</span><span class="ok">✓ Copied</span></div>
+            <pre class="pre-box expanded" id="mdClipboard"></pre>
+          </div>
+
+          <div class="recent">
+            <div class="recent-head"><span data-i18n="panel.recent">Recent clips</span><button type="button" class="link-btn" id="btnReset" data-i18n="panel.reset">Reset demo</button></div>
+            <div id="recentList" style="display:grid;gap:6px"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COMPARE ==================== -->
+<section class="section" id="compare">
+  <div class="wrap">
+    <p class="sec-kicker" data-i18n="compare.kicker">How it compares</p>
+    <h2 class="sec-title" data-i18n="compare.title">ClipLocal vs. the alternatives</h2>
+    <p class="sec-lead" data-i18n="compare.lead">Facts from public listings, pricing pages and user reviews, checked 1 Jan 2027.</p>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th class="cmp-feat" data-i18n="compare.headFeature">Feature</th>
+            <th class="cmp-us" data-i18n="compare.headUs">ClipLocal</th>
+            <th data-i18n="compare.headNotion">Notion Web Clipper</th>
+            <th data-i18n="compare.headSave">Save to Notion Pro</th>
+          </tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+    <div class="cmp-notes">
+      <p data-i18n="compare.note1">✓ yes · ~ partial · ✗ no. Competitor details are based on public Chrome Web Store listings, pricing pages and user reviews as of 1 Jan 2027 and may change.</p>
+      <p data-i18n="compare.note2">Notion and Notion Web Clipper are trademarks of Notion Labs, Inc. ClipLocal is an independent product and is not affiliated with or endorsed by Notion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRICING ==================== -->
+<section class="section" id="pricing">
+  <div class="wrap">
+    <p class="sec-kicker" data-i18n="pricing.kicker">Pricing</p>
+    <h2 class="sec-title" data-i18n="pricing.title">Pay once. Or stay free.</h2>
+    <p class="sec-lead" data-i18n="pricing.lead">No subscription, no credit meter. The free plan is a real plan — not a trial.</p>
+    <div class="price-grid">
+      <div class="price">
+        <h3 data-i18n="free.name">Free</h3>
+        <div class="amount"><b>$0</b><span class="per" data-i18n="free.period">forever</span></div>
+        <div class="p-desc" data-i18n="free.desc">Everything you need for a few clips a week.</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="free.i1">10 Notion saves per month</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="free.i2">Unlimited Markdown copy to clipboard</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="free.i3">Edit title, status &amp; tags before saving</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="free.i4">Local history of the last 20 clips</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="free.i5">No account. No server.</span></li>
+        </ul>
+        <button type="button" class="btn btn-ghost" id="freeCta" data-i18n="free.cta">Try it in the preview</button>
+      </div>
+      <div class="price featured">
+        <span class="p-badge" data-i18n="life.badge">LAUNCH PRICE</span>
+        <h3 data-i18n="life.name">Lifetime</h3>
+        <div class="amount"><b>$9.99</b><s data-i18n="life.was">$14.99</s><span class="per" data-i18n="life.period">one-time</span></div>
+        <div class="p-desc" data-i18n="life.desc">Unlimited clipping, one payment, yours to keep.</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="life.i1">Unlimited Notion saves</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="life.i2">Unlimited Markdown copy to clipboard</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="life.i3">No subscription — one payment</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="life.i4">Updates to ClipLocal 1.x included</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="life.i5">14-day full refund, no questions</span></li>
+        </ul>
+        <button type="button" class="btn btn-primary cws-btn" data-cws disabled>Coming soon to Chrome Web Store</button>
+      </div>
+    </div>
+    <div class="price-strip">
+      <span data-i18n="strip.1">No server</span>
+      <span data-i18n="strip.2">Local token only</span>
+      <span data-i18n="strip.3">Lifetime $14.99 · launch $9.99</span>
+      <span data-i18n="strip.4">14-day refund</span>
+      <span data-i18n="strip.5">Checkout &amp; tax by Polar</span>
+    </div>
+    <p class="price-note" data-i18n="pricing.note">Prices in USD. Checkout is handled by Polar as merchant of record; sales tax/VAT is calculated at checkout. A license key is emailed instantly and activates Lifetime in the extension. Free saves that fail are never counted.</p>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <p class="sec-kicker" data-i18n="faq.kicker">FAQ</p>
+    <h2 class="sec-title" data-i18n="faq.title">Questions people actually ask</h2>
+    <div class="faq">
+      <details open>
+        <summary data-i18n="faq.q1">Where is my Notion token stored?</summary>
+        <p data-i18n-html="faq.a1">In your browser's local extension storage (<code>chrome.storage.local</code>). It is sent only to <code>api.notion.com</code> to create the pages you ask for. ClipLocal has no server and no account, so there is nowhere else for it to go.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">Do I need a Notion integration and a database?</summary>
+        <p data-i18n-html="faq.a2">Yes — a one-time setup of about two minutes: create an internal integration in Notion, copy its token, and share your target database with it. ClipLocal then lists your shared databases and saves with the properties they already have (Title, URL, Status, Tags).</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">What happens when Notion is down or my token has expired?</summary>
+        <p data-i18n-html="faq.a3">The save fails cleanly and the complete Markdown is copied to your clipboard automatically — with a plain-language message telling you what to fix. Failed saves never count against the free limit.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">Does it work on Korean and Japanese pages?</summary>
+        <p data-i18n-html="faq.a4">Yes. ClipLocal extracts the text Chrome has already rendered, so Korean, Japanese and Chinese pages keep their characters, and every property field uses IME-safe handling for composition input. The same goes for the panel itself.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">Why a lifetime price instead of a subscription?</summary>
+        <p data-i18n-html="faq.a5">Because subscriptions for a clipper are the number-one complaint in the reviews we read — “a subscription for a chrome extension immediately earns one star”. You pay once, keep it, and we keep the code small enough to maintain without a server bill.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q6">Is ClipLocal an official Notion product?</summary>
+        <p data-i18n-html="faq.a6">No. ClipLocal is an independent tool that uses Notion's public API. “Notion” is used only to describe what the product works with.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q7">What about Google Sheets or Obsidian?</summary>
+        <p data-i18n-html="faq.a7">Not in version 1. One extension, one job — a local clipper for Notion. Google Sheets export is the first thing on the v2 list.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q8">When can I install ClipLocal?</summary>
+        <p data-i18n-html="faq.a8">ClipLocal is launching soon on the Chrome Web Store (desktop Chrome 116 or later). On launch day this page will link straight to the listing. You can start on the free plan; the Lifetime license is $9.99 at launch ($14.99 regular) with a 14-day full refund.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<div class="cta-band">
+  <div class="cta-card">
+    <div>
+      <h2 data-i18n="cta.title">Stop losing the pages you clip.</h2>
+      <p data-i18n="cta.lead">Free to start. $9.99 to own it forever. Nothing leaves your browser except what you send to your own Notion.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="#demo" class="btn btn-ghost" data-i18n="cta.b1">Try the preview</a>
+      <button type="button" class="btn btn-primary cws-btn" data-cws disabled>Coming soon to Chrome Web Store</button>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="brand" style="font-size:15px">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="lg4" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#7c8cff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#3dd6f5"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg4)"/><rect x="8" y="7" width="12" height="15" rx="2.5" fill="#08101f" opacity=".85"/><rect x="13" y="11" width="11" height="14" rx="2.5" fill="#fff"/><path d="M16 15.5h5M16 18.5h5M16 21.5h3" stroke="#7c8cff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span data-i18n="footer.tag">A local-first web clipper for Notion.</span>
+      </div>
+      <div class="foot-links">
+        <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
+        <a href="refund.html" data-i18n="footer.refund">Refund policy</a>
+        <a href="terms.html" data-i18n="footer.terms">Terms</a>
+        <a href="mailto:creativemung.cs@gmail.com" data-i18n="footer.support">Support</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <div data-i18n="footer.disclaimer">ClipLocal is an independent product and is not affiliated with or endorsed by Notion Labs, Inc.</div>
+      <div data-i18n="footer.mock">© 2027 Creative MUNG · ClipLocal v0.1.0 · Launching soon on the Chrome Web Store</div>
+      <div>Contact: <a href="mailto:creativemung.cs@gmail.com">creativemung.cs@gmail.com</a> · <a href="privacy.html" data-i18n="footer.privacy">Privacy</a> · <a href="refund.html" data-i18n="footer.refund">Refund policy</a> · <a href="terms.html" data-i18n="footer.terms">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== UPGRADE MODAL ==================== -->
+<div class="modal" id="upgradeModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">You've used all 10 free saves this month</h3>
+    <p class="m-lead" data-i18n="modal.lead">Keep clipping — one payment, no subscription.</p>
+    <div class="m-price"><b>$9.99</b><s>$14.99</s><span data-i18n="modal.priceNote">lifetime · launch price</span></div>
+    <ul class="m-list">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="modal.f1">Unlimited Notion saves</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="modal.f2">Unlimited Markdown copy to clipboard</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="modal.f3">No subscription — one payment</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="modal.f4">Updates to ClipLocal 1.x included</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="modal.f5">14-day full refund, no questions</span></li>
+    </ul>
+    <div class="m-btns">
+      <button type="button" class="btn btn-primary btn-block cws-btn" data-cws disabled>Coming soon to Chrome Web Store</button>
+      <button type="button" class="btn btn-ghost btn-block" id="modalClose" data-i18n="modal.later">Not now</button>
+    </div>
+    <p class="m-secure" data-i18n="modal.secure">Checkout opens when ClipLocal launches on the Chrome Web Store. Checkout and tax are handled by Polar (merchant of record); a license key arrives by email. 14-day full refund.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ============================================================
+     Chrome Web Store listing URL — the ONE thing to change at launch.
+     Paste the public listing URL between the quotes, e.g.
+     'https://chromewebstore.google.com/detail/cliplocal/<extension-id>'
+     While it is empty, every store button stays disabled and reads
+     "Coming soon to Chrome Web Store". Once set, the same buttons become
+     "Install from Chrome Web Store" and open the listing in a new tab.
+     ============================================================ */
+  const CWS_URL = '';
+
+  function applyCws(){
+    const live = Boolean(CWS_URL);
+    $$('.cws-btn').forEach(el => {
+      el.disabled = !live;
+      el.textContent = t(live ? 'cws.install' : 'cws.soon');
+      if (live) el.addEventListener('click', () => window.open(CWS_URL, '_blank', 'noopener'), { once: true });
+    });
+  }
+
+  /* ============================================================
+     i18n
+     ============================================================ */
+  const STR = {
+    en: {
+      'nav.demo':'Preview','nav.compare':'Compare','nav.pricing':'Pricing','nav.faq':'FAQ',
+      'cws.soon':'Coming soon to Chrome Web Store','cws.install':'Install from Chrome Web Store',
+      'hero.badge':'No server · Local token only · Lifetime $14.99 (launch $9.99)',
+      'hero.h1':'Save the page you\'re <span class="grad">actually looking at</span> — into Notion.',
+      'hero.lead':'Notion\'s own clipper asks its servers to re-fetch the URL, so logged-in pages come back as a link and a title — and “Please go online to save to Notion” shows up even when you are online. ClipLocal reads the page Chrome has already rendered, lets you edit properties and tags (Korean, Japanese and Chinese input included), and saves it to your own Notion database. If a save ever fails, the full Markdown is already on your clipboard.',
+      'hero.cta1':'Try the live preview','hero.cta2':'See pricing',
+      'hero.note':'Launching soon on the Chrome Web Store. Free plan included · Lifetime $14.99, $9.99 at launch.',
+      'hero.trust1':'No account. No ClipLocal server.','hero.trust2':'Your Notion token stays on this device.','hero.trust3':'Korean · 日本語 · 中文 input that doesn\'t break.',
+      'hv.tag':'LOCAL','hv.title':'Local-first reading notes','hv.save':'Saved to Reading List · 0.8s',
+      'hv.f1':'Saved to Reading List','hv.f2':'Fallback: Markdown on clipboard','hv.f3':'0 servers · token stays local',
+      'pain.kicker':'Why another clipper','pain.title':'Three things the official Notion Web Clipper still gets wrong.','pain.lead':'From 1–3★ reviews of the 1M-user official extension (checked January 2027).',
+      'pain1.t':'Link + title only','pain1.d':'Logged-in dashboards, intranet docs and paywalled articles are re-fetched by Notion\'s server and saved as a bare link. Reviewers keep reporting the body text missing.','pain1.tag':'Reads the rendered DOM locally',
+      'pain2.t':'“Please go online to save to Notion”','pain2.d':'Shown even when you are online: the save goes Notion server → page, and that hop fails. The clip is simply gone.','pain2.tag':'Local extraction + clipboard fallback',
+      'pain3.t':'No properties. Broken CJK input.','pain3.d':'You can\'t pick a database, add tags or set status before saving — and typing Korean, Japanese or Chinese in the panel garbles the text.','pain3.tag':'IME-safe property editor',
+      'demo.kicker':'Interactive preview','demo.title':'Click through a whole clip',
+      'demo.lead':'The same side panel you get in the extension, running on a sample page. Edit the title (try Korean or Japanese), add tags, save, or flip the switch to see what happens when a save fails.',
+      'demo.note':'Preview only — it runs entirely in this browser with sample data. No account, no Notion connection, nothing is uploaded.',
+      'demo.stateLabel':'Sample page','demo.statePublic':'Public article','demo.stateMember':'Members-only page',
+      'panel.local':'100% LOCAL','panel.reextract':'Extract again','panel.titleLabel':'Title','panel.titleHint':'Try 한국어 / 日本語 — IME-safe','panel.urlLabel':'URL','panel.statusLabel':'Status','panel.dbLabel':'Database','panel.dbValue':'📚 Reading List','panel.tagsLabel':'Tags','panel.tagPlaceholder':'Add tag + Enter','panel.contentLabel':'Content preview','panel.contentToggleShow':'Show full','panel.contentToggleHide':'Collapse','panel.simLabel':'Simulate a failed save','panel.simHint':'Watch the automatic Markdown fallback','panel.save':'Save to Notion','panel.copy':'Copy Markdown','panel.saving':'Saving to Notion…','panel.upgrade':'Upgrade · $9.99','panel.clipboardLabel':'Clipboard · Markdown','panel.recent':'Recent clips','panel.reset':'Reset demo',
+      'st.inbox':'Inbox','st.reading':'Reading','st.done':'Done','st.archive':'Archive',
+      'modal.lead':'Keep clipping — one payment, no subscription.','modal.priceNote':'lifetime · launch price','modal.f1':'Unlimited Notion saves','modal.f2':'Unlimited Markdown copy to clipboard','modal.f3':'No subscription — one payment','modal.f4':'Updates to ClipLocal 1.x included','modal.f5':'14-day full refund, no questions','modal.later':'Not now','modal.secure':'Checkout opens when ClipLocal launches on the Chrome Web Store. Checkout and tax are handled by Polar (merchant of record); a license key arrives by email. 14-day full refund.','modal.limitTitle':'You\'ve used all 10 free saves this month','modal.getTitle':'Get ClipLocal Lifetime',
+      'compare.kicker':'How it compares','compare.title':'ClipLocal vs. the alternatives','compare.lead':'Facts from public listings, pricing pages and user reviews, checked 1 Jan 2027.','compare.headFeature':'Feature','compare.headUs':'ClipLocal','compare.headNotion':'Notion Web Clipper','compare.headSave':'Save to Notion Pro',
+      'compare.note1':'✓ yes · ~ partial · ✗ no. Competitor details are based on public Chrome Web Store listings, pricing pages and user reviews as of 1 Jan 2027 and may change.','compare.note2':'Notion and Notion Web Clipper are trademarks of Notion Labs, Inc. ClipLocal is an independent product and is not affiliated with or endorsed by Notion.',
+      'pricing.kicker':'Pricing','pricing.title':'Pay once. Or stay free.','pricing.lead':'No subscription, no credit meter. The free plan is a real plan — not a trial.',
+      'free.name':'Free','free.period':'forever','free.desc':'Everything you need for a few clips a week.','free.i1':'10 Notion saves per month','free.i2':'Unlimited Markdown copy to clipboard','free.i3':'Edit title, status & tags before saving','free.i4':'Local history of the last 20 clips','free.i5':'No account. No server.','free.cta':'Try it in the preview',
+      'life.badge':'LAUNCH PRICE','life.name':'Lifetime','life.was':'$14.99','life.period':'one-time','life.desc':'Unlimited clipping, one payment, yours to keep.','life.i1':'Unlimited Notion saves','life.i2':'Unlimited Markdown copy to clipboard','life.i3':'No subscription — one payment','life.i4':'Updates to ClipLocal 1.x included','life.i5':'14-day full refund, no questions','life.cta':'Get lifetime — $9.99',
+      'strip.1':'No server','strip.2':'Local token only','strip.3':'Lifetime $14.99 · launch $9.99','strip.4':'14-day refund','strip.5':'Checkout & tax by Polar',
+      'pricing.note':'Prices in USD. Checkout is handled by Polar as merchant of record; sales tax/VAT is calculated at checkout. A license key is emailed instantly and activates Lifetime in the extension. Free saves that fail are never counted.',
+      'faq.kicker':'FAQ','faq.title':'Questions people actually ask',
+      'faq.q1':'Where is my Notion token stored?','faq.a1':'In your browser\'s local extension storage (<code>chrome.storage.local</code>). It is sent only to <code>api.notion.com</code> to create the pages you ask for. ClipLocal has no server and no account, so there is nowhere else for it to go. See the <a href="privacy.html" style="color:var(--accent)">Privacy Policy</a>.',
+      'faq.q2':'Do I need a Notion integration and a database?','faq.a2':'Yes — a one-time setup of about two minutes: create an internal integration in Notion, copy its token, and share your target database with it. ClipLocal then lists your shared databases and saves with the properties they already have (Title, URL, Status, Tags).',
+      'faq.q3':'What happens when Notion is down or my token has expired?','faq.a3':'The save fails cleanly and the complete Markdown is copied to your clipboard automatically — with a plain-language message telling you what to fix. Failed saves never count against the free limit.',
+      'faq.q4':'Does it work on Korean and Japanese pages?','faq.a4':'Yes. ClipLocal extracts the text Chrome has already rendered, so Korean, Japanese and Chinese pages keep their characters, and every property field uses IME-safe handling for composition input. The same goes for the panel itself.',
+      'faq.q5':'Why a lifetime price instead of a subscription?','faq.a5':'Because subscriptions for a clipper are the number-one complaint in the reviews we read — “a subscription for a chrome extension immediately earns one star”. You pay once, keep it, and we keep the code small enough to maintain without a server bill.',
+      'faq.q6':'Is ClipLocal an official Notion product?','faq.a6':'No. ClipLocal is an independent tool that uses Notion\'s public API. “Notion” is used only to describe what the product works with.',
+      'faq.q7':'What about Google Sheets or Obsidian?','faq.a7':'Not in version 1. One extension, one job — a local clipper for Notion. Google Sheets export is the first thing on the v2 list.',
+      'faq.q8':'When can I install ClipLocal?','faq.a8':'ClipLocal is launching soon on the Chrome Web Store (desktop Chrome 116 or later). On launch day this page will link straight to the listing. You can start on the free plan; the Lifetime license is $9.99 at launch ($14.99 regular) with a 14-day full refund.',
+      'cta.title':'Stop losing the pages you clip.','cta.lead':'Free to start. $9.99 to own it forever. Nothing leaves your browser except what you send to your own Notion.','cta.b1':'Try the preview',
+      'footer.tag':'A local-first web clipper for Notion.','footer.privacy':'Privacy','footer.refund':'Refund policy','footer.terms':'Terms','footer.support':'Support','footer.disclaimer':'ClipLocal is an independent product and is not affiliated with or endorsed by Notion Labs, Inc.','footer.mock':'© 2027 Creative MUNG · ClipLocal v0.1.0 · Launching soon on the Chrome Web Store',
+      'toast.copied':'Markdown copied to clipboard ✓','toast.reextracted':'Re-extracted from the rendered DOM','toast.reset':'Preview reset'
+    },
+    ko: {
+      'nav.demo':'미리보기','nav.compare':'비교','nav.pricing':'가격','nav.faq':'자주 묻는 질문',
+      'cws.soon':'Chrome 웹 스토어 출시 예정','cws.install':'Chrome 웹 스토어에서 설치',
+      'hero.badge':'서버 없음 · 토큰은 내 기기에만 · 평생 라이선스 $14.99 (출시가 $9.99)',
+      'hero.h1':'지금 <span class="grad">보고 있는 페이지</span> 그대로, 노션에 저장.',
+      'hero.lead':'노션 공식 클리퍼는 노션 서버가 URL을 다시 불러오는 방식이라, 로그인한 뒤에 보는 페이지는 링크와 제목만 남고, 온라인 상태인데도 “Please go online to save to Notion” 오류가 뜹니다. ClipLocal은 크롬에 이미 떠 있는 페이지를 그대로 읽어 제목·상태·태그(한국어·일본어·중국어 입력 지원)를 정리한 다음 내 노션 데이터베이스에 저장합니다. 저장이 실패해도 전체 마크다운이 클립보드에 그대로 남습니다.',
+      'hero.cta1':'미리 써 보기','hero.cta2':'가격 보기',
+      'hero.note':'곧 Chrome 웹 스토어에 출시됩니다. 무료 요금제 포함 · 평생 라이선스 $14.99, 출시가 $9.99.',
+      'hero.trust1':'계정도, ClipLocal 서버도 없습니다.','hero.trust2':'노션 토큰은 이 브라우저 밖으로 나가지 않습니다.','hero.trust3':'한국어·일본어·중국어 입력이 끊기지 않습니다.',
+      'hv.tag':'로컬','hv.title':'내 브라우저에서 읽는 리딩 노트','hv.save':'읽을거리에 저장 완료 · 0.8초',
+      'hv.f1':'읽을거리에 저장 완료','hv.f2':'저장 실패 시 마크다운이 클립보드로','hv.f3':'서버 없음 · 토큰은 내 기기에만',
+      'pain.kicker':'ClipLocal이 다른 이유','pain.title':'노션 공식 웹 클리퍼가 여전히 놓치는 세 가지.','pain.lead':'사용자 100만 명이 쓰는 공식 확장의 별점 1~3점 리뷰를 살펴봤습니다(2027년 1월 기준).',
+      'pain1.t':'링크와 제목만 저장','pain1.d':'로그인해야 보는 대시보드, 사내 문서, 유료 기사는 노션 서버가 URL을 다시 불러오는 바람에 링크만 남습니다. 본문이 빠졌다는 리뷰가 꾸준히 올라옵니다.','pain1.tag':'브라우저에서 화면을 그대로 읽기',
+      'pain2.t':'“Please go online to save to Notion”','pain2.d':'인터넷에 연결돼 있는데도 뜹니다. 노션 서버가 페이지를 다시 받아오다 실패하면, 클립하던 내용은 그대로 사라집니다.','pain2.tag':'브라우저에서 읽고, 실패하면 클립보드로',
+      'pain3.t':'속성 편집 불가, 한·일·중 입력 깨짐','pain3.d':'저장하기 전에 데이터베이스를 고르거나 태그·상태를 지정할 수 없고, 패널에서 한국어·일본어·중국어를 입력하면 글자가 깨집니다.','pain3.tag':'입력이 끊기지 않는 속성 편집기',
+      'demo.kicker':'직접 써보는 미리보기','demo.title':'클리핑 전 과정을 직접 눌러보세요',
+      'demo.lead':'확장 프로그램과 같은 사이드 패널을 샘플 페이지에서 그대로 써볼 수 있습니다. 제목을 고치고(한국어·일본어 입력도 됩니다), 태그를 추가하거나 저장해 보세요. 스위치를 켜면 저장이 실패했을 때 어떻게 되는지도 볼 수 있습니다.',
+      'demo.note':'미리보기용입니다 — 샘플 데이터로 이 브라우저 안에서만 동작합니다. 계정도, 노션 연결도, 업로드도 없습니다.',
+      'demo.stateLabel':'샘플 페이지','demo.statePublic':'공개 기사','demo.stateMember':'회원 전용 페이지',
+      'panel.local':'100% 로컬','panel.reextract':'다시 읽기','panel.titleLabel':'제목','panel.titleHint':'한국어·일본어 입력해 보세요 — 끊김 없음','panel.urlLabel':'URL','panel.statusLabel':'상태','panel.dbLabel':'데이터베이스','panel.dbValue':'📚 읽을거리','panel.tagsLabel':'태그','panel.tagPlaceholder':'태그 입력 후 Enter','panel.contentLabel':'본문 미리보기','panel.contentToggleShow':'전체 보기','panel.contentToggleHide':'접기','panel.simLabel':'저장 실패 상황 재현','panel.simHint':'실패하면 마크다운이 클립보드에 자동으로 복사됩니다','panel.save':'노션에 저장','panel.copy':'마크다운 복사','panel.saving':'노션에 저장 중…','panel.upgrade':'업그레이드 · $9.99','panel.clipboardLabel':'클립보드 · 마크다운','panel.recent':'최근 클립','panel.reset':'데모 초기화',
+      'st.inbox':'인박스','st.reading':'읽는 중','st.done':'완료','st.archive':'보관',
+      'modal.lead':'클립은 계속, 결제는 한 번. 구독은 없습니다.','modal.priceNote':'평생 라이선스 · 출시가','modal.f1':'노션 저장 무제한','modal.f2':'마크다운 클립보드 복사 무제한','modal.f3':'구독 없음 — 1회 결제','modal.f4':'ClipLocal 1.x 업데이트 포함','modal.f5':'14일 이내 전액 환불, 조건 없음','modal.later':'나중에','modal.secure':'결제는 ClipLocal이 Chrome 웹 스토어에 출시될 때 열립니다. 결제와 세금은 판매 대행사 Polar가 처리하며, 라이선스 키는 이메일로 발송됩니다. 14일 전액 환불이 가능합니다.','modal.limitTitle':'이번 달 무료 저장 10건을 다 쓰셨어요','modal.getTitle':'ClipLocal 평생 라이선스',
+      'compare.kicker':'한눈에 비교','compare.title':'ClipLocal과 다른 클리퍼 비교','compare.lead':'공개된 스토어 정보, 가격 페이지, 사용자 리뷰를 2027년 1월 1일 기준으로 정리했습니다.','compare.headFeature':'기능','compare.headUs':'ClipLocal','compare.headNotion':'Notion Web Clipper','compare.headSave':'Save to Notion Pro',
+      'compare.note1':'✓ 지원 · ~ 부분 지원 · ✗ 미지원. 경쟁 제품 정보는 2027년 1월 1일 기준으로 공개된 Chrome 웹 스토어 목록, 가격 페이지, 사용자 리뷰에서 확인했으며 달라질 수 있습니다.','compare.note2':'Notion과 Notion Web Clipper는 Notion Labs, Inc.의 상표입니다. ClipLocal은 독립 제품이며 Notion과 제휴하거나 보증을 받지 않았습니다.',
+      'pricing.kicker':'가격','pricing.title':'한 번 결제하거나, 무료로 쓰거나.','pricing.lead':'구독도, 크레딧 차감도 없습니다. 무료 요금제도 체험이 아닌 제대로 된 요금제입니다.',
+      'free.name':'무료','free.period':'계속 무료','free.desc':'일주일에 몇 건씩 저장하기엔 충분합니다.','free.i1':'매월 노션 저장 10건','free.i2':'마크다운 클립보드 복사 무제한','free.i3':'저장 전 제목·상태·태그 편집','free.i4':'최근 20건 로컬 기록','free.i5':'계정도 서버도 없음','free.cta':'미리보기에서 써보기',
+      'life.badge':'출시 기념가','life.name':'평생 라이선스','life.was':'$14.99','life.period':'1회 결제','life.desc':'한 번 결제로 평생 무제한 클리핑.','life.i1':'노션 저장 무제한','life.i2':'마크다운 클립보드 복사 무제한','life.i3':'구독 없음 — 1회 결제','life.i4':'ClipLocal 1.x 업데이트 포함','life.i5':'14일 이내 전액 환불, 조건 없음','life.cta':'평생 라이선스 구매 — $9.99',
+      'strip.1':'서버 없음','strip.2':'토큰은 내 기기에만','strip.3':'평생 라이선스 $14.99 · 출시가 $9.99','strip.4':'14일 전액 환불','strip.5':'결제·세금은 Polar 처리',
+      'pricing.note':'가격은 미국 달러(USD) 기준입니다. 결제와 세금은 판매 대행사 Polar가 처리하고, 판매세·VAT는 결제 단계에서 계산됩니다. 라이선스 키는 이메일로 즉시 발송되며, 확장 프로그램에 입력하면 평생 라이선스가 활성화됩니다. 실패한 무료 저장은 한도에 차감되지 않습니다.',
+      'faq.kicker':'자주 묻는 질문','faq.title':'많이 묻는 질문만 모았습니다',
+      'faq.q1':'노션 토큰은 어디에 저장되나요?','faq.a1':'브라우저의 확장 프로그램 로컬 저장소(<code>chrome.storage.local</code>)에만 저장됩니다. 토큰은 요청하신 페이지를 만들 때 <code>api.notion.com</code>으로만 전송됩니다. ClipLocal에는 서버도 계정도 없어서 토큰이 다른 곳으로 갈 데가 없습니다. 자세한 내용은 <a href="privacy.html" style="color:var(--accent)">개인정보처리방침</a>을 참고하세요.',
+      'faq.q2':'노션 연동(Integration)과 데이터베이스가 있어야 하나요?','faq.a2':'네. 2분 정도면 되는 1회 설정입니다. 노션에서 내부 연동을 만들고 토큰을 복사한 다음, 저장할 데이터베이스에 그 연동을 연결(공유)해 주세요. 그러면 ClipLocal이 공유된 데이터베이스를 보여 주고, 그 안에 이미 있는 속성(제목·URL·상태·태그)에 맞춰 저장합니다.',
+      'faq.q3':'노션에 장애가 나거나 토큰이 만료되면 어떻게 되나요?','faq.a3':'저장은 실패하지만, 전체 마크다운이 클립보드에 자동으로 복사되고 무엇을 고치면 되는지 쉬운 말로 알려 드립니다. 실패한 저장은 무료 한도에 차감되지 않습니다.',
+      'faq.q4':'한국어·일본어 페이지에서도 잘 되나요?','faq.a4':'네. ClipLocal은 크롬에 이미 표시된 글자를 그대로 읽어 오기 때문에 한글·일본어·중국어가 깨지지 않고 그대로 남습니다. 모든 속성 입력란은 한글 조합 입력(IME) 중에도 글자가 끊기지 않게 처리했고, 패널 자체도 마찬가지입니다.',
+      'faq.q5':'구독이 아니라 평생 라이선스인 이유가 있나요?','faq.a5':'저희가 살펴본 리뷰에서 가장 많은 불만이 클리퍼 구독료였습니다 — “크롬 확장에 구독이라니, 별 1개”. 한 번 결제하고 계속 쓰시면 되고, 저희도 서버 비용 없이 유지할 수 있을 만큼 가볍게 만들고 있습니다.',
+      'faq.q6':'노션이 만든 공식 제품인가요?','faq.a6':'아니요. ClipLocal은 노션 공개 API를 쓰는 독립 도구입니다. “Notion”이라는 이름은 이 제품이 무엇과 함께 쓰이는지 설명하려고 쓸 뿐입니다.',
+      'faq.q7':'Google Sheets나 Obsidian은요?','faq.a7':'1.0에는 없습니다. 확장 하나에 한 가지 일만 합니다 — 노션용 로컬 클리퍼입니다. Google Sheets 내보내기가 v2의 첫 번째 순서입니다.',
+      'faq.q8':'ClipLocal은 언제 설치할 수 있나요?','faq.a8':'곧 Chrome 웹 스토어에 출시됩니다(데스크톱 Chrome 116 이상). 출시일에는 이 페이지에서 스토어로 바로 연결됩니다. 무료 요금제로 시작할 수 있고, 평생 라이선스는 출시가 $9.99(정가 $14.99)이며 14일 전액 환불이 됩니다.',
+      'cta.title':'애써 클립한 페이지, 잃지 마세요.','cta.lead':'무료로 시작하고, $9.99에 평생 쓰세요. 내 노션으로 보내는 것 말고는 어떤 데이터도 브라우저를 벗어나지 않습니다.','cta.b1':'미리보기 써보기',
+      'footer.tag':'내 브라우저에서 읽는 노션 웹 클리퍼.','footer.privacy':'개인정보처리방침','footer.refund':'환불 정책','footer.terms':'이용약관','footer.support':'고객 지원','footer.disclaimer':'ClipLocal은 독립 제품으로, Notion Labs, Inc.와 제휴하거나 그 보증을 받지 않았습니다.','footer.mock':'© 2027 Creative MUNG · ClipLocal v0.1.0 · Chrome 웹 스토어 출시 예정',
+      'toast.copied':'마크다운을 클립보드에 복사했습니다 ✓','toast.reextracted':'페이지를 다시 읽었습니다','toast.reset':'미리보기를 초기화했습니다'
+    }
+  };
+
+  /* ============================================================
+     Sample article data
+     ============================================================ */
+  const SAMPLE = {
+    en: {
+      pub: { site:'Fieldnotes', title:'Local-first reading notes: why your clipper should read the page, not the URL', byline:'Mina Park · Jan 3, 2027 · 6 min read', url:'https://fieldnotes.example.org/notes/local-first-clipping' },
+      mem: { site:'Fieldnotes Team · workspace', title:'Q4 research notes: local-first reading workflow (team workspace)', byline:'Internal · updated Jan 3, 2027 · signed in as mina@fieldnotes.org', url:'https://team.fieldnotes.example.org/q4-research-notes', intro:'Internal note: these numbers are for the Q4 planning cycle only and are not shared outside the workspace.' },
+      ribbon:'🔒 Members-only page — rendered only because you are signed in',
+      paras:[
+        'For years I clipped articles into a Notion database and kept losing the interesting ones. The pattern was always the same: the title came through, the body did not.',
+        'The pages that matter most live behind a login — a team wiki, a paid research report, an internal dashboard. A clipper that asks a remote server to re-fetch the URL simply cannot see them.',
+        'The local-first answer is almost embarrassingly simple: read the DOM that Chrome has already rendered, convert it to clean Markdown, and send it straight to Notion\'s public API with the user\'s own integration token.'
+      ],
+      quote:'“화면에 이미 렌더링된 그대로를 저장한다 — 로그인 뒤 페이지도, 페이월 너머도.”',
+      list:['Extraction runs inside your browser — zero servers','Properties, tags and status are editable before saving','If a save fails, the Markdown is already on your clipboard'],
+      jp:'日本語の変換もそのまま： 「あかね」と入力して変換しても、入力欄が揺れない。',
+      officialPub:'What the official clipper saves here: a link + a title — it re-fetches the URL from Notion\'s servers.',
+      officialMember:'What the official clipper saves here: a link + a title. It never sees this page — it hits the login wall.',
+      stats:n=>`Extracted from the rendered DOM · ${n.blocks} blocks · ${n.words} words`
+    },
+    ko: {
+      pub: { site:'필드노트', title:'내 브라우저에서 읽는 리딩 노트: 클리퍼는 URL이 아니라 화면을 읽어야 한다', byline:'박미나 · 2027년 1월 3일 · 6분 읽기', url:'https://fieldnotes.example.org/notes/local-first-clipping' },
+      mem: { site:'필드노트 팀 · 워크스페이스', title:'Q4 리서치 노트: 로컬 우선 리딩 워크플로 (팀 워크스페이스)', byline:'사내 공유 · 2027년 1월 3일 갱신 · mina@fieldnotes.org로 로그인', url:'https://team.fieldnotes.example.org/q4-research-notes', intro:'사내 메모: 이 수치는 Q4 기획 주기에만 쓰며 워크스페이스 밖으로 공유하지 않습니다.' },
+      ribbon:'🔒 회원 전용 페이지 — 로그인한 상태에서만 볼 수 있습니다',
+      paras:[
+        '몇 해 동안 기사를 노션 데이터베이스에 모아 왔지만, 정작 중요한 글은 번번이 사라졌다. 제목만 들어오고 본문은 빠지는 일이 늘 반복됐다.',
+        '정말 필요한 페이지는 대부분 로그인 뒤에 있다. 팀 위키, 유료 리서치 보고서, 사내 대시보드처럼. 원격 서버가 URL을 다시 불러오는 클리퍼는 그런 페이지를 아예 볼 수 없다.',
+        '로컬 우선 해법은 거의 허무할 만큼 단순하다. 크롬이 이미 화면에 그려 둔 내용을 읽어 깔끔한 마크다운으로 바꾸고, 사용자 자신의 연동 토큰으로 노션 공개 API에 바로 보내는 것이다.'
+      ],
+      quote:'“지금 화면에 떠 있는 그대로를 저장한다 — 로그인한 페이지도, 유료 기사도.”',
+      list:['페이지를 읽는 일은 브라우저 안에서, 서버는 0개','속성·태그·상태는 저장 전에 자유롭게 수정','저장이 실패해도 마크다운은 클립보드에 그대로'],
+      jp:'한글 입력도 그대로: “스크랩”을 한 글자씩 조합하는 중에도 커서가 튀지 않는다.',
+      officialPub:'노션 공식 클리퍼가 이 페이지에서 저장하는 건 링크와 제목뿐입니다. 노션 서버가 URL을 다시 불러오기 때문입니다.',
+      officialMember:'노션 공식 클리퍼는 이 페이지도 링크와 제목만 저장합니다. 로그인 화면에 막혀 실제 내용은 보지 못합니다.',
+      stats:n=>`화면에서 추출 · 블록 ${n.blocks}개 · 단어 ${n.words}개`
+    }
+  };
+
+  /* ============================================================
+     Compare table rows
+     ============================================================ */
+  const CMP = {
+    en: [
+      ['Price','yes','Free plan · $14.99 once (launch $9.99)','neutral','Free','warn','$5.99 / month'],
+      ['Where the page is read','yes','Your browser — the rendered page in front of you','no','Notion\'s servers re-fetch the URL','part','Their cloud replays your cookies'],
+      ['Logged-in, paywalled & intranet pages','yes','Saves what you see','no','Link + title only','part','Works until Notion changes its internal API'],
+      ['Body text','yes','Full rendered content → clean Markdown','no','Often missing (reported for years)','yes','Yes'],
+      ['Edit properties & tags before saving','yes','Title, status, tags, target database','no','Not supported','yes','Yes'],
+      ['Korean · Japanese · Chinese input (IME)','yes','IME-safe fields — composition never resets','no','Reported broken','part','Partial'],
+      ['Where your data goes','yes','Browser → your Notion workspace, via the public API','neutral','Notion','warn','Their server → Notion'],
+      ['When a save fails','yes','Markdown auto-copied to your clipboard','no','“Please go online to save to Notion”','no','“Failed to upload to Notion”'],
+      ['Account on the vendor\'s server','yes','None — there is no server','neutral','—','warn','Required'],
+      ['Subscription trap','yes','Never. One payment.','neutral','Free','warn','Recurring $5.99/mo']
+    ],
+    ko: [
+      ['가격','yes','무료 요금제 · 평생 $14.99 (출시가 $9.99)','neutral','무료','warn','월 $5.99'],
+      ['페이지를 읽는 곳','yes','내 브라우저 — 지금 화면에 보이는 페이지','no','노션 서버가 URL을 다시 불러옴','part','상대 서버가 내 쿠키로 페이지를 다시 요청'],
+      ['로그인·유료·사내 페이지','yes','보이는 그대로 저장','no','링크와 제목만','part','노션이 내부 API를 바꾸기 전까지만 작동'],
+      ['본문','yes','본문 전체를 깔끔한 마크다운으로','no','자주 빠짐 (수년째 보고)','yes','지원'],
+      ['저장 전 속성·태그 편집','yes','제목·상태·태그·저장할 DB 선택','no','지원 안 함','yes','지원'],
+      ['한국어·일본어·중국어 입력(IME)','yes','조합 중에도 끊기지 않는 입력란','no','깨진다는 보고','part','부분 지원'],
+      ['데이터가 가는 곳','yes','브라우저 → 내 노션 워크스페이스 (공개 API)','neutral','노션','warn','상대 서버 → 노션'],
+      ['저장이 실패할 때','yes','마크다운을 클립보드에 자동 복사','no','“Please go online to save to Notion”','no','“Failed to upload to Notion”'],
+      ['업체 서버 계정','yes','없음 — 서버 자체가 없음','neutral','—','warn','필요'],
+      ['구독 부담','yes','없음. 한 번 결제로 끝.','neutral','무료','warn','매월 $5.99 반복 결제']
+    ]
+  };
+  const FLAG = { yes:'✓', no:'✗', part:'~', warn:'~', neutral:'–' };
+
+  /* ============================================================
+     State
+     ============================================================ */
+  const LIMIT = 10;
+  const state = {
+    lang:'en', page:'public', status:'reading',
+    tags:['research','tools'], title:'', titleDirty:false,
+    used:0, pro:false, simFail:false,
+    history:[], copied:false, expanded:false, modalMode:'limit', busy:false
+  };
+
+  const t = k => (STR[state.lang] && STR[state.lang][k]) != null ? STR[state.lang][k] : (STR.en[k] || k);
+
+  function seedHistory(){
+    const now = Date.now();
+    const s = state.lang === 'ko'
+      ? [ {id:'s2', title:'차분한 소프트웨어를 디자인하는 법', url:'https://calm.press/designing-calm-software', status:'done', tags:['design'], kind:'notion', ago:2*864e5},
+          {id:'s1', title:'예산 안에서 운영하는 Kubernetes', url:'https://devnotes.io/kubernetes-on-a-budget', status:'archive', tags:['infra'], kind:'notion', ago:5*864e5} ]
+      : [ {id:'s2', title:'Designing calm software', url:'https://calm.press/designing-calm-software', status:'done', tags:['design'], kind:'notion', ago:2*864e5},
+          {id:'s1', title:'Kubernetes on a budget', url:'https://devnotes.io/kubernetes-on-a-budget', status:'archive', tags:['infra'], kind:'notion', ago:5*864e5} ];
+    s.forEach(x => x.ts = now - x.ago);
+    return s;
+  }
+
+  /* ============================================================
+     Helpers
+     ============================================================ */
+  function sample(){ return SAMPLE[state.lang]; }
+  function pageObj(){ return state.page === 'member' ? sample().mem : sample().pub; }
+
+  function currentBlocks(){
+    const s = sample();
+    return s.paras.length + (state.page === 'member' ? 1 : 0) + 1 /*quote*/ + s.list.length + 1 /*jp*/ + 1 /*h1*/;
+  }
+  function currentWords(){
+    const s = sample(), p = pageObj();
+    const text = [p.title, p.intro || '', ...s.paras, s.quote, ...s.list, s.jp].join(' ');
+    return text.trim().split(/\s+/).length;
+  }
+  function statusLabel(){ return t('st.' + state.status); }
+
+  function buildMarkdown(){
+    const s = sample(), p = pageObj();
+    const tags = state.tags.length ? state.tags.join(', ') : '—';
+    const paras = (state.page === 'member' && p.intro) ? [p.intro, ...s.paras] : s.paras;
+    return [
+      '# ' + (state.title || p.title),
+      '',
+      '> ' + p.url,
+      '> Status: ' + statusLabel() + ' · Tags: ' + tags,
+      '',
+      paras.join('\n\n'),
+      '',
+      '> ' + s.quote,
+      '',
+      s.list.map(x => '- ' + x).join('\n'),
+      '',
+      s.jp
+    ].join('\n');
+  }
+
+  function showToast(msg, ms){
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), ms || 2600);
+  }
+
+  /* ============================================================
+     Renderers
+     ============================================================ */
+  function applyLang(l){
+    state.lang = l;
+    document.documentElement.lang = (l === 'ko') ? 'ko' : 'en';
+    document.title = l === 'ko' ? 'ClipLocal — 내 브라우저에서 읽는 노션 웹 클리퍼' : 'ClipLocal — A local-first Notion web clipper';
+    $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+    $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+    $$('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+    $$('[data-set-lang]').forEach(b => b.classList.toggle('active', b.dataset.setLang === l));
+    // refresh seeded history in the new language, keep clips created in this session
+    state.history = seedHistory().concat(state.history.filter(h => !String(h.id).startsWith('s')));
+    renderCompare();
+    renderSample();
+    renderQuota();
+    renderHistory();
+    renderButtons();
+    renderPreview();
+    renderModalTexts();
+    applyCws();
+  }
+
+  function renderSample(){
+    const s = sample(), p = pageObj();
+    $('#sampleUrl').textContent = p.url;
+    $('#sampleSite').textContent = p.site;
+    $('#sampleTitle').textContent = p.title;
+    $('#sampleByline').textContent = p.byline;
+    const rb = $('#sampleRibbon');
+    rb.textContent = s.ribbon;
+    rb.classList.toggle('show', state.page === 'member');
+    const body = $('#sampleBody');
+    body.innerHTML = '';
+    const paras = (state.page === 'member' && p.intro) ? [p.intro, ...s.paras] : s.paras;
+    paras.forEach((txt, i) => {
+      const el = document.createElement('p'); el.textContent = txt; body.appendChild(el);
+      if (i === 1) {
+        const q = document.createElement('blockquote'); q.textContent = s.quote; body.appendChild(q);
+      }
+      if (i === paras.length - 1) {
+        const ul = document.createElement('ul');
+        s.list.forEach(li => { const l = document.createElement('li'); l.textContent = li; ul.appendChild(l); });
+        body.appendChild(ul);
+      }
+    });
+    const jp = document.createElement('div'); jp.className = 'sample-jp'; jp.textContent = s.jp; body.appendChild(jp);
+    $('#officialNote').textContent = state.page === 'member' ? s.officialMember : s.officialPub;
+
+    $('#clipUrl').value = p.url;
+    if (!state.titleDirty) { state.title = p.title; $('#clipTitle').value = p.title; }
+    $('#extractStats').textContent = s.stats({ blocks: currentBlocks(), words: currentWords() });
+    renderPreview();
+  }
+
+  function renderCompare(){
+    const rows = CMP[state.lang];
+    const tb = $('#cmpBody');
+    tb.innerHTML = '';
+    rows.forEach(r => {
+      const tr = document.createElement('tr');
+      const th = document.createElement('td'); th.className = 'cmp-feat'; th.textContent = r[0]; tr.appendChild(th);
+      [[1,2],[3,4],[5,6]].forEach((idx, col) => {
+        const td = document.createElement('td');
+        if (col === 0) td.className = 'cmp-us';
+        const flag = r[idx[0]], text = r[idx[1]];
+        td.innerHTML = '<div class="cell"><span class="ic ' + flag + '" aria-hidden="true">' + FLAG[flag] + '</span><span></span></div>';
+        td.querySelector('span:last-child').textContent = text;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderPreview(){
+    const md = buildMarkdown();
+    const pre = $('#mdPreview');
+    const lines = md.split('\n');
+    pre.textContent = state.expanded ? md : lines.slice(0, 8).join('\n') + (lines.length > 8 ? '\n…' : '');
+    pre.classList.toggle('expanded', state.expanded);
+    $('#btnExpand').textContent = state.expanded ? t('panel.contentToggleHide') : t('panel.contentToggleShow');
+    if (state.copied) $('#mdClipboard').textContent = md;
+  }
+
+  function renderButtons(){
+    const lbl = $('#btnSaveLabel');
+    if (state.busy) { lbl.textContent = t('panel.saving'); }
+    else if (!state.pro && state.used >= LIMIT) { lbl.textContent = t('panel.upgrade'); }
+    else { lbl.textContent = t('panel.save'); }
+  }
+
+  function renderQuota(){
+    const bar = $('#quotaBar'), fill = bar.querySelector('i'), txt = $('#quotaText'), up = $('#quotaUpgrade');
+    bar.classList.toggle('full', !state.pro && state.used >= LIMIT);
+    bar.classList.toggle('pro', state.pro);
+    if (state.pro) {
+      txt.textContent = state.lang === 'ko' ? '평생 라이선스 — 저장 무제한' : 'Lifetime license — unlimited saves';
+      fill.style.width = '100%';
+      up.style.display = 'none';
+    } else {
+      txt.textContent = state.lang === 'ko'
+        ? (state.used >= LIMIT ? '이번 달 한도에 도달했어요 — 평생 라이선스로 무제한 저장' : `무료 요금제 — 이번 달 ${state.used}/${LIMIT}건 사용`)
+        : (state.used >= LIMIT ? 'Monthly limit reached — lifetime unlocks unlimited saves' : `Free plan — ${state.used} of ${LIMIT} saves used this month`);
+      fill.style.width = Math.min(100, Math.round(state.used / LIMIT * 100)) + '%';
+      up.style.display = '';
+    }
+    renderButtons();
+  }
+
+  function fmtAgo(ts){
+    const diff = Date.now() - ts;
+    const m = Math.round(diff / 60000), h = Math.round(diff / 3600000), d = Math.round(diff / 864e5);
+    if (m < 1) return state.lang === 'ko' ? '방금' : 'just now';
+    if (m < 60) return state.lang === 'ko' ? m + '분 전' : m + 'm ago';
+    if (h < 24) return state.lang === 'ko' ? h + '시간 전' : h + 'h ago';
+    return state.lang === 'ko' ? d + '일 전' : d + 'd ago';
+  }
+
+  function renderHistory(){
+    const box = $('#recentList');
+    box.innerHTML = '';
+    if (!state.history.length) {
+      const e = document.createElement('div'); e.className = 'recent-empty';
+      e.textContent = state.lang === 'ko' ? '아직 클립한 페이지가 없습니다.' : 'No clips yet.';
+      box.appendChild(e); return;
+    }
+    state.history.slice(0, 4).forEach(h => {
+      const d = document.createElement('div'); d.className = 'recent-item';
+      const kind = document.createElement('span'); kind.className = 'kind ' + h.kind;
+      kind.textContent = h.kind === 'notion' ? 'Notion ✓' : (state.lang === 'ko' ? '클립보드' : 'Clipboard');
+      const rt = document.createElement('div'); rt.className = 'rt';
+      const b = document.createElement('b'); b.textContent = h.title;
+      const s = document.createElement('span');
+      let host = h.url; try { host = new URL(h.url).hostname; } catch(e){}
+      s.textContent = host + ' · ' + fmtAgo(h.ts);
+      rt.appendChild(b); rt.appendChild(s);
+      d.appendChild(rt); d.appendChild(kind);
+      box.appendChild(d);
+    });
+  }
+
+  function setBanner(type, html){
+    const el = $('#resultBanner');
+    el.className = 'banner ' + type + ' show';
+    el.innerHTML = html;
+  }
+  function clearBanner(){ const el = $('#resultBanner'); el.className = 'banner'; el.innerHTML = ''; }
+
+  function showClipboard(md){
+    state.copied = true;
+    $('#mdClipboard').textContent = md;
+    $('#clipboardBox').classList.add('show');
+  }
+
+  function tryCopy(md){
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(md).catch(() => {}); }
+    } catch(e){}
+  }
+
+  function renderTags(){
+    const box = $('#chipsBox'), input = $('#tagInput');
+    $$('.chip', box).forEach(c => c.remove());
+    state.tags.forEach((tag, i) => {
+      const chip = document.createElement('span'); chip.className = 'chip';
+      const span = document.createElement('span'); span.textContent = tag;
+      const btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-label', (state.lang === 'ko' ? '태그 삭제: ' : 'Remove ') + tag); btn.textContent = '×';
+      btn.addEventListener('click', () => { state.tags.splice(i, 1); renderTags(); renderPreview(); });
+      chip.appendChild(span); chip.appendChild(btn);
+      box.insertBefore(chip, input);
+    });
+  }
+
+  function escapeHtml(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  /* ============================================================
+     Modal
+     ============================================================ */
+  function openModal(mode){
+    state.modalMode = mode;
+    renderModalTexts();
+    $('#upgradeModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){ $('#upgradeModal').hidden = true; document.body.style.overflow = ''; }
+  function renderModalTexts(){
+    $('#modalTitle').textContent = state.modalMode === 'limit' ? t('modal.limitTitle') : t('modal.getTitle');
+  }
+
+  /* ============================================================
+     Actions
+     ============================================================ */
+  async function onSave(){
+    if (state.busy) return;
+    if (!state.pro && state.used >= LIMIT) { openModal('limit'); return; }
+
+    const md = buildMarkdown();
+    const p = pageObj();
+    state.busy = true; renderButtons();
+    const prevLabel = $('#btnSaveLabel').textContent;
+    $('#btnSave').disabled = true;
+
+    if (state.simFail) {
+      await sleep(650);
+      state.busy = false; $('#btnSave').disabled = false;
+      // failed save → automatic clipboard fallback; quota untouched
+      tryCopy(md); showClipboard(md); renderPreview();
+      const title = state.lang === 'ko' ? '저장 실패 — 토큰이 올바르지 않습니다 (401)' : 'Save failed — 401 invalid token';
+      const body = state.lang === 'ko'
+        ? '아무것도 사라지지 않았습니다. 전체 마크다운을 클립보드에 자동으로 복사해 뒀습니다. 실패한 저장은 무료 한도에 차감되지 않습니다.'
+        : 'Nothing was lost. The full Markdown was copied to your clipboard automatically. Failed saves are not counted against the free limit.';
+      setBanner('error', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div><span>' + escapeHtml(title) + '</span><span class="sub">' + escapeHtml(body) + '</span></div>');
+      state.history.unshift({ id:'h' + Date.now(), title: state.title || p.title, url: p.url, status: state.status, tags: state.tags.slice(), kind:'fallback', ts: Date.now() });
+      renderHistory(); renderQuota(); renderPreview();
+      return;
+    }
+
+    await sleep(750);
+    state.used += 1;
+    state.busy = false; $('#btnSave').disabled = false;
+    const pageUrl = 'https://www.notion.so/' + Math.random().toString(36).slice(2, 10) + 'demo';
+    state.history.unshift({ id:'h' + Date.now(), title: state.title || p.title, url: p.url, status: state.status, tags: state.tags.slice(), kind:'notion', ts: Date.now() });
+    const okTitle = state.lang === 'ko' ? '노션 · 읽을거리에 저장 완료 (0.8초)' : 'Saved to Notion · Reading List (0.8s)';
+    const okSub = state.lang === 'ko'
+      ? `제목, 상태(${statusLabel()}), 태그 ${state.tags.length}개가 함께 저장되었습니다.`
+      : `Title, status (${statusLabel()}) and ${state.tags.length} tag${state.tags.length === 1 ? '' : 's'} saved with the page.`;
+    setBanner('success', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><div><span>' + escapeHtml(okTitle) + '</span><span class="sub">' + escapeHtml(okSub) + '</span></div>');
+    renderQuota(); renderHistory();
+    if (!state.pro && state.used >= LIMIT) {
+      setBanner('warn', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><span>' + escapeHtml(okTitle) + ' — ' + (state.lang === 'ko' ? '이번 달 무료 10건을 모두 사용했어요.' : 'that was your 10th free save this month.') + '</span><span class="sub">' + (state.lang === 'ko' ? '평생 라이선스($9.99)를 등록하면 저장이 무제한입니다.' : 'Lifetime ($9.99) unlocks unlimited saves.') + '</span></div>');
+    }
+  }
+
+  function onCopy(){
+    const md = buildMarkdown();
+    tryCopy(md); showClipboard(md); renderPreview();
+    showToast(t('toast.copied'));
+  }
+
+  function addTag(raw){
+    const v = raw.trim().replace(/^#/, '');
+    if (!v) return;
+    if (v.length > 24) { showToast(state.lang === 'ko' ? '태그는 24자까지 입력할 수 있습니다' : 'Tags are max 24 characters'); return; }
+    if (state.tags.some(x => x.toLowerCase() === v.toLowerCase())) return;
+    if (state.tags.length >= 6) { showToast(state.lang === 'ko' ? '태그는 최대 6개까지 넣을 수 있습니다' : 'Up to 6 tags'); return; }
+    state.tags.push(v); $('#tagInput').value = ''; renderTags(); renderPreview();
+  }
+
+  /* ============================================================
+     Wire up
+     ============================================================ */
+
+  // language
+  $$('[data-set-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.setLang)));
+
+  // theme
+  $('#themeToggle').addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  });
+
+  // sample page state
+  $('#btnPublic').addEventListener('click', () => {
+    state.page = 'public';
+    $('#btnPublic').classList.add('active'); $('#btnMember').classList.remove('active');
+    renderSample();
+  });
+  $('#btnMember').addEventListener('click', () => {
+    state.page = 'member';
+    $('#btnMember').classList.add('active'); $('#btnPublic').classList.remove('active');
+    renderSample();
+  });
+
+  // title (IME-safe: never rewrite value while composing)
+  const titleInput = $('#clipTitle');
+  let composing = false;
+  titleInput.addEventListener('compositionstart', () => { composing = true; });
+  titleInput.addEventListener('compositionend', () => { composing = false; state.title = titleInput.value; state.titleDirty = true; renderPreview(); });
+  titleInput.addEventListener('input', () => { if (composing) return; state.title = titleInput.value; state.titleDirty = true; renderPreview(); });
+
+  // status
+  $('#clipStatus').addEventListener('change', e => { state.status = e.target.value; renderPreview(); });
+
+  // tags
+  const tagInput = $('#tagInput');
+  let tagComposing = false;
+  tagInput.addEventListener('compositionstart', () => { tagComposing = true; });
+  tagInput.addEventListener('compositionend', () => { tagComposing = false; });
+  tagInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && !tagComposing) {
+      e.preventDefault(); addTag(tagInput.value);
+    }
+    if (e.key === 'Backspace' && tagInput.value === '' && state.tags.length) {
+      state.tags.pop(); renderTags(); renderPreview();
+    }
+  });
+  tagInput.addEventListener('blur', () => { if (tagInput.value.trim()) addTag(tagInput.value); });
+
+  // content expand
+  $('#btnExpand').addEventListener('click', () => { state.expanded = !state.expanded; renderPreview(); });
+
+  // simulate failure
+  $('#simFail').addEventListener('change', e => { state.simFail = e.target.checked; });
+
+  // re-extract
+  $('#btnReextract').addEventListener('click', async () => {
+    const btn = $('#btnReextract');
+    if (btn.classList.contains('spinning')) return;
+    btn.classList.add('spinning');
+    $('#extractStats').style.opacity = '.4';
+    await sleep(600);
+    btn.classList.remove('spinning');
+    $('#extractStats').style.opacity = '1';
+    if (!state.titleDirty) { state.title = pageObj().title; titleInput.value = state.title; }
+    renderSample();
+    showToast(t('toast.reextracted'));
+  });
+
+  // save / copy
+  $('#btnSave').addEventListener('click', onSave);
+  $('#btnCopy').addEventListener('click', onCopy);
+
+  // reset
+  $('#btnReset').addEventListener('click', () => {
+    state.used = 0; state.pro = false; state.status = 'reading'; state.tags = ['research','tools'];
+    state.titleDirty = false; state.copied = false; state.expanded = false; state.simFail = false; state.busy = false;
+    state.page = 'public';
+    $('#btnPublic').classList.add('active'); $('#btnMember').classList.remove('active');
+    $('#simFail').checked = false;
+    $('#clipStatus').value = 'reading';
+    $('#clipboardBox').classList.remove('show');
+    state.history = seedHistory();
+    clearBanner(); renderTags(); renderSample(); renderQuota(); renderHistory(); renderButtons(); renderPreview();
+    showToast(t('toast.reset'));
+  });
+
+  // preview links & upgrade modal
+  $('#freeCta').addEventListener('click', () => { location.hash = '#demo'; });
+  $('#quotaUpgrade').addEventListener('click', e => { e.preventDefault(); openModal('get'); });
+  $('#modalClose').addEventListener('click', closeModal);
+  $('#upgradeModal').addEventListener('click', e => { if (e.target === $('#upgradeModal')) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#upgradeModal').hidden) closeModal(); });
+
+  /* ============================================================
+     Boot
+     ============================================================ */
+  state.history = seedHistory();
+  $('#clipStatus').value = state.status;
+  renderTags();
+  renderCompare();
+  renderSample();
+  renderQuota();
+  renderHistory();
+  renderButtons();
+  renderModalTexts();
+  applyLang('en');
+})();
+</script>
+</body>
+</html>
